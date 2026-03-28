@@ -2,6 +2,8 @@
 
 一个面向 **本科 / 硕士 / 博士及其他学位论文** 的写作协作 Skill / Agent Prompt Suite。
 
+当前版本：`0.4.0`
+
 它不是单纯的“论文生成器”，而是一个围绕 **学位论文全流程** 设计的多角色协作系统：
 - 先判断论文当前状态
 - 再拆解长任务
@@ -190,10 +192,28 @@ AI 输出应视为高质量草稿，不是免检终稿。关键事实、引用�
 - `SKILL.md`：主说明与触发描述
 - `system/`：总协调、路由、硬约束
 - `roles/`：各角色分工说明
-- `templates/`：状态报告、证据登记、修改说明等模板
-- `references/`：输出示例等参考材料
+- `templates/`：状态报告、证据登记、统一输出协议等模板
+- `references/`：输出样式示例等参考材料
+- `examples.md`：典型用户场景示例
 - `subjects.json`：可扩展学科入口
 - `manifest.json`：技能元信息
+
+---
+
+## How To Validate This Skill
+
+按以下顺序做触发与质量验证：
+
+1. 查看 `trigger_eval_queries.json`，确认高频触发词、边界词和误触发样例是否齐全。
+2. 查看 `evals/evals.json`，核对是否覆盖默认总协调与各角色路由场景。
+3. 查看 `TRIGGER_REVIEW.md`，检查人工复核结论与当前路由关键词是否一致。
+4. 查看 `quality-report-thesis-writer.md` 与 `improvement-plan-thesis-writer.md`，确认质量评估结论与后续改进项。
+
+推荐在每次升级后至少复核以下问题：
+- frontmatter `description` 是否仍保持短、准、稳
+- `SKILL.md` 是否继续保持入口化，而不是重新膨胀成说明书
+- `templates/unified_output_protocol.md` 与角色文档是否出现重复维护
+- `must_include_sections` 是否仍稳定包含“当前状态总结”“下一步行动计划”
 
 ---
 
