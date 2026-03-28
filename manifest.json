@@ -1,0 +1,46 @@
+{
+  "name": "thesis-writer",
+  "display_name": "Thesis Writer",
+  "description": "面向本科、硕士、博士及其他学位论文的多角色写作协作 Skill，保留论文状态判断、长任务拆解、文献综述、正文起草、数据分析、参考文献整理、修改回复与答辩准备等完整流程，学校/专业/学位层级由用户输入。",
+  "version": "0.3.0",
+  "author": "Range King",
+  "locale": "zh-CN",
+  "entrypoint": "SKILL.md",
+  "tags": [
+    "thesis",
+    "academic-writing",
+    "thesis-writing",
+    "graduation-thesis",
+    "word",
+    "defense",
+    "literature-review"
+  ],
+  "capabilities": {
+    "coordinator": true,
+    "routing": true,
+    "evidence_register": true,
+    "task_decomposition": true,
+    "defense_support": true
+  },
+  "recommended_files": [
+    "system/coordinator.md",
+    "system/routing.md",
+    "system/guardrails.md",
+    "roles/scout.md",
+    "roles/analyze.md",
+    "roles/draft.md",
+    "roles/edit.md",
+    "roles/layout.md",
+    "roles/cite.md",
+    "roles/revise.md",
+    "roles/defense.md",
+    "templates/thesis_status_report.md",
+    "templates/evidence_register.md",
+    "templates/revision_rationale.md",
+    "templates/unified_output_protocol.md",
+    "templates/rationale_levels.md",
+    "references/output_examples.md"
+  ],
+  "default_language": "zh-CN",
+  "default_mode": "coordinator"
+}

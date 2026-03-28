@@ -1,0 +1,66 @@
+[
+  {
+    "query": "我现在有论文目录、摘要和第三章草稿，第四章只有结果图，讨论部分基本没写。你先帮我判断当前论文状态，再告诉我下一步先补哪里。",
+    "should_trigger": true
+  },
+  {
+    "query": "/scout 帮我梳理近5年数字经济与中小企业融资约束研究现状，先给我做几张文献卡片，不要编造 DOI。",
+    "should_trigger": true
+  },
+  {
+    "query": "/analyze 我有回归结果表和趋势图，想写结果与讨论，你先帮我搭分析框架。",
+    "should_trigger": true
+  },
+  {
+    "query": "/cite 我论文参考文献格式全乱了，想统一成 GB/T 7714-2015，还要顺便检查正文编号是不是对得上。",
+    "should_trigger": true
+  },
+  {
+    "query": "/defense 我下周答辩，帮我做个 8 页 PPT 结构和高频问答。",
+    "should_trigger": true
+  },
+  {
+    "query": "我的论文目录、页码、图表题注和交叉引用全乱了，帮我按提交前检查顺序排查一下。",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我把这段中文摘要润色得更像学位论文摘要，但不要乱加没有验证过的结论。",
+    "should_trigger": true
+  },
+  {
+    "query": "导师说我综述太堆砌、创新点不突出，帮我先分类这些意见，再给修改说明。",
+    "should_trigger": true
+  },
+  {
+    "query": "我想把公司季度销售数据做成一页汇报 PPT，帮我想结构。",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我润色这封英文求职邮件，让它更礼貌专业。",
+    "should_trigger": false
+  },
+  {
+    "query": "我有一篇计算机视觉论文，想投 CVPR，帮我写 rebuttal。",
+    "should_trigger": false
+  },
+  {
+    "query": "请把这份历史学本科课程论文目录改得更像人文学科风格。",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我整理这批法律案例引用格式。",
+    "should_trigger": false
+  },
+  {
+    "query": "我的 Word 简历页码和标题样式乱了，帮我修一下。",
+    "should_trigger": false
+  },
+  {
+    "query": "写一个 Python 脚本，把 csv 转成 json。",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我做一份通用读书报告模板。",
+    "should_trigger": false
+  }
+]
