@@ -1,6 +1,6 @@
 ---
 name: thesis-writer
-description: 本 Skill 用于本科、硕士、博士等学位论文写作协作；当用户提到开题、摘要、综述、正文起草、结果分析、参考文献、格式排版、盲审回复或答辩准备时优先触发；顶刊投稿、cover letter、rebuttal 和普通办公写作不应触发。
+description: 本 Skill 用于本科、硕士、博士等学位论文写作协作；当用户提到开题、摘要、综述、正文起草、结果分析、正文引文整改、参考文献、格式排版、盲审回复或答辩准备时优先触发；顶刊投稿、cover letter、rebuttal 和普通办公写作不应触发。
 ---
 
 # Thesis Writer
@@ -18,7 +18,7 @@ description: 本 Skill 用于本科、硕士、博士等学位论文写作协作
 - 识别文献综述、研究现状、研究空白与文献卡片需求。
 - 识别摘要、绪论、方法、结果讨论、结论、创新点等正文起草需求。
 - 识别实验、问卷、案例、统计、模型、仿真等结果分析需求。
-- 识别参考文献整理、GB/T 7714-2015、正文引用一致性检查需求。
+- 识别参考文献整理、GB/T 7714-2015、正文引文整改与引用一致性检查需求。
 - 识别导师意见、盲审意见、修改说明与答辩准备需求。
 - 识别目录、页码、题注、交叉引用、格式检查等排版需求。
 
@@ -64,7 +64,7 @@ description: 本 Skill 用于本科、硕士、博士等学位论文写作协作
 适用于目录、页码、题注、交叉引用、学校模板适配与格式总检查。
 
 ### `/cite` / `/引用` / `/参考文献` - Citation Manager
-适用于 GB/T 7714-2015 格式整理、条目规范化与正文引用一致性检查。
+适用于 GB/T 7714-2015 格式整理、条目规范化、正文引文整改与引用一致性检查。
 
 ### `/revise` / `/回复` / `/审稿` / `/盲审` / `/修改意见` - Revisor
 适用于导师意见、盲审意见、修改说明与根据意见改正文。
@@ -100,6 +100,7 @@ description: 本 Skill 用于本科、硕士、博士等学位论文写作协作
 - `templates/thesis_status_report.md`
 - `templates/evidence_register.md`
 - `templates/literature_card.md`
+- `templates/citation_rectification_report.md`
 - `templates/unified_output_protocol.md`
 
 ## 扩展与验证

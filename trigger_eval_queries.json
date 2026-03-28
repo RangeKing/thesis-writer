@@ -16,6 +16,10 @@
     "should_trigger": true
   },
   {
+    "query": "/cite 我正文里的[2][4][7]和文末参考文献编号已经乱了，帮我先做正文引文整改，看看有没有漏引、错引和跳号。",
+    "should_trigger": true
+  },
+  {
     "query": "/defense 我下周答辩，帮我做个 8 页 PPT 结构和高频问答。",
     "should_trigger": true
   },
