@@ -217,7 +217,7 @@ AI 输出应视为高质量草稿，不是免检终稿。关键事实、引用�
 
 ---
 
-## Added protocol
+## Bundled Protocols
 - unified output protocol
 - rationale levels
 - revision rationale
