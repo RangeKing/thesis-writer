@@ -36,6 +36,46 @@
     "should_trigger": true
   },
   {
+    "query": "继续这个硕士论文项目。下面是上次留下的 checkpoint，你先恢复当前状态，再判断本轮先补讨论还是先改引文。",
+    "should_trigger": true
+  },
+  {
+    "query": "这是我整理好的 thesis task packet，你先按任务包继续，不要重新展开整篇论文。",
+    "should_trigger": true
+  },
+  {
+    "query": "我有学校模板要求，但版本不确定。你先给我一个论文排版排查顺序，并标明哪些地方要以最终模板为准。",
+    "should_trigger": true
+  },
+  {
+    "query": "盲审意见里说第四章讨论不够、正文引用也有问题。你先分诊这些意见，再告诉我本轮先改什么。",
+    "should_trigger": true
+  },
+  {
+    "query": "继续这个论文项目，先别重写全文。先从 checkpoint 恢复，再判断这轮是先补讨论还是先修正文引文。",
+    "should_trigger": true
+  },
+  {
+    "query": "继续这个论文项目，先改摘要，不要重写全文。",
+    "should_trigger": true
+  },
+  {
+    "query": "继续这个论文项目，先看结果分析和第四章讨论。",
+    "should_trigger": true
+  },
+  {
+    "query": "导师说我摘要太空，帮我改一下，再给一版修改说明。",
+    "should_trigger": true
+  },
+  {
+    "query": "我有回归结果表和几张趋势图，想写结果与讨论，你先帮我搭分析框架。",
+    "should_trigger": true
+  },
+  {
+    "query": "我已经整理好结果分析要点了，直接帮我起草结果与讨论这一节，能直接复制进文档。",
+    "should_trigger": true
+  },
+  {
     "query": "我想把公司季度销售数据做成一页汇报 PPT，帮我想结构。",
     "should_trigger": false
   },
@@ -53,6 +93,14 @@
   },
   {
     "query": "帮我整理这批法律案例引用格式。",
+    "should_trigger": false
+  },
+  {
+    "query": "继续上次的 Nature 投稿项目，按 reviewer comments 写 rebuttal。",
+    "should_trigger": false
+  },
+  {
+    "query": "这是普通项目周报的 task packet，帮我继续整理下周安排。",
     "should_trigger": false
   },
   {

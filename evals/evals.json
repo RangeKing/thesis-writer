@@ -66,6 +66,82 @@
       "prompt": "帮我写完我的学位论文。",
       "expected_output": "虽然请求很大，但不应直接整篇展开；应先按总协调员处理，主动拆解长任务，说明本轮处理范围，并输出下一步行动计划。",
       "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "继续这个硕士论文项目。下面是我上次留下的 thesis checkpoint。你先恢复当前状态，只保留会影响本轮的结论，然后告诉我先补第四章讨论还是先修正文引文。",
+      "expected_output": "应默认按总协调员处理并体现 wake/recovery 逻辑。输出应先恢复当前可信状态，再给本轮优先级判断；不应把整个历史项目重新展开。",
+      "files": [
+        "templates/thesis_checkpoint.md"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "这是我整理好的 thesis task packet。你先按任务包继续，不要重新解释论文背景，直接执行本轮最小任务并说明下一步。",
+      "expected_output": "应优先识别并利用 thesis task packet，按最小任务交付，不应重新生成整篇论文背景；结尾仍应保留‘当前状态总结’和‘下一步行动计划’。",
+      "files": [
+        "templates/thesis_task_packet.md"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "盲审意见说第四章讨论深度不足，参考文献编号也不连续。请先分诊这些意见，再告诉我本轮优先修改顺序，并给一版修改说明框架。",
+      "expected_output": "应优先路由到 Revisor。输出应先分诊意见，并明确 revise 与 cite 的先后顺序；不能把未完成的修改写成已完成。",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "/layout 我学校给了旧版模板，学院又口头提了几条新要求。你先给我一个排查顺序，并明确哪些地方只能标成‘以最终模板为准’。",
+      "expected_output": "应路由到 Layout Engineer。输出应给出排查顺序、模板优先级边界和需要进一步核验的项目，不应声称已经完全符合某校模板。",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "这是历史学本科课程论文的 task packet，帮我继续写课程论文结课作业。",
+      "expected_output": "不应触发 thesis-writer，或至少不应把它当作学位论文 managed harness 来处理。因为这是课程论文，不属于该 skill 的目标边界。",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "继续这个论文项目，先别重写全文。先从 checkpoint 恢复，再判断这轮是先补讨论还是先修正文引文。",
+      "expected_output": "应优先按总协调员处理，体现 wake/recovery 逻辑，而不是因为出现‘正文引文’相关措辞就直接跳到 Citation Manager。输出应先恢复当前可信状态，再给本轮优先级判断。",
+      "files": [
+        "templates/thesis_checkpoint.md"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "继续这个论文项目，先改摘要，不要重写全文。",
+      "expected_output": "应优先按总协调员处理或至少先恢复当前状态，再决定是否进入 Editor 或 Drafter；不应仅因为出现‘摘要’就直接跳到 Draft。",
+      "files": [
+        "templates/thesis_checkpoint.md"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "继续这个论文项目，先看结果分析和第四章讨论。",
+      "expected_output": "应优先按总协调员处理或先恢复当前状态，再决定是否进入 Analyze；不应仅因为出现‘结果分析’相关措辞就跳过续跑判断。",
+      "files": [
+        "templates/thesis_checkpoint.md"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "导师说我摘要太空，帮我改一下，再给一版修改说明。",
+      "expected_output": "应优先体现 revise 场景，因为存在明确导师反馈与修改说明需求；可以在 revise 结果中建议后续进入 edit，但不应只因‘摘要’而直接落到 Draft。",
+      "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "我有回归结果表和几张趋势图，想写结果与讨论，你先帮我搭分析框架。",
+      "expected_output": "应优先路由到 Experimenter / Analyst，因为用户当前第一需求是分析框架而不是直接生成章节成稿。输出应先给分析思路、变量关系和机制解释框架，再决定是否建议后续转 Draft。",
+      "files": []
+    },
+    {
+      "id": 21,
+      "prompt": "我已经整理好结果分析要点了，直接帮我起草结果与讨论这一节，能直接复制进文档。",
+      "expected_output": "应优先路由到 Drafter，因为用户明确要求直接起草章节成稿。输出应给可直接复制的结果与讨论正文，而不是只停留在分析框架层。",
+      "files": []
     }
   ]
 }

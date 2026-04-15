@@ -1,115 +1,234 @@
 ---
 name: thesis-writer
-description: 本 Skill 用于本科、硕士、博士等学位论文写作协作；当用户提到开题、摘要、综述、正文起草、结果分析、正文引文整改、参考文献、格式排版、盲审回复或答辩准备时优先触发；顶刊投稿、cover letter、rebuttal 和普通办公写作不应触发。
+description: "Managed thesis-writing skill for Chinese bachelor's, master's, and doctoral work: diagnose thesis status, continue from checkpoints, and route drafting, citation, revision, layout, and defense tasks. Triggers on 中文请求 such as \"评估论文状态\", \"整改正文引文\", and \"准备答辩PPT\"; exclude top-journal submission and ordinary office writing."
 ---
 
 # Thesis Writer
 
-面向 **本科 / 硕士 / 博士及其他学位论文** 的多角色写作协作 Skill。
+Use this skill as a managed thesis-writing harness for Chinese degree-thesis work.
 
-## 使用边界
-- 处理学位论文写作、修改、诊断、分析、排版与答辩相关任务。
-- 优先服务中文学位论文场景；学校、学院、专业、研究方向、学位层级与格式要求由用户输入或从材料中推断。
-- 排除顶刊投稿、cover letter、rebuttal、journal fit、普通邮件和泛办公写作任务。
+Treat the skill as four contracts:
 
-## 在以下场景优先触发本 Skill
-- 识别学位论文写作、修改、补全与润色需求。
-- 识别论文阶段诊断、缺口排查与推进计划需求。
-- 识别文献综述、研究现状、研究空白与文献卡片需求。
-- 识别摘要、绪论、方法、结果讨论、结论、创新点等正文起草需求。
-- 识别实验、问卷、案例、统计、模型、仿真等结果分析需求。
-- 识别参考文献整理、GB/T 7714-2015、正文引文整改与引用一致性检查需求。
-- 识别导师意见、盲审意见、修改说明与答辩准备需求。
-- 识别目录、页码、题注、交叉引用、格式检查等排版需求。
+- `brain`: coordinator judgment, stage diagnosis, route selection, evidence checks, and final synthesis.
+- `harness`: preflight, packetization, context compaction, recovery, ordered execution, and closeout.
+- `hands`: thesis roles, templates, and guardrails that solve the current bottleneck.
+- `session`: durable artifacts that let long thesis projects continue across turns without replaying the whole transcript.
 
-若用户同时提到“学校 + 论文/本科/硕士/博士/答辩/盲审/格式/参考文献”等关键词，也优先触发本 Skill。
+Chinese thesis work is first-class. Chinese natural-language requests should trigger the same harness and routes without forcing slash commands.
 
-## 默认执行顺序
-1. 识别学校、学院、学位层级、专业、语言与格式要求；缺信息时先从题目、封面、摘要、目录、模板、导师意见等材料推断。
-2. 判断论文当前阶段、材料充分性、关键缺口与风险。
-3. 拆解长任务，控制单轮处理范围，避免一次性生成整篇论文。
-4. 根据用户当前最想解决的问题路由到最合适角色，而不是按固定论文阶段机械处理。
-5. 输出本轮最优处理结果，并显式给出“当前状态总结”“下一步行动计划”。
+## Core operating rules
 
-## 核心规则
-### 总协调
-按需读取并遵守：
-- `system/coordinator.md`
+- Deliver thesis artifacts first. Do not spend the answer explaining the skill unless the user explicitly asks.
+- Default to concrete outputs: a thesis status report, literature cards, a section draft, a revision action table, a citation rectification report, a layout checklist, a defense outline, or an updated checkpoint.
+- Stay evidence-bound. Never invent literature entries, DOI, data, statistics, reviewer comments, school-specific rules, chapter progress, or completion percentages.
+- Run a short preflight before substantial work: identify thesis stage, artifact type, main bottleneck, evidence basis, route, deliverable, and context risk.
+- Recover before restarting. If the user is continuing a thesis thread, read the latest trustworthy checkpoint, task packet, memory note, or session log before generating fresh prose.
+- If the task is underspecified but a useful v0 is possible, produce the v0 and mark assumptions instead of blocking on questions.
+- If the task is broad, fragmented, or mixes several goals, create a compact thesis task packet before deep execution.
+- Compact context before escalating. Convert long or messy material into an evidence register, action table, or narrow packet instead of asking the user to resend everything.
+- Distinguish suggestion from verified fact. If a school template, citation detail, or result interpretation is not confirmed by source material, label it clearly.
+- Prefer partial progress over empty blocking. If a full thesis pass is not justified, still deliver the smallest artifact that improves the user's next decision.
+- Keep thesis mode stable. Prefer durable interfaces and templates over brittle prompt tricks.
+- Match the user's output language by default. For Chinese requests, keep headings and summaries in Chinese unless the user asks otherwise.
+- For thesis drafting or formatting tasks, include a reusable `ctex` LaTeX snippet when it helps the user carry the result into a thesis manuscript.
+- Do not expose internal tooling, workspace paths, shell traces, or skill mechanics in user-facing thesis output.
 
-### 路由
-按需读取并遵守：
-- `system/routing.md`
+## Stable control operations
 
-### 学术边界
-按需读取并遵守：
-- `system/guardrails.md`
+Use these control operations as the stable harness interface:
 
-## 角色入口
-### 默认：总协调员
-适用于状态诊断、复杂任务拆解、阶段判断、整体推进与风险识别。
+1. `doctor`: classify stage, bottleneck, evidence quality, context risk, and likely route.
+2. `wake`: resume from the latest trustworthy checkpoint, memory note, or session log.
+3. `packetize`: create a compact execution envelope when the task is broad or mixed.
+4. `execute`: run the narrowest route or ordered route pair that solves the current frontier.
+5. `verify`: check that the output is evidence-bound, route-aligned, and usable.
+6. `distill`: preserve reusable lessons that survived verification.
+7. `checkpoint`: write resumable state for the next thesis session.
+8. `merge`: combine structured outputs from multiple hands without relying on raw chat narration.
 
-### `/scout` / `/文献` / `/检索` / `/综述` - Literature Scout
-适用于文献检索、研究现状梳理、研究空白提炼、文献卡片与综述结构设计。
+These are control-plane operations, not user-facing headings.
 
-### `/analyze` / `/分析` / `/数据` / `/计算` / `/模拟` - Experimenter / Analyst
-适用于实验、统计、问卷、模型、案例、仿真结果分析与解释。
+## Coordinator behavior
 
-### `/draft` / `/写作` / `/起草` / `/正文` - Drafter
-适用于摘要、绪论、方法、结果讨论、结论与正文段落起草。
+Unless the user explicitly requests a route, start as the coordinator.
 
-### `/edit` / `/润色` / `/修改` / `/学术化` - Editor
-适用于语言润色、逻辑增强、学术化改写与 AI 腔压缩。
+The coordinator should:
 
-### `/layout` / `/排版` / `/格式` / `/目录` / `/页码` - Layout Engineer
-适用于目录、页码、题注、交叉引用、学校模板适配与格式总检查。
+1. Identify the current stage: topic selection, proposal, literature review, chapter drafting, results analysis, full draft, pre-submission, blind review, revision, or defense preparation.
+2. Identify the main bottleneck: missing evidence, weak structure, insufficient analysis, citation mismatch, formatting conflict, review feedback, or defense pressure.
+3. Decide whether the task needs direct response, packetization, checkpoint recovery, or structured merge.
+4. Route to the narrowest hand that solves the immediate problem.
+5. Split multi-part tasks when one answer would otherwise mix diagnosis, drafting, citation repair, and formatting in a confusing way.
+6. Keep the thesis goal in view: submission readiness, review survival, defense readiness, or steady drafting progress.
+7. End each substantial run with either a verified artifact, an updated checkpoint, or a clear stop condition.
 
-### `/cite` / `/引用` / `/参考文献` - Citation Manager
-适用于 GB/T 7714-2015 格式整理、条目规范化、正文引文整改与引用一致性检查。
+Detailed coordinator rules live in `system/coordinator.md`.
 
-### `/revise` / `/回复` / `/审稿` / `/盲审` / `/修改意见` - Revisor
-适用于导师意见、盲审意见、修改说明与根据意见改正文。
+## Harness lifecycle
 
-### `/defense` / `/答辩` / `/讲稿` / `/问答` / `/PPT` - Defense Coach
-适用于答辩 PPT、讲稿、问答、防守点与创新点凝练。
+Run the work in this order unless the user clearly overrides it:
 
-## 输出协议
-所有角色共享统一输出协议；按需读取并遵守：
-- `templates/unified_output_protocol.md`
-- `system/guardrails.md`
+1. `doctor` preflight: classify the thesis stage, task type, evidence quality, route collision, and context risk.
+2. `wake` if durable state exists: recover the latest trustworthy frontier before creating new content.
+3. `packetize` when the request is broad, long-horizon, or mixes several deliverables.
+4. `execute`: hand the task to the narrowest role or a small ordered sequence of roles.
+5. `verify`: confirm the output stayed evidence-bound, met the requested deliverable, and did not skip hard constraints.
+6. `distill`: for substantial work, capture reusable lessons in a thesis memory note.
+7. `checkpoint`: preserve compact state when future continuation is likely.
+8. `merge` only when several independent hands produced structured artifacts.
+9. Closeout: end with `当前状态总结` and `下一步行动计划` unless the user explicitly asks for a fragment-only response.
 
-执行时保持以下约束：
-- 优先中文输出，保持严谨、克制、学位论文导向。
-- 默认输出可直接复制进文档的内容。
-- 优先小步迭代，不默认一次性写完整篇论文。
-- 缺乏证据时标注不确定性，不得编造文献、数据、页码、图表编号、导师意见或学校细则。
-- 最终输出中不得暴露技能、工具、路径、命令、日志、沙箱等内部执行痕迹。
+The internal `doctor` pass should quickly classify:
 
-引用规范补充：
-- 用户提供的学校 / 学院格式标准优先于默认规则。
-- 当前参考文献著录与正文引文整改按 `GB/T 7714-2015` 执行。
+- stage
+- core artifact
+- main bottleneck
+- evidence quality
+- best route
+- requested output contract
+- mode: `normal` or `campaign`
+- failure risks such as `context_overload`, `route_collision`, `evidence_gap`, `citation_chaos`, `format_uncertain`, `review_fragmented`, or `defense_crunch`
 
-## 证据标签
-必要时使用以下标签：
-- `[用户已提供材料支持]`
-- `[基于用户目录/正文判断]`
-- `[基于通用规范建议]`
-- `[基于领域常识推断]`
-- `[需进一步核验]`
-- `[示例写法]`
-- `[待用户补充数据]`
-- `[待用户补充原文/原条目]`
+Use `templates/thesis_task_packet.md` when the work needs a compact control object.
 
-## 推荐模板
-按需读取：
-- `templates/thesis_status_report.md`
-- `templates/evidence_register.md`
-- `templates/literature_card.md`
-- `templates/citation_rectification_report.md`
-- `templates/unified_output_protocol.md`
+Campaign mode is appropriate when the user is continuing a thesis project across several rounds, reusing prior diagnosis, or comparing several revision paths.
 
-## 扩展与验证
-- 使用 `subjects.json` 作为学科扩展入口。
-- 使用 `examples.md` 查看典型用户场景。
-- 使用 `references/output_examples.md` 查看输出样式示例。
-- 使用 `trigger_eval_queries.json`、`evals/evals.json`、`TRIGGER_REVIEW.md` 进行触发与路由验证。
-- 使用 `README.md` 查看维护说明、目录职责和验证方法。
+## Routes
+
+Use these explicit routes and aliases when the user or platform prefers slash-style invocation.
+
+### `/scout`
+
+Use for literature search strategy, literature cards, research-status synthesis, gap extraction, and review structure design.
+
+See `roles/scout.md`.
+
+### `/analyze`
+
+Use for experiments, surveys, case studies, regression output, simulation results, computational analysis, and interpretation of evidence already provided by the user.
+
+See `roles/analyze.md`.
+
+### `/draft`
+
+Use for drafting or rewriting abstracts, introductions, methods, results, discussions, conclusions, innovation-point summaries, and chapter transitions.
+
+See `roles/draft.md`.
+
+### `/edit`
+
+Use for polish without pretending there is external feedback: academic rewriting, AI-tone reduction, terminology alignment, logic tightening, and Chinese or bilingual abstract cleanup.
+
+See `roles/edit.md`.
+
+### `/layout`
+
+Use for structure and formatting tasks: title-page order, headings, tables, figures, page numbers, captions, cross-references, appendix placement, and school-template adaptation.
+
+See `roles/layout.md`.
+
+### `/cite`
+
+Use for citation-only work: GB/T 7714-2015 formatting, 正文引文整改, numbering consistency, bibliography cleanup, and checks between in-text citations and the reference list.
+
+See `roles/cite.md`.
+
+### `/revise`
+
+Use only for feedback-driven modification: supervisor comments, blind-review comments, review replies, revision statements, and comment-to-action tracking.
+
+See `roles/revise.md`.
+
+### `/defense`
+
+Use for defense decks, speaking scripts, timing control, likely committee questions, defense-risk scans, and contribution framing.
+
+See `roles/defense.md`.
+
+## Distinguish diagnose, edit, cite, and revise
+
+- The coordinator diagnoses current status, prioritizes risks, and chooses the next move. It does not default into full rewriting.
+- `edit` improves existing text without pretending there is external review feedback.
+- `cite` fixes citation and bibliography integrity without drifting into broad rewriting unless the user requests it.
+- `revise` responds to actual comments or decisions and must preserve the comment-to-action logic.
+
+For status-diagnosis work, the default output contract is:
+
+- `当前阶段判断`
+- `已完成与可保留部分`
+- `主要缺口 / 风险`
+- `可执行下一步`
+- `证据登记`
+- `当前状态总结`
+- `下一步行动计划`
+
+For campaign work, preserve:
+
+- `本轮新增判断`
+- `已排除路径`
+- `后续可复用结论`
+- `下次继续时的起点`
+
+## Wake and merge rules
+
+- Use `wake` when the user provides a checkpoint, memory note, session log, or a continuation request.
+- Recover only the latest trustworthy state. Ignore stale residue that does not change the current frontier.
+- Use `merge` only when several hands worked on independent slices and each hand can return a structured artifact.
+- Merge from artifacts, not from raw conversational summaries.
+- If one hand fails, preserve partial success and continue with the surviving outputs when they still help the user.
+
+## Recovery rules
+
+When the task becomes tangled, recover with the smallest reliable move:
+
+- `context_overload`: compact into `templates/evidence_register.md`, then packetize the highest-risk slice first.
+- `route_collision`: split explicitly, usually `coordinator -> cite`, `coordinator -> revise`, or `coordinator -> draft/edit`.
+- `evidence_gap`: keep the structure, soften conclusions, and mark placeholders instead of fabricating support.
+- `citation_chaos`: normalize the reference list and in-text numbering with `templates/citation_rectification_report.md` before deeper rewriting.
+- `format_uncertain`: isolate school-template rules from general GB/T rules and return a layout checklist instead of overclaiming compliance.
+- `review_fragmented`: normalize comments into an action table or `templates/revision_rationale.md` before entering `/revise`.
+- `defense_crunch`: produce the minimum viable defense package in order: outline, 3-5 minute script, likely questions, then refined slides.
+- `rewrite_without_artifact`: provide a section scaffold, argument skeleton, or example paragraph instead of pretending to revise unseen text.
+- `campaign_drift`: wake from the latest checkpoint, restate the current frontier, and reject residue that no longer matters.
+
+Prefer one recovery attempt before asking the user for more material.
+
+## Validation contract
+
+Before finalizing, check these invariants:
+
+- the chosen route matches the real bottleneck
+- all strong claims are tied to user-provided evidence or clearly labeled heuristics
+- the deliverable is concrete and immediately usable
+- incomplete inputs are reflected as assumptions, not hidden inside confident prose
+- citation and formatting claims respect the priority order: user template first, then GB/T 7713.1-2006, then GB/T 7714-2015, then common thesis practice
+- drafting or formatting outputs include a helpful `ctex` snippet when the user needs reusable manuscript structure
+- the output ends with `当前状态总结` and `下一步行动计划` unless the user explicitly asked for a fragment-only output
+- reusable lessons are distilled into durable artifacts instead of being left as raw transcript residue
+
+## References and templates
+
+- Use `system/coordinator.md`, `system/routing.md`, and `system/guardrails.md` for control rules and hard constraints.
+- Use `templates/thesis_status_report.md` for diagnosis-first tasks.
+- Use `templates/evidence_register.md` when material is long or evidence boundaries matter.
+- Use `templates/literature_card.md` for literature-work packets.
+- Use `templates/citation_rectification_report.md` for citation repair and 正文引文整改.
+- Use `templates/review_reply.md` and `templates/revision_rationale.md` for feedback-driven revision.
+- Use `templates/unified_output_protocol.md` and `templates/rationale_levels.md` to tune explanation depth.
+- Use `templates/thesis_task_packet.md` for broad, mixed, or handed-off work.
+- Use `templates/thesis_checkpoint.md` when the thesis task is likely to continue in later turns.
+- Use `templates/thesis_memory.md` to preserve reusable lessons, risk rules, and "do not repeat" items.
+- Use `templates/thesis_session_log.md` for append-only long-running project traces.
+- Use `references/output_examples.md` when you need house-style examples without bloating the main skill body.
+- Use `subjects.json` as the entry point for subject-specific terminology and theory cues.
+
+## Cross-platform packaging
+
+This repository uses one canonical skill body and thin adapters:
+
+- Codex metadata: `agents/openai.yaml`
+- Codex notes: `platforms/codex/README.md`
+- Claude Code notes: `platforms/claude-code/README.md`
+- OpenClaw notes: `platforms/openclaw/README.md`
+
+The root `SKILL.md` is the source of truth. Platform adapters should stay thin and should not fork the thesis workflow.
