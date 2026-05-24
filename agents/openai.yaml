@@ -1,4 +1,4 @@
 interface:
   display_name: "Thesis Writer"
-  short_description: "Managed Chinese thesis drafting, citation, revision, and defense"
-  default_prompt: "Use $thesis-writer to diagnose the current thesis stage, recover from any checkpoint or task packet below, and execute the highest-leverage next step; 也可以直接用中文发起，例如评估论文状态或继续这个论文任务并先处理正文引文整改。"
+  short_description: "Chinese thesis writing, revision, readiness, and defense"
+  default_prompt: "Use $thesis-writer to recover from any checkpoint or task packet, diagnose the thesis bottleneck, run needed source-coverage/readiness checks, and execute the highest-leverage next step; 也可以直接用中文发起，例如送审前检查、逐条回复盲审意见或整改正文引文。"

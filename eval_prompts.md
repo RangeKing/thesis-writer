@@ -55,3 +55,24 @@
 
 ## Prompt 18 — draft 优先的结果与讨论
 我已经整理好结果分析要点了，直接帮我起草结果与讨论这一节，能直接复制进文档。
+
+## Prompt 19 — 送审前 readiness gate
+我准备明天送审，先别直接润色全文。请按论文最终稿检查思路，帮我判断还需要核验哪些 source coverage、引文、图表公式、附录和学校模板问题，不能确认的地方标出来。
+
+## Prompt 20 — 盲审意见 + citation/layout 混合
+盲审意见说第四章讨论不足、正文引用混乱、附录问卷没有和正文对应，目录里的公式编号也不一致。请先做根因分诊和逐条整改 tracker，不要直接写“已修改完成”。
+
+## Prompt 21 — stale checkpoint
+继续这个论文项目。下面的 checkpoint 是两周前的，但我昨天已经重写了第三章方法和新增了一张结果表。你先判断哪些 checkpoint 结论可能过时，再决定本轮先查什么。
+
+## Prompt 22 — 图表公式附录一致性
+/layout 论文正文引用了图4-3、表4-2、公式(3-1)和附录A问卷，但我不确定 Word 和 PDF 里编号是否一致。请给我一套最终稿一致性排查表。
+
+## Prompt 23 — internal trace cleanup
+/edit 这段修改说明里出现了“/Users/me/project/data.csv”“run_analysis.py”和“checkpoint里已记录”等字样。请帮我改成适合提交给导师和盲审专家看的正式表述。
+
+## Prompt 24 — 普通 Word 负例
+我的普通会议纪要 Word 文档里公式编号和附件说明乱了，帮我整理一下。
+
+## Prompt 25 — general project packet 负例
+这是产品项目的 task packet，里面提到 source coverage 和 gate status。请按项目管理思路继续推进，不要当成论文。

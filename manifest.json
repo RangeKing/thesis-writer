@@ -2,7 +2,7 @@
   "name": "thesis-writer",
   "display_name": "Thesis Writer",
   "description": "面向本科、硕士、博士等学位论文的多角色写作协作 Skill，覆盖阶段诊断、正文起草、结果分析、正文引文整改、引用整理、修改回复、排版建议与答辩准备。",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "author": "Range King",
   "locale": "zh-CN",
   "entrypoint": "SKILL.md",
@@ -22,7 +22,9 @@
     "task_decomposition": true,
     "checkpoint_recovery": true,
     "task_packet": true,
-    "defense_support": true
+    "defense_support": true,
+    "source_coverage": true,
+    "readiness_audits": true
   },
   "recommended_files": [
     "system/coordinator.md",
@@ -47,6 +49,7 @@
     "templates/unified_output_protocol.md",
     "templates/rationale_levels.md",
     "references/output_examples.md",
+    "references/thesis-readiness-audits.md",
     "agents/openai.yaml"
   ],
   "default_language": "zh-CN",

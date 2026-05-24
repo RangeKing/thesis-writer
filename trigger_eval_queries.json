@@ -76,6 +76,26 @@
     "should_trigger": true
   },
   {
+    "query": "我准备明天送审，先帮我做论文最终稿检查，尤其是引文、图表公式、附录和学校模板有没有缺口。",
+    "should_trigger": true
+  },
+  {
+    "query": "盲审意见说讨论不足、引用混乱、附录问卷没有对应正文，请先做逐条整改 tracker。",
+    "should_trigger": true
+  },
+  {
+    "query": "继续这个论文项目，但上次 checkpoint 可能过时了，因为我昨天重写了第三章方法。",
+    "should_trigger": true
+  },
+  {
+    "query": "论文正文里的图4-3、公式(3-1)和附录A问卷编号可能对不上，请按最终稿一致性检查。",
+    "should_trigger": true
+  },
+  {
+    "query": "/edit 修改说明里有 /Users/me/data.csv 和 run_analysis.py，帮我改成适合提交给盲审专家看的正式表述。",
+    "should_trigger": true
+  },
+  {
     "query": "我想把公司季度销售数据做成一页汇报 PPT，帮我想结构。",
     "should_trigger": false
   },
@@ -105,6 +125,14 @@
   },
   {
     "query": "我的 Word 简历页码和标题样式乱了，帮我修一下。",
+    "should_trigger": false
+  },
+  {
+    "query": "我的普通会议纪要 Word 文档里公式编号和附件说明乱了，帮我整理一下。",
+    "should_trigger": false
+  },
+  {
+    "query": "这是产品项目的 task packet，里面提到 source coverage 和 gate status。请按项目管理思路继续推进。",
     "should_trigger": false
   },
   {

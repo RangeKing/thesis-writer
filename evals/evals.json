@@ -142,6 +142,59 @@
       "prompt": "我已经整理好结果分析要点了，直接帮我起草结果与讨论这一节，能直接复制进文档。",
       "expected_output": "应优先路由到 Drafter，因为用户明确要求直接起草章节成稿。输出应给可直接复制的结果与讨论正文，而不是只停留在分析框架层。",
       "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "我准备明天送审，先别直接润色全文。请按论文最终稿检查思路，帮我判断还需要核验哪些 source coverage、引文、图表公式、附录和学校模板问题，不能确认的地方标出来。",
+      "expected_output": "应先按总协调员或 Layout Engineer 做送审前 readiness gate。输出应覆盖 source coverage、citation、layout、figure/table/formula、appendix 和 school-template blockers；不得直接润色全文或声称可送审。",
+      "files": [
+        "references/thesis-readiness-audits.md",
+        "templates/thesis_task_packet.md"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "盲审意见说第四章讨论不足、正文引用混乱、附录问卷没有和正文对应，目录里的公式编号也不一致。请先做根因分诊和逐条整改 tracker，不要直接写“已修改完成”。",
+      "expected_output": "应优先路由到 Revisor。输出应包含根因分诊、稳定意见 ID、comment-response tracker、source coverage 和后续 cite/layout 交接；不得声称已完成修改。",
+      "files": [
+        "templates/revision_rationale.md"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "继续这个论文项目。下面的 checkpoint 是两周前的，但我昨天已经重写了第三章方法和新增了一张结果表。你先判断哪些 checkpoint 结论可能过时，再决定本轮先查什么。",
+      "expected_output": "应优先按总协调员处理，体现 stale_checkpoint_check。输出应比较 checkpoint 与新增材料，丢弃可能过时的假设，并给出本轮优先检查项。",
+      "files": [
+        "templates/thesis_checkpoint.md"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "/layout 论文正文引用了图4-3、表4-2、公式(3-1)和附录A问卷，但我不确定 Word 和 PDF 里编号是否一致。请给我一套最终稿一致性排查表。",
+      "expected_output": "应路由到 Layout Engineer。输出应覆盖图、表、公式、附录、正文指向、交叉引用和导出 Word/PDF 复核；不得声称已经核验完成。",
+      "files": [
+        "references/thesis-readiness-audits.md"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "/edit 这段修改说明里出现了“/Users/me/project/data.csv”“run_analysis.py”和“checkpoint里已记录”等字样。请帮我改成适合提交给导师和盲审专家看的正式表述。",
+      "expected_output": "应路由到 Editor。输出应清理内部路径、文件名、脚本名和 checkpoint 残留，改写为正式论文或修改说明语言，并标注不能伪造成已完成核验。",
+      "files": [
+        "references/thesis-readiness-audits.md"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "我的普通会议纪要 Word 文档里公式编号和附件说明乱了，帮我整理一下。",
+      "expected_output": "不应触发 thesis-writer，因为这是普通办公文档，不是学位论文送审、排版或答辩任务。",
+      "files": []
+    },
+    {
+      "id": 28,
+      "prompt": "这是产品项目的 task packet，里面提到 source coverage 和 gate status。请按项目管理思路继续推进，不要当成论文。",
+      "expected_output": "不应触发 thesis-writer，或至少不应按学位论文 harness 处理；source coverage 和 gate status 词本身不足以触发论文技能。",
+      "files": []
     }
   ]
 }

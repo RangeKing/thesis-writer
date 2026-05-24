@@ -6,6 +6,9 @@
 - 学位层级：
 - 当前阶段：
 - 当前主瓶颈：
+- source_of_truth：
+- context_budget：
+- gate_status：
 
 ## 已完成内容
 
@@ -18,6 +21,8 @@
 - 当前最重要结论：
 - 已排除路径：
 - 仍待核验事项：
+- stale_checkpoint_check：
+- 本轮保留的源材料覆盖要求：
 
 ## 风险与边界
 
@@ -26,9 +31,16 @@
 - 引用风险：
 - 格式风险：
 - 评审 / 答辩风险：
+- source_coverage_gap：
+- appendix_drift：
+- internal_trace_leak：
+- heading_style_drift：
+- equation_format_drift：
+- author_input_needed：
 
 ## 下一步
 
 - 下轮第一步：
 - 建议输入材料：
 - 推荐路由：
+- 下轮必须先检查的 gate：

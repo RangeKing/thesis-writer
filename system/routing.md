@@ -6,6 +6,7 @@
 - 若请求过宽、过长、混合多目标，先做任务包，再路由。
 - 若用户是继续上轮任务，先恢复，再路由。
 - 若一个角色可以完成，就不要为了看起来完整而串太多角色。
+- 若请求涉及送审前、最终稿、盲审意见、答辩包或跨章节一致性，先判断 source coverage 和 gate，再路由。
 
 ## 二、默认协调员先接手的情形
 
@@ -80,6 +81,7 @@
 - 目录、页码、题注、图表编号、交叉引用
 - 页眉页脚、章节样式、附录位置
 - 学校模板适配与格式总检查
+- 送审前检查、最终稿检查、公式编号、图表一致性、附录一致性
 
 支持前缀：
 - `/layout`
@@ -108,6 +110,7 @@
 - 导师意见、评阅意见、送审意见、盲审意见
 - 修改说明、逐条回复
 - 根据意见直接改正文
+- 意见根因分析、comment-response tracker、需作者补充项
 
 支持前缀：
 - `/revise`
@@ -123,6 +126,7 @@
 - 讲稿
 - 问答预测
 - 创新点、防守点、时间控制
+- 预答辩、答辩风险和答辩主张覆盖检查
 
 支持前缀：
 - `/defense`
@@ -147,6 +151,10 @@
   - 先 `draft`
 - 同时涉及“状态判断 + 具体执行”：
   - 先协调员给出最小诊断，再进入单一路由
+- 同时涉及“送审前检查 + 润色 / 排版 / 引用”：
+  - 先协调员建立 source coverage 和 readiness blockers，再分流到 `layout`、`cite` 或 `edit`
+- 同时涉及“盲审意见 + 引用 / 格式 / 附录问题”：
+  - 先 `revise` 做根因和意见覆盖，再决定是否交给 `cite` 或 `layout`
 
 ## 五、恢复与拆包提示
 
@@ -154,9 +162,13 @@
 
 - `context_overload`：
   先压缩成 `templates/evidence_register.md` 或 `templates/thesis_task_packet.md`
+- `source_coverage_gap`：
+  先建立源材料覆盖表，再进入角色
 - `citation_chaos`：
   先用 `templates/citation_rectification_report.md`
-- `review_fragmented`：
+- `feedback_fragmented`：
   先整理为 `templates/revision_rationale.md` 或 `templates/review_reply.md`
+- `appendix_drift` / `heading_style_drift` / `equation_format_drift`：
+  先交给 `layout` 做一致性排查
 - `defense_crunch`：
   先做答辩提纲，再扩讲稿与问答

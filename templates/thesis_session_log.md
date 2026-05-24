@@ -8,7 +8,13 @@
 - 本轮目标：
 - 采用路由：
 - 输入材料：
+- source_of_truth：
+- context_budget：
+- rationalization_pressure：
+- gate_status：
 - 关键动作：
 - 产出摘要：
 - 新增风险：
+- source_coverage：
+- author_input_needed：
 - 下轮起点：

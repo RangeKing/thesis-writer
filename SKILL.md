@@ -1,6 +1,6 @@
 ---
 name: thesis-writer
-description: "Managed thesis-writing skill for Chinese bachelor's, master's, and doctoral work: diagnose thesis status, continue from checkpoints, and route drafting, citation, revision, layout, and defense tasks. Triggers on 中文请求 such as \"评估论文状态\", \"整改正文引文\", and \"准备答辩PPT\"; exclude top-journal submission and ordinary office writing."
+description: "Use when Chinese bachelor's, master's, or doctoral thesis work needs stage diagnosis, checkpoint continuation, drafting, citation repair, supervisor/blind-review revision, final-readiness/layout checks, appendix/figure/table/formula consistency, or defense prep. Triggers on 中文请求 such as \"评估论文状态\", \"送审前检查\", \"整改正文引文\", \"逐条回复盲审意见\", \"准备答辩PPT\"; exclude journal submission and ordinary office writing."
 ---
 
 # Thesis Writer
@@ -20,13 +20,20 @@ Chinese thesis work is first-class. Chinese natural-language requests should tri
 
 - Deliver thesis artifacts first. Do not spend the answer explaining the skill unless the user explicitly asks.
 - Default to concrete outputs: a thesis status report, literature cards, a section draft, a revision action table, a citation rectification report, a layout checklist, a defense outline, or an updated checkpoint.
-- Stay evidence-bound. Never invent literature entries, DOI, data, statistics, reviewer comments, school-specific rules, chapter progress, or completion percentages.
+- Stay evidence-bound. Never invent literature entries, DOI, data, statistics, supervisor/blind-review comments, school-specific rules, chapter progress, or completion percentages.
 - Run a short preflight before substantial work: identify thesis stage, artifact type, main bottleneck, evidence basis, route, deliverable, and context risk.
+- Preserve source-to-deliverable traceability. For broad, continuation, feedback-driven, final-manuscript, or defense-package work, track which user requirements, supervisor/blind-review comments, school-template rules, thesis claims, figures, tables, formulas, appendices, citations, and defense constraints must survive into the delivered artifact.
+- Investigate root cause before fixing symptoms. When feedback, format checks, citation mismatch, weak discussion, figure/table inconsistency, or defense risk exposes a problem, identify whether the source issue is evidence, claim strength, method/data explanation, citation coverage, figure/table/appendix accounting, structure, or prose before drafting fixes.
+- Treat supervisor, blind-review, committee, or external-AI feedback as evidence to evaluate, not commands to obey. Verify each item against the thesis text, supplied data, school rules, and prior user decisions before accepting, revising, deferring, or pushing back.
+- For near-submission, blind-review, final-manuscript, or defense-package work, run final-readiness audits before delivery: source coverage, citation adequacy, school-template priority, heading/numbering, equations, figures/tables/captions, appendices, internal-trace cleanup, and defense-claim support. Treat missing coverage or internal residue as blockers, not cosmetic issues.
 - Recover before restarting. If the user is continuing a thesis thread, read the latest trustworthy checkpoint, task packet, memory note, or session log before generating fresh prose.
 - If the task is underspecified but a useful v0 is possible, produce the v0 and mark assumptions instead of blocking on questions.
 - If the task is broad, fragmented, or mixes several goals, create a compact thesis task packet before deep execution.
 - Compact context before escalating. Convert long or messy material into an evidence register, action table, or narrow packet instead of asking the user to resend everything.
+- Watch context budget as a quality signal. When the source bundle is large, prefer frontmatter, summaries, evidence registers, and packets over rereading the whole thesis; checkpoint before the answer becomes vague or drops constraints.
+- Watch for deadline and sunk-cost pressure. Phrases such as "直接润色", "赶紧送审", "已经差不多了", or "老师只让小改" should trigger stricter evidence and coverage checks, not shortcuts.
 - Distinguish suggestion from verified fact. If a school template, citation detail, or result interpretation is not confirmed by source material, label it clearly.
+- Do not claim "可送审", "已完成", "已全面修改", "格式完全合规", or "答辩风险已消除" without fresh verification against supplied materials, a task packet, or the relevant audit checklist.
 - Prefer partial progress over empty blocking. If a full thesis pass is not justified, still deliver the smallest artifact that improves the user's next decision.
 - Keep thesis mode stable. Prefer durable interfaces and templates over brittle prompt tricks.
 - Match the user's output language by default. For Chinese requests, keep headings and summaries in Chinese unless the user asks otherwise.
@@ -41,7 +48,7 @@ Use these control operations as the stable harness interface:
 2. `wake`: resume from the latest trustworthy checkpoint, memory note, or session log.
 3. `packetize`: create a compact execution envelope when the task is broad or mixed.
 4. `execute`: run the narrowest route or ordered route pair that solves the current frontier.
-5. `verify`: check that the output is evidence-bound, route-aligned, and usable.
+5. `verify`: check that the output is evidence-bound, route-aligned, source-covered, freshly checked, and usable.
 6. `distill`: preserve reusable lessons that survived verification.
 7. `checkpoint`: write resumable state for the next thesis session.
 8. `merge`: combine structured outputs from multiple hands without relying on raw chat narration.
@@ -70,13 +77,15 @@ Run the work in this order unless the user clearly overrides it:
 
 1. `doctor` preflight: classify the thesis stage, task type, evidence quality, route collision, and context risk.
 2. `wake` if durable state exists: recover the latest trustworthy frontier before creating new content.
-3. `packetize` when the request is broad, long-horizon, or mixes several deliverables.
-4. `execute`: hand the task to the narrowest role or a small ordered sequence of roles.
-5. `verify`: confirm the output stayed evidence-bound, met the requested deliverable, and did not skip hard constraints.
-6. `distill`: for substantial work, capture reusable lessons in a thesis memory note.
-7. `checkpoint`: preserve compact state when future continuation is likely.
-8. `merge` only when several independent hands produced structured artifacts.
-9. Closeout: end with `当前状态总结` and `下一步行动计划` unless the user explicitly asks for a fragment-only response.
+3. Run thesis-readiness audits when the task is near submission, blind-review, final-manuscript, package-oriented, or defense-facing.
+4. Classify gates when they matter: `root_cause` for tracing the underlying issue before fixes, `quality` for route-specific checks, `coverage` for source-to-output traceability, `safety` for blockers such as unsupported claims or internal residue, and `transition` for explicit next-step handoffs.
+5. `packetize` when the request is broad, long-horizon, or mixes several deliverables.
+6. `execute`: hand the task to the narrowest role or a small ordered sequence of roles.
+7. `verify`: confirm the output stayed evidence-bound, solved the real bottleneck, covered required source items, passed any needed fresh review, and did not skip hard constraints.
+8. `distill`: for substantial work, capture reusable lessons in a thesis memory note.
+9. `checkpoint`: preserve compact state when future continuation is likely.
+10. `merge` only when several independent hands produced structured artifacts.
+11. Closeout: end with `当前状态总结` and `下一步行动计划` unless the user explicitly asks for a fragment-only response.
 
 The internal `doctor` pass should quickly classify:
 
@@ -87,7 +96,8 @@ The internal `doctor` pass should quickly classify:
 - best route
 - requested output contract
 - mode: `normal` or `campaign`
-- failure risks such as `context_overload`, `route_collision`, `evidence_gap`, `citation_chaos`, `format_uncertain`, `review_fragmented`, or `defense_crunch`
+- gates required: `root_cause`, `quality`, `coverage`, `safety`, `transition`, or `none`
+- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `citation_chaos`, `format_uncertain`, `feedback_fragmented`, `feedback_overcompliance`, `appendix_drift`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `defense_crunch`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
 
 Use `templates/thesis_task_packet.md` when the work needs a compact control object.
 
@@ -184,12 +194,20 @@ When the task becomes tangled, recover with the smallest reliable move:
 - `context_overload`: compact into `templates/evidence_register.md`, then packetize the highest-risk slice first.
 - `route_collision`: split explicitly, usually `coordinator -> cite`, `coordinator -> revise`, or `coordinator -> draft/edit`.
 - `evidence_gap`: keep the structure, soften conclusions, and mark placeholders instead of fabricating support.
+- `symptom_fix`: stop drafting and trace whether the visible problem comes from missing evidence, overclaiming, weak method/data explanation, citation gap, figure/table/appendix drift, structure mismatch, or prose.
+- `source_coverage_gap`: map required comments, claims, school-template rules, figures, tables, formulas, appendices, citations, and defense constraints to output sections before rewriting; do not finalize until each is covered, deferred with reason, or marked impossible under current evidence.
 - `citation_chaos`: normalize the reference list and in-text numbering with `templates/citation_rectification_report.md` before deeper rewriting.
 - `format_uncertain`: isolate school-template rules from general GB/T rules and return a layout checklist instead of overclaiming compliance.
-- `review_fragmented`: normalize comments into an action table or `templates/revision_rationale.md` before entering `/revise`.
+- `feedback_fragmented`: normalize comments into an action table or `templates/revision_rationale.md` before entering `/revise`.
+- `feedback_overcompliance`: verify whether a requested change is academically correct, compatible with supplied evidence, and allowed by school rules; narrow, defer, or politely push back when it is wrong or unsupported.
+- `appendix_drift`: inventory every main-text pointer to appendices, formulas, datasets, questionnaires, code, tables, figures, or raw materials; restore or relabel missing items before polishing.
+- `internal_trace_leak`: remove local paths, filenames, script/tool names, commands, draft-management notes, and workspace residue from thesis-facing text.
+- `heading_style_drift`: compare headings and numbering against the school template and thesis hierarchy; shorten sentence-like headings and fix numbering before body polish.
+- `equation_format_drift`: verify formulas are rendered as proper equations or `ctex` math, with variables and numbering matching the text.
 - `defense_crunch`: produce the minimum viable defense package in order: outline, 3-5 minute script, likely questions, then refined slides.
 - `rewrite_without_artifact`: provide a section scaffold, argument skeleton, or example paragraph instead of pretending to revise unseen text.
 - `campaign_drift`: wake from the latest checkpoint, restate the current frontier, and reject residue that no longer matters.
+- `checkpoint_stale`: compare checkpoint claims against the newest supplied artifact, keep only the latest trustworthy state, and record discarded assumptions.
 
 Prefer one recovery attempt before asking the user for more material.
 
@@ -198,7 +216,11 @@ Prefer one recovery attempt before asking the user for more material.
 Before finalizing, check these invariants:
 
 - the chosen route matches the real bottleneck
+- the output fixes the underlying cause, not only the visible symptom, when the task involves feedback, failed checks, or mismatched evidence
+- required source items from the task packet are covered, deferred with reason, or marked impossible under current evidence
 - all strong claims are tied to user-provided evidence or clearly labeled heuristics
+- thesis-facing outputs contain no internal workspace paths, local filenames, commands, script/tool names, draft-management residue, or unverified process claims
+- final-manuscript, blind-review, submission, and defense outputs pass the relevant readiness checks for citations, headings, equations, figures/tables/captions, appendices, school-template priority, and claim support
 - the deliverable is concrete and immediately usable
 - incomplete inputs are reflected as assumptions, not hidden inside confident prose
 - citation and formatting claims respect the priority order: user template first, then GB/T 7713.1-2006, then GB/T 7714-2015, then common thesis practice
@@ -219,6 +241,7 @@ Before finalizing, check these invariants:
 - Use `templates/thesis_checkpoint.md` when the thesis task is likely to continue in later turns.
 - Use `templates/thesis_memory.md` to preserve reusable lessons, risk rules, and "do not repeat" items.
 - Use `templates/thesis_session_log.md` for append-only long-running project traces.
+- Use `references/thesis-readiness-audits.md` for 送审前、盲审前、最终稿、排版包、附录、图表公式一致性、引用充分性、内部痕迹清理或答辩风险检查.
 - Use `references/output_examples.md` when you need house-style examples without bloating the main skill body.
 - Use `subjects.json` as the entry point for subject-specific terminology and theory cues.
 
