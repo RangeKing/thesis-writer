@@ -24,7 +24,9 @@
     "task_packet": true,
     "defense_support": true,
     "source_coverage": true,
-    "readiness_audits": true
+    "readiness_audits": true,
+    "readiness_scorecard": true,
+    "parameter_provenance": true
   },
   "recommended_files": [
     "system/coordinator.md",
@@ -42,6 +44,7 @@
     "templates/evidence_register.md",
     "templates/citation_rectification_report.md",
     "templates/thesis_task_packet.md",
+    "templates/thesis_readiness_scorecard.md",
     "templates/thesis_checkpoint.md",
     "templates/thesis_memory.md",
     "templates/thesis_session_log.md",
@@ -50,6 +53,7 @@
     "templates/rationale_levels.md",
     "references/output_examples.md",
     "references/thesis-readiness-audits.md",
+    "references/thesis-readiness-scorecard.md",
     "agents/openai.yaml"
   ],
   "default_language": "zh-CN",

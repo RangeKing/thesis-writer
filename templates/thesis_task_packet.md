@@ -9,6 +9,7 @@
 - context_budget：low / medium / high
 - rationalization_pressure：low / medium / high
 - stale_checkpoint_check：无需 / 已检查 / 可能过时
+- readiness_scorecard：not_requested / requested / completed / provisional
 
 ## 论文上下文
 
@@ -29,6 +30,7 @@
 - 用户已提供材料：
 - 已确认事实：
 - 可直接复用文本 / 数据 / 条目：
+- 已确认数值 / 参数 / 量表 / 权重 / 阈值：
 - 需进一步核验内容：
 
 ## Source Coverage
@@ -41,13 +43,14 @@
 | 论文核心论断 |  | covered / deferred / impossible / unknown |  |
 | 图 / 表 / 公式 / 附录 |  | covered / deferred / impossible / unknown |  |
 | 正文引文 / 参考文献 |  | covered / deferred / impossible / unknown |  |
+| 数值 / 参数 / 量表 / 权重 / 阈值 |  | covered / deferred / impossible / unknown |  |
 | 答辩约束 |  | covered / deferred / impossible / unknown |  |
 
 ## Gate Status
 
 - root_cause：
   - required：true / false
-  - likely_source：evidence / claim / method_data / citation / figure_table_appendix / structure / prose / unknown
+  - likely_source：evidence / claim / method_data / parameter_provenance / citation / figure_table_appendix / structure / prose / unknown
   - checked_before_drafting：true / false
 - quality：
   - required：true / false
@@ -58,6 +61,11 @@
 - safety：
   - required：true / false
   - blockers：
+- readiness_score：
+  - required：true / false
+  - evidence_basis：complete_thesis / thesis_only / partial_artifact / verbal_summary
+  - confidence：high / medium / low
+  - cap_applied：
 - transition：
   - required：true / false
   - next_step：
@@ -65,6 +73,7 @@
 ## 执行边界
 
 - 不得编造事项：
+- 数值 / 参数来源边界：
 - 本轮暂不处理事项：
 - 若模板与通用规范冲突，以何者为准：
 - author_input_needed：

@@ -76,3 +76,9 @@
 
 ## Prompt 25 — general project packet 负例
 这是产品项目的 task packet，里面提到 source coverage 和 gate status。请按项目管理思路继续推进，不要当成论文。
+
+## Prompt 26 — thesis-readiness scorecard
+我想知道这篇硕士论文现在离送审还有多远，能不能给一个差距评分？我只提供了目录、摘要、第四章结果表和学校格式截图，先别直接润色全文。
+
+## Prompt 27 — parameter provenance
+/analyze 我第四章用了一个综合评价指标，里面有权重、阈值和敏感性范围，但这些值是我凭经验先设的。请先帮我判断能不能写进论文结果，再给我一个需要补来源的清单。

@@ -8,6 +8,7 @@ Use this reference when the task is 送审前、盲审前、最终稿、排版�
 - 任务涉及学校模板、目录、页码、图表题注、公式编号、附录、交叉引用、参考文献或导出 Word/PDF
 - 任务涉及导师 / 盲审 / 评阅意见的逐条回复或修改说明
 - 答辩 PPT / 讲稿需要证明贡献、创新点、结果和防守点来自论文材料
+- 用户要求“论文评分”“完成度”“差距”“能不能送审/盲审/答辩”等 readiness scorecard
 
 ## Audit 1: Source Coverage
 
@@ -37,6 +38,13 @@ Use this reference when the task is 送审前、盲审前、最终稿、排版�
 - 公式应为正式公式对象或可渲染的 `ctex` 数学环境；变量、编号和正文解释一致。
 - 导出的 Word / PDF 需要重新抽查，因为导出过程可能引入格式漂移。
 
+## Audit 3.5: Numerical And Parameter Provenance
+
+- 公式参数、模型系数、阈值、权重、问卷量表、样本量假设、敏感性范围和场景边界是否有来源。
+- 来源可以是用户提供数据、学校/学院规则、用户提供文献、明确规范、透明推导或仅用于规划的占位标记。
+- 占位值不能支撑终稿结论、创新点、送审判断或答辩防守话术。
+- 若参数来源不完整，输出参数来源缺口表，而不是直接写成“结果表明”。
+
 ## Audit 4: Figure, Table, Formula, Appendix Consistency
 
 - 正文提到的每个图、表、公式、附录、问卷、代码或数据说明都应真实存在。
@@ -62,6 +70,12 @@ Use this reference when the task is 送审前、盲审前、最终稿、排版�
 - 不把局限性包装成已经解决的问题。
 - 答辩风险只能降低，不能在未演练或未核验材料时宣称消除。
 
+## Audit 7: Thesis Readiness Scorecard
+
+Use `references/thesis-readiness-scorecard.md` and `templates/thesis_readiness_scorecard.md` when the user asks for a score, gap, completion distance, submission readiness, blind-review readiness, final-manuscript readiness, or defense readiness.
+
+The scorecard is a capped heuristic diagnosis. It is not a pass probability, school decision prediction, defense result prediction, or exact completion percentage. Apply caps for missing thesis artifacts, unsupported central claims, parameter provenance gaps, citation drift, figure/table/formula/appendix drift, layout blockers, internal trace leakage, or missing defense support.
+
 ## Output Contract
 
 Use a compact report:
@@ -69,6 +83,7 @@ Use a compact report:
 - `Readiness status`: clear / blockers found / not checked
 - `Coverage blockers`
 - `Citation / layout / appendix blockers`
+- `Numerical / parameter provenance blockers`
 - `Internal trace cleanup`
 - `Author input needed`
 - `Next action before claiming readiness`

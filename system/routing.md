@@ -7,6 +7,7 @@
 - 若用户是继续上轮任务，先恢复，再路由。
 - 若一个角色可以完成，就不要为了看起来完整而串太多角色。
 - 若请求涉及送审前、最终稿、盲审意见、答辩包或跨章节一致性，先判断 source coverage 和 gate，再路由。
+- 若请求涉及评分、差距、完成度、能否送审、能否盲审或答辩准备度，先由协调员生成 thesis-readiness scorecard，再决定是否进入 `layout`、`cite`、`revise`、`analyze` 或 `defense`。
 
 ## 二、默认协调员先接手的情形
 
@@ -17,6 +18,7 @@
 - 用户一次发来目录、摘要、正文、修改意见、参考文献混合包
 - 用户只说“帮我把论文弄好”“继续推进这个论文”
 - 用户任务同时涉及诊断、写作、格式、引用
+- 用户要求“论文完成度”“送审评分”“离毕业/盲审/答辩还有多远”，但没有指定单一角色
 
 ## 三、角色路由
 
@@ -41,6 +43,7 @@
 - 实验、问卷、案例、回归、统计、仿真、模型结果分析
 - 代码、图表、公式推导
 - 数据结果的学术化解释
+- 参数来源、量表/权重、阈值、样本量、敏感性范围和模型设置的可追溯性检查
 
 支持前缀：
 - `/analyze`
@@ -82,6 +85,7 @@
 - 页眉页脚、章节样式、附录位置
 - 学校模板适配与格式总检查
 - 送审前检查、最终稿检查、公式编号、图表一致性、附录一致性
+- 送审 / 盲审 / 最终稿 readiness scorecard 中的格式、图表公式、附录和内部痕迹维度
 
 支持前缀：
 - `/layout`
@@ -98,6 +102,7 @@
 - 正文引文整改
 - 编号跳号、重号、漏引、错引
 - 正文与文后列表一致性检查
+- 数值、公式、方法选择、图表结论和核心论断的引用支撑覆盖
 
 支持前缀：
 - `/cite`
@@ -127,6 +132,7 @@
 - 问答预测
 - 创新点、防守点、时间控制
 - 预答辩、答辩风险和答辩主张覆盖检查
+- defense readiness scorecard 中的创新点、贡献点、主张覆盖和防守依据
 
 支持前缀：
 - `/defense`
@@ -153,6 +159,10 @@
   - 先协调员给出最小诊断，再进入单一路由
 - 同时涉及“送审前检查 + 润色 / 排版 / 引用”：
   - 先协调员建立 source coverage 和 readiness blockers，再分流到 `layout`、`cite` 或 `edit`
+- 同时涉及“评分 / 差距 / 完成度 + 直接润色 / 起草”：
+  - 先生成 capped thesis-readiness scorecard；分数只作为缺口诊断，不作为通过率、学校决定预测或精确完成百分比
+- 同时涉及“数值 / 参数来源 + 正文成稿”：
+  - 先由 `analyze` 或协调员确认来源、推导和占位边界，再进入 `draft`
 - 同时涉及“盲审意见 + 引用 / 格式 / 附录问题”：
   - 先 `revise` 做根因和意见覆盖，再决定是否交给 `cite` 或 `layout`
 
@@ -166,6 +176,10 @@
   先建立源材料覆盖表，再进入角色
 - `citation_chaos`：
   先用 `templates/citation_rectification_report.md`
+- `parameter_provenance_gap`：
+  先建立参数/数值来源表，再进入分析、起草或答辩主张包装
+- `readiness_score_gap`：
+  先用 `templates/thesis_readiness_scorecard.md` 找到封顶项和前三个修复维度，再路由到对应角色
 - `feedback_fragmented`：
   先整理为 `templates/revision_rationale.md` 或 `templates/review_reply.md`
 - `appendix_drift` / `heading_style_drift` / `equation_format_drift`：

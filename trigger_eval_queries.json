@@ -96,6 +96,14 @@
     "should_trigger": true
   },
   {
+    "query": "我想知道硕士论文现在离送审还有多远，只给你目录、摘要和第四章结果表，能不能先做一个差距评分，不要直接润色全文。",
+    "should_trigger": true
+  },
+  {
+    "query": "/analyze 我第四章综合评价指标里的权重和阈值是凭经验设的，先帮我查参数来源风险，再告诉我哪些不能直接写进论文结果。",
+    "should_trigger": true
+  },
+  {
     "query": "我想把公司季度销售数据做成一页汇报 PPT，帮我想结构。",
     "should_trigger": false
   },

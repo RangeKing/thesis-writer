@@ -34,7 +34,7 @@
 - `templates/`
   诊断、证据压缩、引文整改、修改说明，以及新增的 task packet / checkpoint / memory / session log。
 - `references/`
-  输出示例、送审/最终稿 readiness audit 与补充参考，不把大段示例塞回主 skill。
+  输出示例、送审/最终稿 readiness audit、readiness scorecard 与补充参考，不把大段示例塞回主 skill。
 - `agents/openai.yaml`
   Codex UI 元数据。
 - `platforms/`
@@ -47,7 +47,8 @@
 3. 若请求过大或混杂，先压缩成 task packet。
 4. 再进入最窄的角色执行。
 5. 输出前做真实性、source coverage、gate 和规范边界校验。
-6. 结尾保留 `当前状态总结` 与 `下一步行动计划`。
+6. 对论文评分、送审差距、参数来源和答辩准备度保持启发式诊断边界，不把分数写成通过率或完成百分比。
+7. 结尾保留 `当前状态总结` 与 `下一步行动计划`。
 
 ## 角色索引
 
