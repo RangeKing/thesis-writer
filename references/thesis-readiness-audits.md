@@ -51,6 +51,17 @@ Use this reference when the task is 送审前、盲审前、最终稿、排版�
 - 编号、标题、变量名、单位、样本范围、数据来源和正文解释要一致。
 - 附录不能只被正文承诺而没有内容；缺失时改为待补或删除正文指向。
 - 图表结论不能强于用户提供的数据或分析结果。
+- 对最终导出的 Word/PDF 或图片，检查图中文字是否越界、图例/色标是否完整、空白是否异常、题注是否贴近对象、缩放后是否仍可读。
+
+## Audit 4.5: Final Delivered Artifact Smoke Check
+
+当用户提供 `.docx`、PDF、最终图件、答辩 PPT 或明确要求“最终稿 / 送审包 / 盲审包 / 答辩包”时，不要只读源 Markdown、目录或 checkpoint。最终交付物本身可能引入公式对象丢失、题注错位、图表缩放、交叉引用失效、空白异常或内部痕迹残留。
+
+- Word 终稿：检查公式是否为公式对象或来自可渲染 `ctex` 数学源；表格是否是真表格；图是否真实嵌入；交叉引用、目录、页码和题注是否在导出后仍对应。
+- PDF 终稿：抽查目录、页码、页眉页脚、图表题注、公式编号、参考文献和附录指向；注意分页后标题孤行、图表断裂和空白异常。
+- 图件：检查导出后的边界、文字可读性、留白平衡、图例/单位/色标和正文结论是否一致。
+- 内部痕迹：检查路径、文件名、脚本名、命令、checkpoint、task packet、workspace 或“本轮生成”等过程词是否进入 thesis-facing 文本。
+- 可用 `scripts/thesis_docx_smoke_check.py` 对 `.docx` 做内部 smoke check；对用户输出只汇报论文风险和需复核项，不暴露脚本过程，除非用户明确询问。
 
 ## Audit 5: Clean Thesis-Facing Text
 
@@ -84,6 +95,7 @@ Use a compact report:
 - `Coverage blockers`
 - `Citation / layout / appendix blockers`
 - `Numerical / parameter provenance blockers`
+- `Final artifact smoke-check blockers`
 - `Internal trace cleanup`
 - `Author input needed`
 - `Next action before claiming readiness`

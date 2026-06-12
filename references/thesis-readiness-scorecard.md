@@ -8,7 +8,30 @@ The scorecard turns a thesis-readiness assessment into a structured gap artifact
 
 The score is not a pass probability, school decision prediction, defense result prediction, or exact completion percentage. It is a heuristic diagnosis of visible gaps under the materials currently available.
 
+The score is a calibration tool for repair loops, not encouragement. A useful low score protects the user from false readiness. Smooth prose, complete filenames, or a clean-looking package cannot compensate for unsupported claims, missing appendix content, broken citations, formula drift, or uninspected final exports.
+
 Do not use the score to hide uncertainty. If the thesis text, school template, figures, tables, appendices, references, supervisor comments, or defense materials are incomplete, mark confidence as low or provisional and apply the relevant cap.
+
+## Score bands and calibration
+
+Calibrate every score against these bands for the stated target state: proposal, submission, blind review, final manuscript, school-template package, or defense.
+
+| Band | Meaning |
+|---|---|
+| 0-49 | Not ready. Core artifact, evidence, methods, citations, or thesis structure is missing or unreliable. Do not submit or defend from this state. |
+| 50-64 | Major repair. A thesis shape exists, but serious evidence, method, citation, structure, format, or defense gaps remain. |
+| 65-79 | Focused repair. The project is usable for targeted revision, but one or more material blockers still prevent confident submission, blind review, finalization, or defense use. |
+| 80-89 | Near ready for the stated target after final checks. Expect supervisor, blind-review, format, or defense comments unless the listed blockers are resolved. |
+| 90-99 | Very strong and rare. Complete inspectable artifacts are available, final exports have been checked, and only minor residual issues remain. |
+| 100 | Reserved for a near-perfect thesis package where a strict supervisor or blind reviewer would struggle to find meaningful issues. Treat any computed 100 as a signal to re-audit before reporting it. |
+
+Calibration rules:
+
+- Most partial theses, fluent AI-rewritten chapters, and package-only checks should honestly land below 80 on first scoring.
+- When uncertain between adjacent scores or bands, report the lower one.
+- Always state the band meaning next to the number.
+- Do not raise a score between iterations unless a specific blocker was fixed and freshly verified.
+- Scores at or above 90/100 require complete inspectable artifacts, no fatal or major unresolved flaw, final Word/PDF or delivered-file checks where applicable, and an explicit list of remaining minor issues.
 
 ## Mandatory triggers
 
@@ -23,16 +46,26 @@ Run this scorecard when any of the following is true:
 
 Classify what was actually inspected:
 
-- `complete_thesis`: main text, references, figures/tables, formulas, appendices, and target requirements were available.
+- `complete_final_package`: main text, references, figures/tables, formulas, appendices, target requirements, and final Word/PDF or defense exports were available.
+- `complete_thesis`: main text, references, figures/tables, formulas, appendices, and target requirements were available, but final exports were not fully inspected.
 - `thesis_only`: thesis text was available, but some package, template, appendix, export, or defense materials were missing.
 - `partial_artifact`: only selected sections, a table/figure set, a checkpoint, or comments were available.
 - `verbal_summary`: no inspectable thesis artifact was available.
 
 Set confidence:
 
-- `high`: complete thesis or enough source artifacts and target requirements were inspected.
+- `high`: complete final package or enough source artifacts, target requirements, and final exports were inspected.
 - `medium`: thesis text is available, but package, template, appendix, export, or defense checks are incomplete.
 - `low`: only partial artifacts, old checkpoints, screenshots, or verbal summaries were available.
+
+## Conservative scoring defaults
+
+- Award points only for inspected evidence. Plausible but unseen strengths do not count.
+- If a dimension cannot be inspected, score it at no more than 40% of its maximum and mark it provisional.
+- Strong prose affects only the writing dimension. It does not repair weak evidence, invented support, missing references, broken cross-references, or formula/object drift.
+- A fatal flaw caps the total below 60 until fixed and rechecked.
+- A major unresolved flaw caps the total below 80 unless the output clearly explains why it does not block the stated target.
+- Package cleanliness is an entry check, not proof of readiness.
 
 ## Scoring dimensions
 
@@ -61,11 +94,26 @@ Apply caps after summing the dimensions. Explain every cap.
 - Serious methods opacity, unclear data basis, missing formula definitions, or non-reproducible analysis basis: cap at 65.
 - Figure, table, equation, appendix, or citation drift affecting key claims: cap at 70.
 - Missing or clearly inadequate citation coverage for core thesis claims: cap at 75.
+- Readiness score based mainly on package presence, word count, or formatting appearance rather than thesis evidence and final artifact checks: cap at 75.
 - School-template, Word/PDF export, or final-layout blocker: cap at 80.
+- Formula-bearing Word final稿 has formula-like text but no verified equation objects and no clean `ctex` source fallback: cap at 80.
 - Internal trace leakage, local filenames, scripts, commands, or checkpoint residue in thesis-facing text: cap at 80.
 - Missing defense package support for claimed innovations or likely Q&A: cap at 85 for defense readiness.
+- Final Word/PDF, rendered figures, tables, appendices, or defense slides were not inspected when the target is final submission or defense: cap confidence at medium and cap at 85.
 
 Caps do not imply the thesis is weak overall; they identify why it is not yet credible for the stated target state.
+
+## High-score gates
+
+Before reporting 90/100 or higher, verify all of the following:
+
+- The evidence basis is `complete_final_package` or a clearly equivalent inspected bundle.
+- No fatal or major blocker remains in methods, data, claims, citations, figures/tables/formulas, appendices, school-template compliance, or defense support.
+- Final Word/PDF exports or delivered slides were inspected when they are part of the target state.
+- Formula-bearing Word outputs contain proper equation objects, or the user has a clean `ctex` math source that will render correctly in the final pipeline.
+- The remaining issues are listed as minor, bounded, and not score-limiting for the stated target.
+
+If any high-score gate is unchecked, do not report 90+. Lower the score or mark the score provisional with an active cap.
 
 ## Repair loop
 
@@ -85,8 +133,12 @@ When this scorecard is triggered, return:
 
 - `Target and evidence basis`
 - `Overall readiness`
+- `Score band meaning`
 - `Score by dimension`
 - `Blocking caps`
+- `High-score gates` when score is near or above 90
+- `Blockers to the next band`
+- `Path to higher bands`
 - `Highest-leverage repairs`
 - `Next thesis repair loop`
 - `Rescore conditions`

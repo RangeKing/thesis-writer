@@ -8,6 +8,7 @@
 - 若一个角色可以完成，就不要为了看起来完整而串太多角色。
 - 若请求涉及送审前、最终稿、盲审意见、答辩包或跨章节一致性，先判断 source coverage 和 gate，再路由。
 - 若请求涉及评分、差距、完成度、能否送审、能否盲审或答辩准备度，先由协调员生成 thesis-readiness scorecard，再决定是否进入 `layout`、`cite`、`revise`、`analyze` 或 `defense`。
+- 若请求涉及最终 Word/PDF、导出稿、送审包、盲审包、答辩包、公式对象、图件渲染、空白异常或内部痕迹，先把最终交付物本身纳入检查，不要只看源稿或 checkpoint。
 
 ## 二、默认协调员先接手的情形
 
@@ -85,6 +86,7 @@
 - 页眉页脚、章节样式、附录位置
 - 学校模板适配与格式总检查
 - 送审前检查、最终稿检查、公式编号、图表一致性、附录一致性
+- 最终 Word/PDF/导出文件的公式对象、图表题注、分页、交叉引用、空白和内部痕迹检查
 - 送审 / 盲审 / 最终稿 readiness scorecard 中的格式、图表公式、附录和内部痕迹维度
 
 支持前缀：
@@ -160,7 +162,7 @@
 - 同时涉及“送审前检查 + 润色 / 排版 / 引用”：
   - 先协调员建立 source coverage 和 readiness blockers，再分流到 `layout`、`cite` 或 `edit`
 - 同时涉及“评分 / 差距 / 完成度 + 直接润色 / 起草”：
-  - 先生成 capped thesis-readiness scorecard；分数只作为缺口诊断，不作为通过率、学校决定预测或精确完成百分比
+  - 先生成 capped thesis-readiness scorecard；分数只作为缺口诊断，不作为通过率、学校决定预测或精确完成百分比；高分必须说明分带含义、封顶项、下一档阻塞和最终交付物核验范围
 - 同时涉及“数值 / 参数来源 + 正文成稿”：
   - 先由 `analyze` 或协调员确认来源、推导和占位边界，再进入 `draft`
 - 同时涉及“盲审意见 + 引用 / 格式 / 附录问题”：
@@ -180,9 +182,13 @@
   先建立参数/数值来源表，再进入分析、起草或答辩主张包装
 - `readiness_score_gap`：
   先用 `templates/thesis_readiness_scorecard.md` 找到封顶项和前三个修复维度，再路由到对应角色
+- `score_inflation`：
+  先按严格分带重算，检查高分是否来自文字顺滑、文件齐全或旧 checkpoint，而不是已核验的证据和最终交付物
 - `feedback_fragmented`：
   先整理为 `templates/revision_rationale.md` 或 `templates/review_reply.md`
 - `appendix_drift` / `heading_style_drift` / `equation_format_drift`：
   先交给 `layout` 做一致性排查
+- `docx_formula_object_gap` / `figure_render_drift` / `final_export_drift`：
+  先交给 `layout` 做最终 Word/PDF/图件 smoke check，再决定是否需要 `cite`、`analyze` 或 `edit`
 - `defense_crunch`：
   先做答辩提纲，再扩讲稿与问答

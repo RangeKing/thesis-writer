@@ -26,7 +26,10 @@
     "source_coverage": true,
     "readiness_audits": true,
     "readiness_scorecard": true,
-    "parameter_provenance": true
+    "parameter_provenance": true,
+    "strict_readiness_calibration": true,
+    "final_artifact_smoke_check": true,
+    "word_export_validation": true
   },
   "recommended_files": [
     "system/coordinator.md",
@@ -54,6 +57,7 @@
     "references/output_examples.md",
     "references/thesis-readiness-audits.md",
     "references/thesis-readiness-scorecard.md",
+    "scripts/thesis_docx_smoke_check.py",
     "agents/openai.yaml"
   ],
   "default_language": "zh-CN",

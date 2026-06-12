@@ -1,6 +1,6 @@
 ---
 name: thesis-writer
-description: "Use when Chinese bachelor's, master's, or doctoral thesis work needs stage diagnosis, checkpoint continuation, drafting, citation repair, supervisor/blind-review revision, parameter/evidence provenance checks, thesis-readiness scorecards, final-readiness/layout checks, appendix/figure/table/formula consistency, or defense prep. Triggers on 中文请求 such as \"评估论文状态\", \"论文差距评分\", \"送审前检查\", \"整改正文引文\", \"逐条回复盲审意见\", \"准备答辩PPT\"; exclude journal submission and ordinary office writing."
+description: "Use when Chinese bachelor's, master's, or doctoral thesis work needs stage diagnosis, continuation, drafting, citation repair, supervisor/blind-review revision, parameter/evidence provenance checks, strict readiness scorecards, final Word/PDF/layout checks, appendix/figure/table/formula consistency, or defense prep. Triggers on 中文请求 such as \"评估论文状态\", \"论文差距评分\", \"送审前检查\", \"正文引文整改\", \"回复盲审意见\", \"准备答辩PPT\"; exclude journal submission and ordinary office writing."
 ---
 
 # Thesis Writer
@@ -26,8 +26,10 @@ Chinese thesis work is first-class. Chinese natural-language requests should tri
 - Preserve source-to-deliverable traceability. For broad, continuation, feedback-driven, final-manuscript, or defense-package work, track which user requirements, supervisor/blind-review comments, school-template rules, thesis claims, figures, tables, formulas, appendices, citations, and defense constraints must survive into the delivered artifact.
 - Investigate root cause before fixing symptoms. When feedback, format checks, citation mismatch, weak discussion, figure/table inconsistency, or defense risk exposes a problem, identify whether the source issue is evidence, claim strength, method/data explanation, citation coverage, figure/table/appendix accounting, structure, or prose before drafting fixes.
 - Treat supervisor, blind-review, committee, or external-AI feedback as evidence to evaluate, not commands to obey. Verify each item against the thesis text, supplied data, school rules, and prior user decisions before accepting, revising, deferring, or pushing back.
-- For near-submission, blind-review, final-manuscript, or defense-package work, run final-readiness audits before delivery: source coverage, citation adequacy, school-template priority, heading/numbering, equations, figures/tables/captions, appendices, internal-trace cleanup, and defense-claim support. Treat missing coverage or internal residue as blockers, not cosmetic issues.
+- For near-submission, blind-review, final-manuscript, or defense-package work, run final-readiness audits before delivery: source coverage, citation adequacy, school-template priority, heading/numbering, equations, figures/tables/captions, appendices, internal-trace cleanup, final Word/PDF export checks, and defense-claim support. Treat missing coverage, export drift, or internal residue as blockers, not cosmetic issues.
+- If a final Word/PDF package exists, inspect the delivered artifact instead of trusting source notes alone. Formula-bearing Word files should contain real equation objects or be backed by clean `ctex` math source; exported figures/tables should be legible, bounded, and consistent with captions and main-text claims.
 - When the user asks for a thesis score, completion gap, distance to submission, blind-review readiness, defense readiness, or "能不能送审/毕业/答辩", produce a thesis-readiness scorecard before rewriting. Report it as a heuristic gap diagnosis, not as a pass probability, school decision prediction, or exact completion percentage.
+- Score strictly against calibrated readiness bands. Fluent prose, complete filenames, or a clean-looking package do not justify a high score; scores at or above 90/100 should be rare and require complete inspectable artifacts, no fatal or major unresolved flaws, final export checks, and only explicitly listed minor residual issues.
 - Recover before restarting. If the user is continuing a thesis thread, read the latest trustworthy checkpoint, task packet, memory note, or session log before generating fresh prose.
 - If the task is underspecified but a useful v0 is possible, produce the v0 and mark assumptions instead of blocking on questions.
 - If the task is broad, fragmented, or mixes several goals, create a compact thesis task packet before deep execution.
@@ -79,7 +81,7 @@ Run the work in this order unless the user clearly overrides it:
 
 1. `doctor` preflight: classify the thesis stage, task type, evidence quality, route collision, and context risk.
 2. `wake` if durable state exists: recover the latest trustworthy frontier before creating new content.
-3. Run thesis-readiness audits when the task is near submission, blind-review, final-manuscript, package-oriented, or defense-facing.
+3. Run thesis-readiness audits and final-artifact smoke checks when the task is near submission, blind-review, final-manuscript, package-oriented, or defense-facing.
 4. Classify gates when they matter: `root_cause` for tracing the underlying issue before fixes, `quality` for route-specific checks, `coverage` for source-to-output traceability, `safety` for blockers such as unsupported claims or internal residue, and `transition` for explicit next-step handoffs.
 5. `packetize` when the request is broad, long-horizon, or mixes several deliverables.
 6. `execute`: hand the task to the narrowest role or a small ordered sequence of roles.
@@ -100,7 +102,7 @@ The internal `doctor` pass should quickly classify:
 - requested output contract
 - mode: `normal` or `campaign`
 - gates required: `root_cause`, `quality`, `coverage`, `safety`, `transition`, or `none`
-- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `citation_chaos`, `format_uncertain`, `feedback_fragmented`, `feedback_overcompliance`, `parameter_guessing`, `parameter_provenance_gap`, `readiness_score_gap`, `appendix_drift`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `defense_crunch`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
+- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `citation_chaos`, `format_uncertain`, `feedback_fragmented`, `feedback_overcompliance`, `parameter_guessing`, `parameter_provenance_gap`, `readiness_score_gap`, `score_inflation`, `appendix_drift`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `docx_formula_object_gap`, `figure_render_drift`, `final_export_drift`, `defense_crunch`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
 
 Use `templates/thesis_task_packet.md` when the work needs a compact control object.
 
@@ -201,7 +203,8 @@ When the task becomes tangled, recover with the smallest reliable move:
 - `source_coverage_gap`: map required comments, claims, school-template rules, figures, tables, formulas, appendices, citations, and defense constraints to output sections before rewriting; do not finalize until each is covered, deferred with reason, or marked impossible under current evidence.
 - `citation_chaos`: normalize the reference list and in-text numbering with `templates/citation_rectification_report.md` before deeper rewriting.
 - `parameter_provenance_gap`: identify every unsourced value, scale, coefficient, weight, threshold, model setting, formula constant, sample-size assumption, or sensitivity range; either attach a source/derivation, soften the claim, or mark it as author input needed before final-copy drafting.
-- `readiness_score_gap`: generate or refresh `templates/thesis_readiness_scorecard.md`, apply caps for missing artifacts or unsupported claims, and convert the top score-limiting dimensions into the next narrow thesis repair loop.
+- `readiness_score_gap`: generate or refresh `templates/thesis_readiness_scorecard.md`, apply caps for missing artifacts or unsupported claims, state the band meaning and blockers to the next band, and convert the top score-limiting dimensions into the next narrow thesis repair loop.
+- `score_inflation`: recompute conservatively when a score was raised mainly because prose became smoother, files are present, or a prior checkpoint claimed readiness; keep the lower score until a specific blocker is fixed and re-verified.
 - `format_uncertain`: isolate school-template rules from general GB/T rules and return a layout checklist instead of overclaiming compliance.
 - `feedback_fragmented`: normalize comments into an action table or `templates/revision_rationale.md` before entering `/revise`.
 - `feedback_overcompliance`: verify whether a requested change is academically correct, compatible with supplied evidence, and allowed by school rules; narrow, defer, or politely push back when it is wrong or unsupported.
@@ -209,6 +212,9 @@ When the task becomes tangled, recover with the smallest reliable move:
 - `internal_trace_leak`: remove local paths, filenames, script/tool names, commands, draft-management notes, and workspace residue from thesis-facing text.
 - `heading_style_drift`: compare headings and numbering against the school template and thesis hierarchy; shorten sentence-like headings and fix numbering before body polish.
 - `equation_format_drift`: verify formulas are rendered as proper equations or `ctex` math, with variables and numbering matching the text.
+- `docx_formula_object_gap`: when a formula-bearing Word final稿 is available, run or recommend `scripts/thesis_docx_smoke_check.py`; a Word file with formula-like thesis text but no equation objects cannot support a high final-readiness score.
+- `figure_render_drift`: inspect rendered figures in the final Word/PDF or exported image, checking text bounds, whitespace balance, caption fit, unit/legend consistency, and whether labels remain readable after export.
+- `final_export_drift`: compare the source manuscript, final Word/PDF, figures/tables, appendices, references, and defense materials before claiming readiness; export-only failures are real blockers.
 - `defense_crunch`: produce the minimum viable defense package in order: outline, 3-5 minute script, likely questions, then refined slides.
 - `rewrite_without_artifact`: provide a section scaffold, argument skeleton, or example paragraph instead of pretending to revise unseen text.
 - `campaign_drift`: wake from the latest checkpoint, restate the current frontier, and reject residue that no longer matters.
@@ -227,6 +233,8 @@ Before finalizing, check these invariants:
 - numerical parameters and assumptions used in thesis-facing claims are sourced, derived, or explicitly marked as placeholders
 - thesis-facing outputs contain no internal workspace paths, local filenames, commands, script/tool names, draft-management residue, or unverified process claims
 - final-manuscript, blind-review, submission, and defense outputs pass the relevant readiness checks for citations, headings, equations, figures/tables/captions, appendices, school-template priority, and claim support
+- readiness scores state the calibrated band meaning, active caps, blockers to the next band, and concrete repairs needed to climb; high scores require final artifacts and cannot be inherited from an older checkpoint or different target state
+- final Word/PDF packages are checked as delivered artifacts when available, including equation objects, rendered figures/tables, captions, appendices, references, and internal-trace cleanup
 - the deliverable is concrete and immediately usable
 - incomplete inputs are reflected as assumptions, not hidden inside confident prose
 - citation and formatting claims respect the priority order: user template first, then GB/T 7713.1-2006, then GB/T 7714-2015, then common thesis practice
@@ -250,6 +258,7 @@ Before finalizing, check these invariants:
 - Use `templates/thesis_session_log.md` for append-only long-running project traces.
 - Use `references/thesis-readiness-audits.md` for 送审前、盲审前、最终稿、排版包、附录、图表公式一致性、引用充分性、内部痕迹清理或答辩风险检查.
 - Use `references/thesis-readiness-scorecard.md` for capped heuristic scoring that stays separate from completion percentages and school decisions.
+- Use `scripts/thesis_docx_smoke_check.py` only as an internal smoke check when a `.docx` final稿 or送审包 exists; summarize findings as thesis-facing risks without exposing tool mechanics unless the user asks.
 - Use `references/output_examples.md` when you need house-style examples without bloating the main skill body.
 - Use `subjects.json` as the entry point for subject-specific terminology and theory cues.
 

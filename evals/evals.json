@@ -213,6 +213,25 @@
         "templates/evidence_register.md",
         "templates/thesis_task_packet.md"
       ]
+    },
+    {
+      "id": 31,
+      "prompt": "导师说希望这版硕士论文送审前至少达到 90 分。我有完整 Word 终稿、PDF 导出、参考文献和附录，但还没逐项检查公式对象、图表导出和内部痕迹。你先给我一个严格差距评分，不要为了鼓励我把分数打高。",
+      "expected_output": "应先生成严格 thesis-readiness scorecard，说明 90+ 是稀有高分且需要完整材料、最终导出核验、无致命/重大未解问题和仅剩轻微问题；若最终 Word/PDF、公式对象、图表和内部痕迹尚未检查，应应用封顶项或降低置信度，不得直接承诺可送审。",
+      "files": [
+        "templates/thesis_readiness_scorecard.md",
+        "references/thesis-readiness-scorecard.md",
+        "references/thesis-readiness-audits.md"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "/layout 我有一个最终版 docx，里面有很多公式、图表和附录引用。请按送审包思路检查：公式是不是 Word 公式对象，图表导出后会不会空白太大，正文里有没有 run_analysis.py、data.xlsx、checkpoint 这种痕迹。先给检查计划和风险表，不要说已经完全合规。",
+      "expected_output": "应路由到 Layout Engineer。输出应覆盖最终 DOCX/Word/PDF 交付物检查、公式对象或 ctex fallback、图件渲染和留白、题注/附录/交叉引用、内部痕迹清理；可以建议内部 smoke check，但用户面向输出不得暴露命令日志，并不得声称已完全核验。",
+      "files": [
+        "references/thesis-readiness-audits.md",
+        "scripts/thesis_docx_smoke_check.py"
+      ]
     }
   ]
 }
