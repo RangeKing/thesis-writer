@@ -17,6 +17,16 @@
 - Score band meaning:
 - Verdict:
 
+## Thesis contribution spine
+- Strongest defensible thesis contribution:
+- Core thesis product:
+- Confidence architecture:
+- Evidence boundary:
+- Thesis flaw triage:
+- Temporal alignment issue, if any:
+- Defense-safe wording:
+- What would overclaim the thesis:
+
 ## Score by dimension
 | Dimension | Max | Score | Evidence basis | Main gap | Repair priority |
 |---|---:|---:|---|---|---|
@@ -46,6 +56,9 @@
 | No target state or school/college requirement | yes / no |  |  |
 | Unsupported core result, invented support or missing parameter provenance | yes / no |  |  |
 | Claims stronger than evidence | yes / no |  |  |
+| Central contribution collapsed into limitations, formatting, citation cleanup or missing-material inventory | yes / no |  |  |
+| Limitation triage not performed before global downgrade | yes / no |  |  |
+| Historical, old-period, or legacy materials are paired with modern indicators without temporal alignment | yes / no |  |  |
 | Methods, data, formulas or sample basis unclear | yes / no |  |  |
 | Citation coverage gap | yes / no |  |  |
 | Figure/table/equation/appendix drift | yes / no |  |  |

@@ -104,6 +104,14 @@
     "should_trigger": true
   },
   {
+    "query": "我这篇中文博士论文每段都是首先其次综上，导师说一眼像 AI 写的。请保留我的史料判断和术语，把第三章改得具体、自然一些，不要为了检测率乱加错。",
+    "should_trigger": true
+  },
+  {
+    "query": "/edit 这段硕士论文讨论写得太模板化，像标准答案。请结合我给的回归结果恢复作者判断，只返回能直接粘贴的修改稿。",
+    "should_trigger": true
+  },
+  {
     "query": "我想把公司季度销售数据做成一页汇报 PPT，帮我想结构。",
     "should_trigger": false
   },
@@ -149,6 +157,10 @@
   },
   {
     "query": "帮我做一份通用读书报告模板。",
+    "should_trigger": false
+  },
+  {
+    "query": "这篇公众号营销文案 AI 味太重，帮我写得像真人一点，语气要活泼。",
     "should_trigger": false
   }
 ]

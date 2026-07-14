@@ -9,6 +9,8 @@
 - 若请求涉及送审前、最终稿、盲审意见、答辩包或跨章节一致性，先判断 source coverage 和 gate，再路由。
 - 若请求涉及评分、差距、完成度、能否送审、能否盲审或答辩准备度，先由协调员生成 thesis-readiness scorecard，再决定是否进入 `layout`、`cite`、`revise`、`analyze` 或 `defense`。
 - 若请求涉及最终 Word/PDF、导出稿、送审包、盲审包、答辩包、公式对象、图件渲染、空白异常或内部痕迹，先把最终交付物本身纳入检查，不要只看源稿或 checkpoint。
+- 若请求涉及摘要、结论、创新点、贡献不足、讨论深度、答辩主线、送审评分或“不要写成问题清单”，先恢复 thesis contribution spine，再选择 `draft`、`analyze`、`revise`、`defense` 或 scorecard。
+- 若请求涉及“AI 味重”“像 AI 写的”“太模板化”“不自然”“恢复我的写法”或“作者声音”，已有正文时进入 `edit`；尚无正文、需要从材料起草时进入 `draft`。两条路由都应使用 `references/chinese-academic-human-voice.md`，且不得把检测器规避当作目标。
 
 ## 二、默认协调员先接手的情形
 
@@ -59,6 +61,8 @@
 - 起草章节
 - 写摘要、绪论、方法、结果讨论、结论、创新点
 - 把零散材料整合成论文正文
+- 将可辩护论文贡献写成章节主线，同时保留证据边界和局限分诊
+- 从材料起草具体、非模板化的中文论文正文，并在有可靠样本时保持作者风格锚点
 
 支持前缀：
 - `/draft`
@@ -72,6 +76,7 @@
 - 用户已提供文本，要求润色、学术化改写、压缩 AI 腔
 - 统一术语、增强逻辑、清理冗句
 - 中英文摘要一致性优化
+- 诊断并修复空泛论述、同构段落、连接词堆砌、自动升华、作者判断消失或术语漂移
 
 支持前缀：
 - `/edit`
@@ -118,6 +123,7 @@
 - 修改说明、逐条回复
 - 根据意见直接改正文
 - 意见根因分析、comment-response tracker、需作者补充项
+- 处理“贡献不足、创新点不突出、讨论深度不够、局限过多、像资料整理”的意见分诊
 
 支持前缀：
 - `/revise`
@@ -135,6 +141,7 @@
 - 创新点、防守点、时间控制
 - 预答辩、答辩风险和答辩主张覆盖检查
 - defense readiness scorecard 中的创新点、贡献点、主张覆盖和防守依据
+- 凝练最强可辩护论文贡献，并把局限性转化为可防守边界而不是自我否定
 
 支持前缀：
 - `/defense`
@@ -165,8 +172,16 @@
   - 先生成 capped thesis-readiness scorecard；分数只作为缺口诊断，不作为通过率、学校决定预测或精确完成百分比；高分必须说明分带含义、封顶项、下一档阻塞和最终交付物核验范围
 - 同时涉及“数值 / 参数来源 + 正文成稿”：
   - 先由 `analyze` 或协调员确认来源、推导和占位边界，再进入 `draft`
+- 同时涉及“贡献不足 / 创新点不突出 / 讨论深度 + 局限或证据缺口”：
+  - 先建立 `templates/thesis_contribution_spine.md`，区分核心论文产物、confidence architecture、限制主张和推翻性缺陷，再进入 `draft`、`analyze` 或 `revise`
+- 同时涉及“旧数据 / 历史材料 / 往年统计 + 现代变量 / 当前政策 / 现实机制”：
+  - 先检查 temporal alignment；不能匹配的材料只进入背景、长期约束、敏感性或局限，不直接支撑机制或因果论断
 - 同时涉及“盲审意见 + 引用 / 格式 / 附录问题”：
   - 先 `revise` 做根因和意见覆盖，再决定是否交给 `cite` 或 `layout`
+- 同时涉及“去 AI 味 + 证据/分析深度不足”：
+  - 先 `analyze`、`scout` 或协调员补足可用的论断—证据关系，再 `edit`；语言润色不能替代研究内容
+- 同时涉及“去 AI 味 + 只给主题没有原文”：
+  - 不假装做润色；转 `draft` 输出证据允许的正文、骨架或带 `[需作者补充]` 的版本
 
 ## 五、恢复与拆包提示
 
@@ -184,6 +199,14 @@
   先用 `templates/thesis_readiness_scorecard.md` 找到封顶项和前三个修复维度，再路由到对应角色
 - `score_inflation`：
   先按严格分带重算，检查高分是否来自文字顺滑、文件齐全或旧 checkpoint，而不是已核验的证据和最终交付物
+- `human_voice_drift`：
+  先锁定事实、术语和结论强度；有可信作者样本时建立风格锚点，再做反向提纲和论断—证据—推理—边界修订。禁止用检测器分数、禁词表或随机句式变化代替质量判断
+- `contribution_collapse`：
+  先恢复最强可辩护论文贡献和核心论文产物，再把格式、引用、局限、附录和导出问题放入 confidence architecture 或封顶项
+- `limitation_overdowngrade`：
+  先判断局限是否推翻中心论断、限制主材料、影响精度、限制措辞/答辩，或仅是格式/导出问题
+- `temporal_alignment_gap`：
+  先检查旧材料和现代变量是否能时间匹配；不能匹配时降低机制、趋势或因果话术
 - `feedback_fragmented`：
   先整理为 `templates/revision_rationale.md` 或 `templates/review_reply.md`
 - `appendix_drift` / `heading_style_drift` / `equation_format_drift`：

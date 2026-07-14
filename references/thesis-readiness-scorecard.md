@@ -10,6 +10,8 @@ The score is not a pass probability, school decision prediction, defense result 
 
 The score is a calibration tool for repair loops, not encouragement. A useful low score protects the user from false readiness. Smooth prose, complete filenames, or a clean-looking package cannot compensate for unsupported claims, missing appendix content, broken citations, formula drift, or uninspected final exports.
 
+Before listing blockers, identify the strongest defensible thesis contribution. The scorecard should not collapse a thesis into formatting, citation, missingness, or limitation inventory when the user still has a real core thesis product. Treat citations, methods transparency, appendix coverage, final exports, and uncertainty as confidence architecture around the contribution. If a limitation truly overturns the core contribution, name it as a cap; if it only restricts wording, precision, scope, or timing, keep the contribution visible and lower the relevant dimension.
+
 Do not use the score to hide uncertainty. If the thesis text, school template, figures, tables, appendices, references, supervisor comments, or defense materials are incomplete, mark confidence as low or provisional and apply the relevant cap.
 
 ## Score bands and calibration
@@ -91,6 +93,9 @@ Apply caps after summing the dimensions. Explain every cap.
 - No target state or school/college requirement: cap confidence at low and cap at 70.
 - Unsupported core result, fabricated support, or unresolved parameter-provenance gap in a central claim: cap at 40 until fixed.
 - Main claim stronger than available evidence: cap at 60.
+- Central contribution collapsed into a limitation, formatting, citation, or missing-material checklist without identifying the thesis-level product: cap at 75 until reframed.
+- Limitations were not triaged before a global readiness downgrade: cap confidence at medium and cap at 80.
+- Historical, old-period, or legacy materials are paired with modern indicators, current policy, platform data, or mechanism claims without temporal alignment: cap at 70 for claims depending on that link.
 - Serious methods opacity, unclear data basis, missing formula definitions, or non-reproducible analysis basis: cap at 65.
 - Figure, table, equation, appendix, or citation drift affecting key claims: cap at 70.
 - Missing or clearly inadequate citation coverage for core thesis claims: cap at 75.
