@@ -49,6 +49,19 @@
 | Appendix, reference and cross-reference pointers resolve in the delivered artifact | pass / fail / not_checked / not_applicable |  |  |
 | No internal paths, filenames, scripts, commands, checkpoints or task-packet residue remain | pass / fail / not_checked / not_applicable |  |  |
 
+## Document-level scholarly gates
+| Gate | Status | Evidence / report | Blocker if failed |
+|---|---|---|---|
+| Citation style is identified and not mixed | pass / fail / needs_author_confirmation |  |  |
+| Numeric references follow final first appearance; repeated works reuse one number | pass / fail / not_applicable |  |  |
+| Body citations and final bibliography reconcile after deduplication | pass / fail / not_checked |  |  |
+| Key claims have claim-specific, nearby evidence and basic concepts are not citation piles | pass / warning / fail |  |  |
+| Research status uses only verified external academic sources | pass / fail / needs_author_confirmation |  |  |
+| Author papers, prior work, internal results and current-thesis work are isolated in allowed sections | pass / fail |  |  |
+| Research-status ending distinguishes existing achievements, remaining gaps and thesis entry | pass / fail |  |  |
+| Non-exempt abbreviations pass partitioned first-use, conflict and exemption checks | pass / fail / needs_author_confirmation |  |  |
+| Formulaic paragraph-structure warnings were reviewed with reasons | pass / warning / not_checked |  |  |
+
 ## Blocking caps
 | Cap | Applies? | Why | Fix before rescore |
 |---|---|---|---|
@@ -61,13 +74,22 @@
 | Historical, old-period, or legacy materials are paired with modern indicators without temporal alignment | yes / no |  |  |
 | Methods, data, formulas or sample basis unclear | yes / no |  |  |
 | Citation coverage gap | yes / no |  |  |
+| Final-order numeric citation or body/bibliography reconciliation failure | yes / no |  |  |
+| Author/current/internal work appears in domestic or foreign research status | yes / no |  |  |
+| Research gap lacks external evidence after author-work removal | yes / no |  |  |
+| Abbreviation first-use, translation or registry conflict remains | yes / no |  |  |
+| Research-status synthesis is missing or ordinary paragraphs repeatedly link to the thesis | yes / no |  |  |
+| Explicit length/reference/figure requirement unmet or measured with an unfrozen scope/metric | yes / no |  |  |
+| Visual-heavy core chapter lacks a figure plan or defensible not-applicable rationale | yes / no |  |  |
 | Figure/table/equation/appendix drift | yes / no |  |  |
 | Score mainly based on package presence, word count or polished prose | yes / no |  |  |
 | School template, export or layout blocker | yes / no |  |  |
 | Formula-bearing Word final稿 lacks verified equation objects or clean `ctex` fallback | yes / no |  |  |
 | Internal trace, path, script or checkpoint residue in thesis-facing text | yes / no |  |  |
+| Internal acquisition labels such as supporting paper/material bundle/user-provided material remain in thesis-facing text | yes / no |  |  |
 | Defense package missing thesis-backed contribution or Q&A support | yes / no |  |  |
 | Final delivered artifact not inspected for final submission or defense target | yes / no |  |  |
+| Multi-section manuscript changed after its last document-level citation/source/claim/term compile | yes / no |  |  |
 
 ## Blockers to the next band
 - Current band:

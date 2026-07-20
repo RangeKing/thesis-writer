@@ -10,6 +10,9 @@
 - rationalization_pressure：low / medium / high
 - stale_checkpoint_check：无需 / 已检查 / 可能过时
 - readiness_scorecard：not_requested / requested / completed / provisional
+- requirement_contract：not_required / frozen / provisional / blocked / passed
+- figure_plan：not_required / planned / provisional / blocked / verified
+- document_pipeline：not_required / registries_missing / draft_keys_ready / merged / compiled / blocked / passed
 
 ## 论文上下文
 
@@ -46,6 +49,51 @@
 | 数值 / 参数 / 量表 / 权重 / 阈值 |  | covered / deferred / impossible / unknown |  |
 | 答辩约束 |  | covered / deferred / impossible / unknown |  |
 
+## Quantitative Requirement Contract
+
+- scope：
+- baseline artifact：
+- length metric：Word 字数 / CJK 字符 / 非空白字符 / 其他
+- minimum total length：
+- minimum added length：
+- minimum total verified references：
+- minimum added verified-and-cited references：
+- planned / required figures：
+- format requirements：
+- measurement command or method：
+- target / actual / delta / pass：
+- unmet items that block completion wording：
+
+## Thesis-facing Provenance
+
+- internal labels and acquisition notes：
+- formal citation / dataset / experiment / simulation mapping：
+- source-label leak scan：not_checked / clear / blocked
+
+## Document-level registries
+
+- citation style and evidence：numeric / author_year / mixed / unresolved
+- stable citation-key registry：missing / partial / complete
+- DOI/title-author-year deduplication：not_run / clear / conflicts
+- claim-evidence map：missing / partial / complete
+- author identity and source registry：missing / partial / complete / author_confirmation_needed
+- research-status paragraph plan：not_required / missing / planned / verified
+- terminology/abbreviation registry：missing / partial / complete / conflict
+- definition partitions：zh_abstract / en_abstract / body / appendix
+- final merge order frozen：yes / no
+- final document compile/audit：not_run / pass / blocked
+
+## Figure Plan
+
+- plan path or artifact：`templates/thesis_figure_plan.md`
+- visual candidates and justified count：
+- data/result figures -> reproducible code route：
+- exact schematics -> editable vector route：
+- conceptual illustrations -> available image-generation tool + scientific review：
+- observed/source images -> supplied or licensed source：
+- generated / inserted / verified / deferred counts：
+- zero-figure rationale, if applicable：
+
 ## Gate Status
 
 - root_cause：
@@ -74,9 +122,12 @@
 
 - 不得编造事项：
 - 数值 / 参数来源边界：
+- 篇幅 / 文献 / 图件统计口径：
+- 内部来源标签与 thesis-facing 来源映射：
 - 本轮暂不处理事项：
 - 若模板与通用规范冲突，以何者为准：
 - author_input_needed：
+- document-level hard errors blocking final output：
 
 ## 输出要求
 

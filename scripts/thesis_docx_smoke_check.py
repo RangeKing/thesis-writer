@@ -20,8 +20,15 @@ FORMULA_LIKE_RE = re.compile(
 INTERNAL_TRACE_RE = re.compile(
     r"(/Users/|\\Users\\|workspace|checkpoint|task packet|source coverage|"
     r"\b[a-zA-Z0-9_-]+\.py\b|\b[a-zA-Z0-9_-]+\.(csv|xlsx|json|md)\b|"
-    r"scripts?/|脚本|命令|工作区|当前材料包|本轮生成|任务包)",
+    r"scripts?/|脚本|命令|工作区|当前材料包|材料包(?:中|里的|提供的)?|"
+    r"本轮生成|任务包|支撑论文|支持论文|三篇论文|所给材料|"
+    r"用户提供(?:的)?材料|根据(?:用户)?提供(?:的)?附件|内部来源标签)",
     re.IGNORECASE,
+)
+
+FIGURE_CAPTION_RE = re.compile(
+    r"图\s*[0-9一二三四五六七八九十]+(?:[-—–.][0-9一二三四五六七八九十]+)?"
+    r"(?:\s+|[：:])\S+"
 )
 
 
@@ -70,12 +77,14 @@ def inspect_docx(path: Path) -> tuple[str, list[str]]:
     media = len([name for name in names if name.startswith("word/media/")])
     field_refs = len(re.findall(r"<w:fldChar(?:\s|>)", xml))
     formula_hits = len(FORMULA_LIKE_RE.findall(text))
+    figure_captions = len(FIGURE_CAPTION_RE.findall(text))
     internal_hits = first_matches(INTERNAL_TRACE_RE, text)
 
     summary = (
         f"{path}: oMath={office_math} oMathPara={office_math_para} tables={tables} "
         f"drawings={drawings} media={media} field_refs={field_refs} "
-        f"formula_like_hits={formula_hits} internal_trace_hits={len(internal_hits)}"
+        f"formula_like_hits={formula_hits} figure_captions={figure_captions} "
+        f"internal_trace_hits={len(internal_hits)}"
     )
 
     warnings: list[str] = []
@@ -89,7 +98,7 @@ def inspect_docx(path: Path) -> tuple[str, list[str]]:
         )
     if tables == 0 and re.search(r"表\s*\d|表[一二三四五六七八九十]", text):
         warnings.append(f"{path}: table references found but no Word table objects detected")
-    if media == 0 and re.search(r"图\s*\d|图[一二三四五六七八九十]", text):
+    if media == 0 and figure_captions:
         warnings.append(f"{path}: figure references found but no embedded media files detected")
 
     return summary, warnings

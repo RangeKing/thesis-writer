@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "degree_level": "master_or_doctor",
+  "school_rules": {
+    "source": "school_template_or_user_requirement",
+    "citation_style": "numeric_or_author_year",
+    "abbreviation_definition_rule": "configured_below"
+  },
+  "citation_style": "numeric",
+  "numeric_citation": {
+    "range_min": 3
+  },
+  "author_identity": {
+    "names": [],
+    "name_variants": [],
+    "orcids": [],
+    "emails": [],
+    "marked_reference_keys": [],
+    "paper_titles": [],
+    "coauthor_sets": []
+  },
+  "term_policy": {
+    "partitions": {
+      "zh_abstract": {
+        "define": true,
+        "format": "zh_en_abbr"
+      },
+      "en_abstract": {
+        "define": true,
+        "format": "en_abbr"
+      },
+      "body": {
+        "define": true,
+        "format": "zh_en_abbr"
+      },
+      "appendix": {
+        "define": false,
+        "format": "zh_en_abbr"
+      }
+    },
+    "appendix_independent": false,
+    "special_positions": {
+      "section_title": "next_body",
+      "figure_caption": "next_body",
+      "table_caption": "next_body",
+      "equation_note": "next_body",
+      "figure_legend": "next_body",
+      "footnote": "next_body"
+    },
+    "exemptions": [
+      "SI"
+    ]
+  },
+  "terms": [],
+  "references": [],
+  "sources": [],
+  "claims": [],
+  "sections": []
+}

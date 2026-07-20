@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "citation_style": "numeric",
+  "hard_errors": [],
+  "warnings": [],
+  "auto_fixes": [
+    {
+      "code": "DUPLICATE_REFERENCES_MERGED",
+      "groups": [
+        {
+          "canonical_key": "ext-review-2020",
+          "merged_keys": [
+            "ext-review-2020",
+            "ext-review-variant"
+          ],
+          "reasons": [
+            "same normalized title, first author, and year"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TERM_FIRST_DEFINITION_NORMALIZED",
+      "term": "CFD–DEM",
+      "partition": "body",
+      "location": "2.4/current-p1"
+    },
+    {
+      "code": "TERM_FIRST_DEFINITION_NORMALIZED",
+      "term": "PINNs",
+      "partition": "body",
+      "location": "2.2/rs-p1"
+    },
+    {
+      "code": "TERM_FIRST_DEFINITION_NORMALIZED",
+      "term": "PDEs",
+      "partition": "body",
+      "location": "2.2/rs-p1"
+    },
+    {
+      "code": "TERM_FIRST_DEFINITION_NORMALIZED",
+      "term": "CFD",
+      "partition": "body",
+      "location": "2.2/rs-p1"
+    },
+    {
+      "code": "UNCITED_REFERENCES_OMITTED",
+      "reference_keys": [
+        "unused-2023"
+      ],
+      "reason": "The final bibliography contains only works cited in the final body."
+    }
+  ],
+  "citation_audit": {
+    "first_appearance_order": [
+      {
+        "canonical_key": "ext-review-2020",
+        "number": 1
+      },
+      {
+        "canonical_key": "ext-method-2021",
+        "number": 2
+      },
+      {
+        "canonical_key": "ext-boundary-2022",
+        "number": 3
+      },
+      {
+        "canonical_key": "author2024",
+        "number": 4
+      }
+    ],
+    "rendered_groups": [
+      {
+        "location": "2.2/rs-p1",
+        "input_keys": [
+          "ext-review-2020"
+        ],
+        "canonical_keys": [
+          "ext-review-2020"
+        ],
+        "rendered": "[1]"
+      },
+      {
+        "location": "2.2/rs-p2",
+        "input_keys": [
+          "ext-method-2021",
+          "ext-review-variant",
+          "ext-boundary-2022"
+        ],
+        "canonical_keys": [
+          "ext-method-2021",
+          "ext-review-2020",
+          "ext-boundary-2022"
+        ],
+        "rendered": "[1-3]"
+      },
+      {
+        "location": "2.2/rs-p3",
+        "input_keys": [
+          "ext-method-2021"
+        ],
+        "canonical_keys": [
+          "ext-method-2021"
+        ],
+        "rendered": "[2]"
+      },
+      {
+        "location": "2.2/rs-p3",
+        "input_keys": [
+          "ext-boundary-2022"
+        ],
+        "canonical_keys": [
+          "ext-boundary-2022"
+        ],
+        "rendered": "[3]"
+      },
+      {
+        "location": "2.2/rs-p4",
+        "input_keys": [
+          "ext-boundary-2022"
+        ],
+        "canonical_keys": [
+          "ext-boundary-2022"
+        ],
+        "rendered": "[3]"
+      },
+      {
+        "location": "2.3/prior-p1",
+        "input_keys": [
+          "author2024"
+        ],
+        "canonical_keys": [
+          "author2024"
+        ],
+        "rendered": "[4]"
+      }
+    ],
+    "unused_reference_keys": [
+      "unused-2023"
+    ],
+    "bibliography_keys": [
+      "ext-review-2020",
+      "ext-method-2021",
+      "ext-boundary-2022",
+      "author2024"
+    ]
+  },
+  "reference_deduplication": {
+    "input_reference_count": 6,
+    "canonical_reference_count": 5,
+    "duplicate_groups": [
+      {
+        "canonical_key": "ext-review-2020",
+        "merged_keys": [
+          "ext-review-2020",
+          "ext-review-variant"
+        ],
+        "reasons": [
+          "same normalized title, first author, and year"
+        ]
+      }
+    ]
+  },
+  "source_isolation": {
+    "source_count": 5,
+    "author_matches": {
+      "author2024": [
+        "explicitly marked author work",
+        "author name or supplied name variant matched",
+        "ORCID matched",
+        "author paper title matched"
+      ]
+    },
+    "research_status_sections": [
+      "2.2"
+    ]
+  },
+  "claim_evidence": {
+    "claim_count": 6,
+    "claims_used_in_paragraphs": 6,
+    "unmapped_claim_ids": []
+  },
+  "terminology": {
+    "registered_count": 4,
+    "definitions": [
+      {
+        "abbr": "CFD–DEM",
+        "partition": "body",
+        "location": "2.4/current-p1"
+      },
+      {
+        "abbr": "PINNs",
+        "partition": "body",
+        "location": "2.2/rs-p1"
+      },
+      {
+        "abbr": "PDEs",
+        "partition": "body",
+        "location": "2.2/rs-p1"
+      },
+      {
+        "abbr": "CFD",
+        "partition": "body",
+        "location": "2.2/rs-p1"
+      }
+    ],
+    "unregistered": []
+  },
+  "author_confirmation_required": []
+}

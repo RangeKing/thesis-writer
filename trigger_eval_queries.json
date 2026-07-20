@@ -162,5 +162,57 @@
   {
     "query": "这篇公众号营销文案 AI 味太重，帮我写得像真人一点，语气要活泼。",
     "should_trigger": false
+  },
+  {
+    "query": "这版博士论文第一章篇幅明显不够。请以当前 Word 为基线，净增至少 4000 字，并自动检索、核验和实际引用 20 篇新文献；同一口径复测后再告诉我是否达标。",
+    "should_trigger": true
+  },
+  {
+    "query": "根据硕士论文第三章正文规划配图数量和插入位置：数据结果图用 Python，机制概念图用图片生成工具，实验装置图要可编辑，并最终插入 Word 检查。",
+    "should_trigger": true
+  },
+  {
+    "query": "论文第二章正文里还写着“支撑论文”“三篇论文中的第二篇”和本地文件名。请保留学术来源但清掉这些内部材料痕迹。",
+    "should_trigger": true
+  },
+  {
+    "query": "公司的年度白皮书还差 4000 字和 20 条参考链接，帮我扩写并配几张营销概念图。",
+    "should_trigger": false
+  },
+  {
+    "query": "给产品发布会做一张数据增长图和一张未来科技概念图，数据在 sales.csv 里，不是学位论文。",
+    "should_trigger": false
+  },
+  {
+    "query": "博士论文分章写完后参考文献编号全乱了，请按最终正文首次出现顺序重新编号并去重。",
+    "should_trigger": true
+  },
+  {
+    "query": "国内外研究现状误用了我已经发表的小论文结果，帮我隔离到前期研究基础并重审研究空白。",
+    "should_trigger": true
+  },
+  {
+    "query": "硕士论文里 CFD、PINNs 和 PDEs 有的先用后定义，各章译名也不同，请做全文缩写和术语统一。",
+    "should_trigger": true
+  },
+  {
+    "query": "论文研究现状每段都写为本文提供基础，句式很整齐，请按真实综述功能重构。",
+    "should_trigger": true
+  },
+  {
+    "query": "我的学位论文基础概念后堆了十篇文献，请检查每篇到底支持哪个论断。",
+    "should_trigger": true
+  },
+  {
+    "query": "期刊投稿稿件的参考文献编号需要按编辑部格式重排，并写 cover letter。",
+    "should_trigger": false
+  },
+  {
+    "query": "公司的技术白皮书中英文缩写不统一，帮我建一份术语表。",
+    "should_trigger": false
+  },
+  {
+    "query": "给这本通俗科普书整理参考书目，不是学位论文。",
+    "should_trigger": false
   }
 ]

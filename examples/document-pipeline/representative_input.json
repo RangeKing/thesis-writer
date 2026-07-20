@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "degree_level": "doctor",
+  "school_rules": {
+    "source": "representative regression fixture",
+    "citation_style": "numeric",
+    "abbreviation_definition_rule": "zh_abstract_en_abstract_body_independent"
+  },
+  "citation_style": "numeric",
+  "numeric_citation": {
+    "range_min": 3
+  },
+  "author_identity": {
+    "names": [
+      "测试作者",
+      "Test Author"
+    ],
+    "name_variants": [
+      "T. Author"
+    ],
+    "orcids": [
+      "0000-0000-0000-0000"
+    ],
+    "emails": [],
+    "marked_reference_keys": [
+      "author2024"
+    ],
+    "paper_titles": [
+      "作者前期方法论文（合成测试材料）"
+    ],
+    "coauthor_sets": []
+  },
+  "term_policy": {
+    "partitions": {
+      "body": {
+        "define": true,
+        "format": "zh_en_abbr"
+      }
+    },
+    "appendix_independent": false,
+    "special_positions": {
+      "section_title": "next_body",
+      "figure_caption": "next_body",
+      "table_caption": "next_body",
+      "equation_note": "next_body",
+      "figure_legend": "next_body",
+      "footnote": "next_body"
+    },
+    "exemptions": [
+      "SI"
+    ]
+  },
+  "terms": [
+    {
+      "zh": "计算流体动力学",
+      "en": "computational fluid dynamics",
+      "abbr": "CFD",
+      "aliases": []
+    },
+    {
+      "zh": "物理信息神经网络",
+      "en": "physics-informed neural networks",
+      "abbr": "PINNs",
+      "aliases": [
+        "PINN"
+      ]
+    },
+    {
+      "zh": "偏微分方程",
+      "en": "partial differential equations",
+      "abbr": "PDEs",
+      "aliases": [
+        "PDE"
+      ]
+    },
+    {
+      "zh": "计算流体动力学—离散元法",
+      "en": "computational fluid dynamics–discrete element method",
+      "abbr": "CFD–DEM",
+      "aliases": [
+        "CFD-DEM",
+        "CFD—DEM"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "key": "ext-review-2020",
+      "title": "回归测试外部综述 A（非真实文献）",
+      "authors": [
+        "外部作者甲"
+      ],
+      "year": 2020,
+      "entry": "外部作者甲. 回归测试外部综述 A（非真实文献）[J]. 2020.",
+      "fixture_only": true,
+      "source_role": "review"
+    },
+    {
+      "key": "ext-method-2021",
+      "title": "回归测试外部方法研究 B（非真实文献）",
+      "authors": [
+        "外部作者乙"
+      ],
+      "year": 2021,
+      "entry": "外部作者乙. 回归测试外部方法研究 B（非真实文献）[J]. 2021.",
+      "fixture_only": true,
+      "source_role": "original"
+    },
+    {
+      "key": "ext-review-variant",
+      "title": "回归测试外部综述A 非真实文献",
+      "authors": [
+        "外部作者甲"
+      ],
+      "year": 2020,
+      "entry": "外部作者甲. 回归测试外部综述 A（非真实文献）[J]. 2020.",
+      "fixture_only": true,
+      "source_role": "review"
+    },
+    {
+      "key": "ext-boundary-2022",
+      "title": "回归测试外部边界研究 C（非真实文献）",
+      "authors": [
+        "外部作者丙"
+      ],
+      "year": 2022,
+      "entry": "外部作者丙. 回归测试外部边界研究 C（非真实文献）[J]. 2022.",
+      "fixture_only": true,
+      "source_role": "original"
+    },
+    {
+      "key": "author2024",
+      "title": "作者前期方法论文（合成测试材料）",
+      "authors": [
+        "测试作者"
+      ],
+      "year": 2024,
+      "orcids": [
+        "0000-0000-0000-0000"
+      ],
+      "entry": "测试作者. 作者前期方法论文（合成测试材料）[J]. 2024.",
+      "fixture_only": true,
+      "source_role": "author_work"
+    },
+    {
+      "key": "unused-2023",
+      "title": "未在正文使用的回归测试条目（非真实文献）",
+      "authors": [
+        "外部作者丁"
+      ],
+      "year": 2023,
+      "entry": "外部作者丁. 未在正文使用的回归测试条目（非真实文献）[J]. 2023.",
+      "fixture_only": true,
+      "source_role": "original"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-ext-a",
+      "source_class": "external_academic",
+      "reference_key": "ext-review-2020",
+      "access_depth": "full_text"
+    },
+    {
+      "id": "src-ext-b",
+      "source_class": "external_academic",
+      "reference_key": "ext-method-2021",
+      "access_depth": "full_text"
+    },
+    {
+      "id": "src-ext-c",
+      "source_class": "external_academic",
+      "reference_key": "ext-boundary-2022",
+      "access_depth": "full_text"
+    },
+    {
+      "id": "src-author-paper",
+      "source_class": "author_paper",
+      "reference_key": "author2024",
+      "access_depth": "full_text",
+      "content_snippets": [
+        "前期论文的合成测试结果声称所提流程使误差下降18.6%"
+      ],
+      "distinctive_facts": [
+        "误差下降18.6%"
+      ]
+    },
+    {
+      "id": "src-current-thesis",
+      "source_class": "current_thesis_draft",
+      "access_depth": "data",
+      "content_snippets": [
+        "当前学位论文的合成占位结果声称独立工况误差下降23.4%"
+      ],
+      "distinctive_facts": [
+        "独立工况误差下降23.4%"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-definition",
+      "text": "数值流体方法与物理约束学习方法属于不同技术路线",
+      "type": "definition",
+      "requires_evidence": true,
+      "evidence": [
+        {
+          "source_id": "src-ext-a",
+          "relation": "review",
+          "supports": "给出两类方法的概念范围与基本区别",
+          "locator": "fixture full text"
+        }
+      ]
+    },
+    {
+      "id": "claim-consensus",
+      "text": "多类研究共同认为物理约束可减少完全无约束的数据拟合空间，但训练稳定性依赖方程与采样条件",
+      "type": "consensus",
+      "requires_evidence": true,
+      "evidence": [
+        {
+          "source_id": "src-ext-a",
+          "relation": "review",
+          "supports": "概括物理约束学习的共同目标",
+          "locator": "fixture full text"
+        },
+        {
+          "source_id": "src-ext-b",
+          "relation": "direct",
+          "supports": "展示训练过程受方法设置影响",
+          "locator": "fixture full text"
+        },
+        {
+          "source_id": "src-ext-c",
+          "relation": "direct",
+          "supports": "给出适用条件与边界证据",
+          "locator": "fixture full text"
+        }
+      ]
+    },
+    {
+      "id": "claim-controversy",
+      "text": "不同外部研究对稀疏观测条件下的稳定性结论并不一致",
+      "type": "controversy",
+      "requires_evidence": true,
+      "evidence": [
+        {
+          "source_id": "src-ext-b",
+          "relation": "direct",
+          "supports": "报告一种训练设置下的可用结果",
+          "locator": "fixture full text"
+        },
+        {
+          "source_id": "src-ext-c",
+          "relation": "contrary",
+          "supports": "指出另一类边界条件下的失稳现象",
+          "locator": "fixture full text"
+        }
+      ]
+    },
+    {
+      "id": "claim-gap",
+      "text": "现有外部证据尚未同时覆盖多相耦合、稀疏观测与跨工况验证",
+      "type": "research_gap",
+      "requires_evidence": true,
+      "evidence": [
+        {
+          "source_id": "src-ext-c",
+          "relation": "review",
+          "supports": "其研究范围明确排除了上述组合条件",
+          "locator": "fixture full text"
+        }
+      ]
+    },
+    {
+      "id": "claim-prior",
+      "text": "作者前期工作形成了一个初步耦合求解流程",
+      "type": "current_work_description",
+      "requires_evidence": false,
+      "evidence": [
+        {
+          "source_id": "src-author-paper",
+          "relation": "direct",
+          "supports": "作者前期论文中的方法流程",
+          "locator": "fixture full text"
+        }
+      ]
+    },
+    {
+      "id": "claim-current",
+      "text": "当前学位论文新增跨工况约束与独立验证",
+      "type": "current_work_description",
+      "requires_evidence": false,
+      "evidence": [
+        {
+          "source_id": "src-current-thesis",
+          "relation": "direct",
+          "supports": "当前论文方案记录中的新增设计",
+          "locator": "fixture thesis plan"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "notice",
+      "title": "代表性回归测试说明",
+      "level": 1,
+      "kind": "test_notice",
+      "partition": "body",
+      "paragraphs": [
+        {
+          "id": "notice-p1",
+          "function": "test_notice",
+          "text": "本文件仅用于验证文档级机制；其中论断与题录均为合成回归测试材料，未做现实文献核验，不得复制、引用或移入真实学位论文。",
+          "source_ids": [],
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "国内外研究现状",
+      "level": 2,
+      "kind": "research_status",
+      "partition": "body",
+      "paragraphs": [
+        {
+          "id": "rs-p1",
+          "function": "method_comparison",
+          "text": "CFD 从离散控制方程出发求解流动状态，PINNs 则把 PDEs 残差引入学习目标。两类路线的差别首先体现在先验约束进入求解过程的方式{{cite:ext-review-2020}}。",
+          "source_ids": [
+            "src-ext-a"
+          ],
+          "claim_ids": [
+            "claim-definition"
+          ],
+          "citation_placement": "sentence"
+        },
+        {
+          "id": "rs-p2",
+          "function": "consensus",
+          "text": "跨方法证据形成的共同认识是，物理约束能够收缩完全无约束的数据拟合空间；训练是否稳定仍取决于方程刚性、采样位置和损失项之间的平衡{{cite:ext-method-2021,ext-review-variant,ext-boundary-2022}}。",
+          "source_ids": [
+            "src-ext-a",
+            "src-ext-b",
+            "src-ext-c"
+          ],
+          "claim_ids": [
+            "claim-consensus"
+          ],
+          "citation_placement": "sentence"
+        },
+        {
+          "id": "rs-p3",
+          "function": "controversy",
+          "text": "对稀疏观测条件下稳定性的判断尚不一致。一类外部研究在限定设置中获得了可用结果{{cite:ext-method-2021}}，另一类研究则在不同边界条件下观察到训练失稳{{cite:ext-boundary-2022}}。这种差异指向适用条件，而不是简单的有效或无效二分。",
+          "source_ids": [
+            "src-ext-b",
+            "src-ext-c"
+          ],
+          "claim_ids": [
+            "claim-controversy"
+          ],
+          "citation_placement": "sentence"
+        },
+        {
+          "id": "rs-p4",
+          "function": "synthesis_existing_gap",
+          "synthesis_components": [
+            "existing",
+            "gap"
+          ],
+          "text": "现有外部研究已说明物理约束的基本作用，并识别出训练条件对稳定性的影响；但这些证据尚未同时覆盖多相耦合、稀疏观测和跨工况验证{{cite:ext-boundary-2022}}。因而，当前不足不在于缺少方法名称，而在于上述条件组合下的证据链尚未闭合。",
+          "source_ids": [
+            "src-ext-c"
+          ],
+          "claim_ids": [
+            "claim-gap"
+          ],
+          "citation_placement": "sentence"
+        },
+        {
+          "id": "rs-p5",
+          "function": "synthesis_entry",
+          "synthesis_components": [
+            "entry"
+          ],
+          "text": "本文据此把研究问题限定为：在多相耦合与观测稀疏同时存在时，如何建立可检验的约束并用独立工况评估其适用边界。",
+          "source_ids": [],
+          "claim_ids": [],
+          "citation_placement": "sentence"
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "前期研究基础",
+      "level": 2,
+      "kind": "prior_work",
+      "partition": "body",
+      "paragraphs": [
+        {
+          "id": "prior-p1",
+          "function": "author_prior_work",
+          "text": "作者前期工作建立了初步耦合求解流程{{cite:author2024}}。该成果在本学位论文中仅作为方法基础，其结果不用于替代前述外部研究现状。",
+          "source_ids": [
+            "src-author-paper"
+          ],
+          "claim_ids": [
+            "claim-prior"
+          ],
+          "citation_placement": "sentence"
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "当前学位论文新增工作",
+      "level": 2,
+      "kind": "current_work",
+      "partition": "body",
+      "paragraphs": [
+        {
+          "id": "current-p1",
+          "function": "current_thesis_work",
+          "text": "当前学位论文在 CFD-DEM 耦合框架中新增跨工况约束和独立验证环节。相关结果将在方法章和结果章展开，不提前写成领域已有结论。",
+          "source_ids": [
+            "src-current-thesis"
+          ],
+          "claim_ids": [
+            "claim-current"
+          ],
+          "citation_placement": "sentence"
+        }
+      ]
+    }
+  ]
+}

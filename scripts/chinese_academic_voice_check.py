@@ -62,6 +62,19 @@ EVIDENCE_SIGNAL = re.compile(
 )
 SENTENCE_SPLIT = re.compile(r"(?<=[。！？；])")
 WHITESPACE = re.compile(r"\s+")
+SUMMARY_END_RE = re.compile(
+    r"(?:这表明|因此|由此可见|综上所述|为本文(?:的)?(?:研究)?提供|"
+    r"为本文奠定|具有(?:重要)?(?:理论|现实|实践)?意义|仍需(?:开展)?进一步研究)"
+    r"[^。！？]{0,24}[。！？]?\s*$"
+)
+THESIS_LINK_RE = re.compile(
+    r"(?:为(?:本文|本研究|本论文)(?:的)?(?:研究)?(?:提供|奠定)|"
+    r"(?:本文|本研究|本论文)(?:据此|基于|将|拟|针对|开展|采用|构建|研究))"
+)
+GENERIC_OPENING_RE = re.compile(
+    r"^(?:从.{0,20}(?:来看|出发)|在.{0,20}(?:方面|背景下)|就.{0,20}而言|"
+    r"值得注意的是|需要指出的是|已有研究|相关研究|研究表明)"
+)
 
 
 @dataclass(frozen=True)
@@ -191,6 +204,116 @@ def add_sentence_findings(paragraphs: list[str], findings: list[Finding]) -> Non
                 )
             )
 
+        short_run = 0
+        for sentence in sentences:
+            sentence_length = len(re.sub(r"[\s。！？；]", "", sentence))
+            if 0 < sentence_length <= 18:
+                short_run += 1
+                if short_run >= 3:
+                    findings.append(
+                        Finding(
+                            rule="fragmented_short_sentence_run",
+                            label="连续短句可能拆散完整论证",
+                            paragraph=number,
+                            excerpt=excerpt(paragraph),
+                            advice="检查这些短句是否各有独立信息价值；若只是把一个因果、比较或条件关系拆开，应恢复完整层次。",
+                        )
+                    )
+                    break
+            else:
+                short_run = 0
+
+
+def opening_pattern(paragraph: str) -> str:
+    paragraph = paragraph.strip()
+    if GENERIC_OPENING_RE.search(paragraph):
+        return "generic_frame"
+    if re.match(r"^(?:[^。！？]{0,28})(?:指出|发现|认为|提出|显示|表明)", paragraph):
+        return "study_report"
+    if re.match(r"^(?:然而|但是|与此不同|相较之下|相比之下)", paragraph):
+        return "contrast"
+    if re.match(r"^(?:\d{4}年|20\d{2}年|19\d{2}年|早期|随后|近年来)", paragraph):
+        return "chronology"
+    return "other"
+
+
+def add_paragraph_shape_findings(paragraphs: list[str], findings: list[Finding]) -> None:
+    if len(paragraphs) < 3:
+        return
+
+    opening_patterns = [opening_pattern(paragraph) for paragraph in paragraphs]
+    for start in range(len(paragraphs) - 2):
+        window = opening_patterns[start : start + 3]
+        if window[0] != "other" and len(set(window)) == 1:
+            findings.append(
+                Finding(
+                    rule="repeated_opening_pattern_run",
+                    label="连续段落采用同类开头",
+                    paragraph=start + 1,
+                    excerpt=excerpt(" / ".join(paragraphs[start : start + 3])),
+                    advice=f"连续 3 段均以 {window[0]} 方式进入；先核对段落功能和信息顺序，只有内容关系确实相同才保留。",
+                )
+            )
+            break
+
+    summary_flags = [bool(SUMMARY_END_RE.search(paragraph)) for paragraph in paragraphs]
+    for start in range(len(paragraphs) - 2):
+        if all(summary_flags[start : start + 3]):
+            findings.append(
+                Finding(
+                    rule="repeated_summary_closure_run",
+                    label="连续段落都以总结或升华收束",
+                    paragraph=start + 1,
+                    excerpt=excerpt(" / ".join(paragraphs[start : start + 3])),
+                    advice="普通段可以自然结束在证据、差异、条件或未解问题；把综合结论集中到真正需要总结的位置。",
+                )
+            )
+            break
+
+    thesis_link_indexes = [
+        index for index, paragraph in enumerate(paragraphs) if THESIS_LINK_RE.search(paragraph)
+    ]
+    if len(thesis_link_indexes) >= 2:
+        adjacent = any(
+            right - left <= 2 for left, right in zip(thesis_link_indexes, thesis_link_indexes[1:])
+        )
+        if adjacent:
+            first = thesis_link_indexes[0]
+            findings.append(
+                Finding(
+                    rule="repeated_thesis_linking",
+                    label="相邻段落反复联系本文",
+                    paragraph=first + 1,
+                    excerpt=excerpt(paragraphs[first]),
+                    advice="研究现状普通段先完成文献比较；已有成果、尚存问题与本文切入点应在小节末集中说明。",
+                )
+            )
+
+    sentence_counts = [
+        len([item for item in SENTENCE_SPLIT.split(paragraph) if item.strip()])
+        for paragraph in paragraphs
+    ]
+    lengths = [len(re.sub(r"\s", "", paragraph)) for paragraph in paragraphs]
+    for start in range(len(paragraphs) - 2):
+        count_window = sentence_counts[start : start + 3]
+        length_window = lengths[start : start + 3]
+        mean_length = sum(length_window) / 3
+        if (
+            len(set(count_window)) == 1
+            and mean_length >= 40
+            and (max(length_window) - min(length_window)) / mean_length <= 0.12
+        ):
+            findings.append(
+                Finding(
+                    rule="uniform_paragraph_shape_run",
+                    label="连续段落长度与句数机械一致",
+                    paragraph=start + 1,
+                    excerpt=excerpt(" / ".join(paragraphs[start : start + 3])),
+                    advice="检查是否把不同论证功能压进同一模板；优先调整段落功能、证据顺序和段间关系，而不是随机增删句子。",
+                )
+            )
+            break
+
 
 def analyze(text: str) -> dict[str, object]:
     paragraphs = paragraphs_from(text)
@@ -200,6 +323,7 @@ def analyze(text: str) -> dict[str, object]:
     add_evidence_findings(paragraphs, findings)
     add_repetition_findings(paragraphs, findings)
     add_sentence_findings(paragraphs, findings)
+    add_paragraph_shape_findings(paragraphs, findings)
     findings.sort(key=lambda item: (item.paragraph, item.rule))
     return {
         "notice": "This is a heuristic revision aid, not an AI-text detector or authorship judgment.",
@@ -224,8 +348,10 @@ def print_text_report(report: dict[str, object]) -> None:
 
 def self_test() -> None:
     sample = (
-        "随着数字经济的快速发展，平台治理具有重要意义。首先要完善制度，其次要加强监管，此外要优化服务，最后形成合力。\n\n"
-        "结果表明，该举措显著促进了企业发展，并为相关实践提供重要参考。"
+        "随着数字经济的快速发展，平台治理具有重要意义，并显著促进企业发展。首先要完善制度，其次要加强监管，此外要优化服务，最后形成合力。\n\n"
+        "已有研究介绍了第一条路径，为本文提供了参考。\n\n"
+        "已有研究介绍了第二条路径，因此为本文奠定了基础。\n\n"
+        "已有研究介绍了第三条路径，由此可见仍需进一步研究。"
     )
     report = analyze(sample)
     rules = set(report["rule_counts"])  # type: ignore[arg-type]
@@ -234,6 +360,9 @@ def self_test() -> None:
         "generic_significance",
         "mechanical_sequence",
         "claim_without_local_evidence_signal",
+        "repeated_opening_pattern_run",
+        "repeated_summary_closure_run",
+        "repeated_thesis_linking",
     }
     missing = required - rules
     if missing:

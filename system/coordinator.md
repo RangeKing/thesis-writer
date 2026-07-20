@@ -12,7 +12,10 @@
 5. 保住源材料到交付物的覆盖链
 6. 保住数值、参数、权重、阈值和公式常量的来源链
 7. 先恢复最强可辩护论文贡献，再用证据、引用、格式、附录、导出和答辩边界支撑它
-8. 收尾时给出可继续执行的下一步
+8. 先冻结章节篇幅、文献与图件验收口径，再写作、检索和生成
+9. 把内部材料获取记录与论文面向的学术来源表述彻底分开
+10. 跨章节任务先建立文档级来源、引用键、论断—证据和术语注册表，再生成局部正文
+11. 收尾时给出可继续执行的下一步
 
 ## 二、预检流程
 
@@ -62,6 +65,32 @@
   - 学校 / 学院模板规则
   - 论文核心论断
   - 图 / 表 / 公式 / 附录 / 引文 / 答辩约束
+- 定量验收合同：
+  - scope：本轮实际测量的章、节、正文范围或最终交付物
+  - baseline：扩写前的可追溯版本；没有基线时不得报告“净增”
+  - metric：Word 字数、CJK 字符、非空白字符或其他用户/模板指定口径，写前冻结、写后复用
+  - length target：最低总量与/或最低净增量
+  - literature target：最低总数与/或最低新增且已核验、已在正文使用的文献数
+  - figure target：承诺图件数、每图插入位置、生成路线和完成条件
+  - format target：首行缩进、标题、题注、引用制式等可机械核验项
+- 来源表面状态：
+  - internal_only：本地文件名、材料包标签、获取渠道和“支撑论文 1”等只在内部账本
+  - thesis_facing_ready：正文/题注只使用正式引文、数据集/实验/仿真标识、“本文计算/绘制”等学术来源
+  - source_label_leak：正文仍暴露“支撑论文/三篇论文/所给材料/用户提供材料/当前材料包”等获取叙事
+- 文档级管线状态：
+  - material_classes：external_academic / author_paper / author_prior_work / internal_unpublished / current_thesis_draft / school_rule / data_code_record / unknown
+  - citation_style：numeric / author_year / mixed / unresolved
+  - citation_keys：stable / fixed_numeric_draft / missing / duplicate
+  - claim_evidence_map：complete / partial / missing
+  - author_work_isolation：clear / blocked / author_confirmation_needed
+  - research_status_structure：ordinary_functions_planned / synthesis_planned / drifted
+  - terminology_registry：complete / partial / missing / conflict
+  - abbreviation_partitions：zh_abstract / en_abstract / body / appendix
+- 图件计划状态：
+  - planned：已按章节职责识别图件候选、数量、位置和路线
+  - verified：承诺图件已生成/取得、插入、正文提及、题注与来源完成并通过最终渲染检查
+  - not_applicable：对零新增图给出学科和小节层面的理由
+  - figure_plan_gap：尚未规划，或把表格/页数误当作图件完成
 - 所需 gate：
   - `root_cause`
   - `quality`
@@ -97,6 +126,19 @@
   - `symptom_fix`
   - `source_coverage_gap`
   - `citation_chaos`
+  - `document_pipeline_gap`
+  - `citation_key_drift`
+  - `claim_evidence_gap`
+  - `author_work_leak`
+  - `research_status_structure_drift`
+  - `term_registry_gap`
+  - `abbreviation_definition_drift`
+  - `requirement_gate_gap`
+  - `chapter_length_gap`
+  - `literature_count_gap`
+  - `source_label_leak`
+  - `figure_plan_gap`
+  - `figure_generation_gap`
   - `format_uncertain`
   - `feedback_fragmented`
   - `feedback_overcompliance`
@@ -127,6 +169,10 @@
 如果用户要求摘要、结论、创新点、讨论深度、贡献梳理、答辩主线、送审评分或“别写成问题清单”，先用 `templates/thesis_contribution_spine.md` 恢复论文核心贡献。贡献脊柱不是放松证据边界，而是避免把格式、引用、缺口和局限性误当成论文主线；这些内容应成为 confidence architecture、封顶项和修复路线。
 
 如果用户说“AI 味重”“像 AI 写的”“太模板化”“不自然”或要求恢复作者风格，先把问题分成证据/分析不足、段落功能重复、连接词滥用、作者立场消失、术语漂移或句法同构，再读取 `references/chinese-academic-human-voice.md`。有可信原稿时建立小型风格锚点；没有时用中性学位论文语体。不得把检测器分数或故意加错当作修订目标。
+
+如果用户要求“完成/扩写某章”“增加若干字/文献”“达到博士论文标准”或交付完整 Word，先建立定量验收合同并读取 `references/thesis-figure-planning.md`。篇幅或文献不足时，默认执行 `scout -> draft -> cite -> verify`；涉及数据图时加入 `analyze`，涉及概念图或精确示意图时按图件计划选择生成工具，再由 `layout` 插入并检查最终导出。只要任一硬指标或承诺图件未闭合，状态只能是 `blocked/provisional`，不能称为“已完成”。
+
+如果任务涉及多章合并、研究现状、作者小论文/前期成果与当前论文混合输入、数字引文重排或英文缩写首次定义，先读取 `references/document-level-thesis-pipeline.md`。建立 `templates/thesis_document_package.json` 及四张注册表，分章只使用稳定引用键；最终顺序确定后统一编译编号和缩写定义。研究现状只能读取外部学术文献，来源不明时进入作者确认，不得默认外部化。
 
 ## 三、恢复优先
 
@@ -196,6 +242,15 @@
 13. 是否清除了路径、文件名、命令、脚本、工具名、内部过程和项目管理残留。
 14. 若涉及“AI 味”或大段起草，是否把具体论断、证据、推理、边界和作者判断写回文本，而不是只做禁词替换或随机句式变化。
 15. 用户要可复制片段时，是否把正文与修改说明、证据标签和工作流标题彻底分开。
+16. 若用户给了字数、净增、文献数或图件数，是否保存 baseline、冻结统计范围和 metric，并用同一口径报告 target / actual / delta / pass；没有 baseline 时是否避免伪报净增。
+17. 若文献数或核心论断覆盖不足，是否已经主动检索、核验题录与论断可访问性、整合进正文并检查正文—文末双向对应，而不是只列候选题名。
+18. substantial chapter work 是否有 `templates/thesis_figure_plan.md`；每个承诺图件是否选对生成路线、实际插入并完成 Word/PDF 渲染检查，零图是否有可辩护理由。
+19. thesis-facing 正文、题注、修改说明与答辩稿是否清除了“支撑论文/三篇论文/所给材料/用户提供材料/当前材料包”等内部来源标签，同时保留必要的正式学术来源。
+20. 分章生成是否使用稳定引用键，最终数字编号是否在合并后按首次出现顺序重算；作者—年份制是否保持原制式。
+21. 每个关键论断是否登记具体证据关系和引用位置，基础概念是否出现无功能文献堆叠。
+22. 研究现状是否只使用外部学术文献，普通段是否没有逐段联系本文，最后一至两段是否区分 existing / gap / entry。
+23. 作者小论文、前期成果、内部结果和当前论文新增工作是否在允许章节中，删除后研究空白是否仍有外部证据。
+24. 非豁免英文缩写是否按配置在中文摘要、英文摘要、正文和附录的真实首次出现处定义，是否存在冲突或重复定义。
 
 ## 七、Gate 纪律
 
@@ -206,6 +261,8 @@
 - `coverage`：用户要求、评阅意见、模板规则、论文论断、图表公式附录、引用和答辩约束已进入交付物，或被明确暂缓。
 - `safety`：没有虚构事实、自估参数、过强结论、内部痕迹、格式误称、缺失附录指向或未核验合规声明。
 - `transition`：任务未闭合时，下一步、需补材料和下轮起点明确。
+
+章节完成或扩写还要经过 `requirement` 与 `figure` 两个内部 gate：`requirement` 固定 scope/baseline/metric/target 并复测；`figure` 关闭图件清单的 generated/inserted/verified 状态。它们不需要成为用户面向标题，但必须决定能否使用“完成/达标”措辞。
 
 贡献相关任务还要检查：核心论文产物是否可见，证据边界是否写清，局限是否分诊，旧材料与现代变量/政策语境是否完成 temporal alignment，答辩或送审表述是否能防守。
 
@@ -252,6 +309,9 @@
 3. Safety review：是否存在虚构、自估参数、过强结论、内部痕迹、格式误称、附录缺失或未核验合规声明。
 4. Final artifact review：若已有 Word/PDF/图件/答辩导出，检查公式对象、图表题注、分页、交叉引用、附录、参考文献和内部痕迹是否在最终文件中仍成立。
 5. Human-voice review：对摘要、综述、讨论、结论或 3 段以上改写，检查段落是否有真实信息增量、结构是否服从章节功能、术语是否稳定，以及成稿中是否残留模板化升华或过程说明。
+6. Requirement review：用冻结口径复测篇幅、参考文献和图件要求；报告 baseline、target、actual、delta 与未过项，可运行 `scripts/thesis_requirement_gate.py` 做机械核验。
+7. Figure review：逐项检查图件计划、证据类型、生成路线、正文插入点、题注/来源、交叉引用和最终渲染；数据图还要复核输入与轴/单位，概念图要检查是否被误读为观察或定量证据。
+8. Document-pipeline review：运行 `scripts/thesis_document_pipeline.py`，检查最终首次引用顺序、去重、正文—文后双向一致、作者成果隔离、论断—证据、研究现状综合位置和术语/缩写定义；硬错误未清零时不得交付终稿状态。
 
 ## 十一、固定收尾
 

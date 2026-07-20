@@ -22,11 +22,32 @@ REQUIRED_FILES = [
     "references/thesis-readiness-audits.md",
     "references/thesis-readiness-scorecard.md",
     "references/chinese-academic-human-voice.md",
+    "references/thesis-figure-planning.md",
+    "references/document-level-thesis-pipeline.md",
+    "references/citation-and-evidence-management.md",
+    "references/research-status-and-source-isolation.md",
+    "references/terminology-and-abbreviation-management.md",
+    "references/document-pipeline-before-after.md",
     "templates/thesis_task_packet.md",
     "templates/thesis_contribution_spine.md",
     "templates/thesis_readiness_scorecard.md",
+    "templates/thesis_figure_plan.md",
+    "templates/thesis_document_package.json",
+    "templates/source_registry.md",
+    "templates/claim_evidence_map.md",
+    "templates/research_status_plan.md",
+    "templates/terminology_registry.md",
+    "templates/document_pipeline_report.md",
     "scripts/thesis_docx_smoke_check.py",
     "scripts/chinese_academic_voice_check.py",
+    "scripts/thesis_requirement_gate.py",
+    "scripts/thesis_document_pipeline.py",
+    "tests/test_thesis_document_pipeline.py",
+    "examples/document-pipeline/representative_input.json",
+    "examples/document-pipeline/before.md",
+    "examples/document-pipeline/after.md",
+    "examples/document-pipeline/audit.json",
+    "examples/document-pipeline/README.md",
 ]
 
 JSON_FILES = [
@@ -35,11 +56,85 @@ JSON_FILES = [
     "subjects.json",
     "evals/evals.json",
     "trigger_eval_queries.json",
+    "templates/thesis_document_package.json",
+    "examples/document-pipeline/representative_input.json",
+    "examples/document-pipeline/audit.json",
 ]
+
+DOCUMENT_PIPELINE_SURFACE_CHECKS = {
+    "SKILL.md": [
+        "document-level pipeline",
+        "stable citation keys",
+        "templates/claim_evidence_map.md",
+        "author paper remains author work",
+        "document-level terminology registry",
+        "scripts/thesis_document_pipeline.py",
+    ],
+    "system/coordinator.md": [
+        "document_pipeline_gap",
+        "citation_key_drift",
+        "author_work_leak",
+        "term_registry_gap",
+    ],
+    "system/routing.md": [
+        "稳定引用键",
+        "研究现状只读 external_academic",
+        "templates/terminology_registry.md",
+    ],
+    "system/guardrails.md": [
+        "顺序编码制",
+        "外部学术文献",
+        "论断—证据映射",
+        "全文共享术语表",
+    ],
+    "roles/scout.md": [
+        "templates/source_registry.md",
+        "templates/claim_evidence_map.md",
+        "external_academic",
+    ],
+    "roles/cite.md": [
+        "稳定引用键",
+        "最终首次出现顺序",
+        "scripts/thesis_document_pipeline.py",
+    ],
+    "roles/draft.md": [
+        "作者小论文",
+        "研究现状",
+        "共享术语注册表",
+    ],
+    "roles/edit.md": [
+        "三段以上",
+        "按注册表重算首次定义",
+        "scripts/chinese_academic_voice_check.py",
+    ],
+    "references/document-level-thesis-pipeline.md": [
+        "### 1. 规范识别",
+        "### 11. 最终输出",
+        "全文编译器",
+    ],
+    "references/citation-and-evidence-management.md": [
+        "{{cite:",
+        "首次出现",
+        "基础概念引用密度异常",
+    ],
+    "references/research-status-and-source-isolation.md": [
+        "外部学术文献",
+        "作者已发表/投稿/在写小论文",
+        "已有成果",
+        "尚存问题",
+        "本文切入点",
+    ],
+    "references/terminology-and-abbreviation-management.md": [
+        "中文全称（英文全称，英文缩写）",
+        "zh_abstract",
+        "en_abstract",
+        "body",
+    ],
+}
 
 SURFACE_CHECKS = {
     "SKILL.md": [
-        "parameter/evidence provenance",
+        "numerical provenance",
         "readiness scorecards",
         "final Word/PDF",
         "score_inflation",
@@ -49,6 +144,10 @@ SURFACE_CHECKS = {
         "human_voice_drift",
         "chinese-academic-human-voice.md",
         "detector evasion",
+        "requirement contract",
+        "two provenance surfaces",
+        "thesis_figure_plan.md",
+        "thesis_requirement_gate.py",
     ],
     "system/coordinator.md": [
         "数值 / 参数来源状态",
@@ -58,6 +157,9 @@ SURFACE_CHECKS = {
         "templates/thesis_readiness_scorecard.md",
         "human_voice_drift",
         "chinese-academic-human-voice.md",
+        "定量验收合同",
+        "source_label_leak",
+        "figure_generation_gap",
     ],
     "system/routing.md": [
         "readiness scorecard",
@@ -66,6 +168,9 @@ SURFACE_CHECKS = {
         "figure_render_drift",
         "human_voice_drift",
         "作者声音",
+        "requirement_gate_gap",
+        "literature_count_gap",
+        "thesis-figure-planning.md",
     ],
     "system/guardrails.md": [
         "公式参数",
@@ -75,11 +180,16 @@ SURFACE_CHECKS = {
         "完成百分比",
         "AI 检测器",
         "随机拆句",
+        "支撑论文",
+        "主动检索",
+        "图件",
     ],
     "roles/layout.md": [
         "scripts/thesis_docx_smoke_check.py",
         "Final delivered artifact smoke-check",
         "公式对象",
+        "thesis_requirement_gate.py",
+        "thesis_figure_plan.md",
     ],
     "references/thesis-readiness-scorecard.md": [
         "not a pass probability",
@@ -105,6 +215,35 @@ SURFACE_CHECKS = {
         "chinese-academic-human-voice.md",
         "连接词只表达真实关系",
         "检测器分数",
+        "requirement contract",
+        "支撑论文",
+        "figure plan",
+    ],
+    "roles/scout.md": [
+        "主动搜索",
+        "题录核验",
+        "frozen target",
+        "integrated-and-cited",
+    ],
+    "roles/cite.md": [
+        "requirement contract",
+        "integrated-and-cited",
+        "支撑论文",
+    ],
+    "roles/analyze.md": [
+        "Python/R/MATLAB/GIS",
+        "图片生成工具",
+        "可复现",
+    ],
+    "templates/thesis_figure_plan.md": [
+        "Argumentative job",
+        "Generation route",
+        "figure-plan gate",
+    ],
+    "templates/thesis_task_packet.md": [
+        "Quantitative Requirement Contract",
+        "Thesis-facing Provenance",
+        "Figure Plan",
     ],
     "roles/edit.md": [
         "恢复具体论证、作者判断和学科语体",
@@ -123,6 +262,13 @@ SURFACE_CHECKS = {
         "反向提纲",
         "高频模式不是禁词表",
         "分离成稿与说明",
+    ],
+    "references/thesis-figure-planning.md": [
+        "Start With A Figure Plan",
+        "Choose The Generation Route From The Claim",
+        "Python or the domain analysis stack",
+        "image-generation plugin/tool",
+        "Completion Gate",
     ],
 }
 
@@ -182,8 +328,23 @@ def validate_manifest(root: Path) -> None:
         "templates/thesis_readiness_scorecard.md",
         "references/thesis-readiness-scorecard.md",
         "references/chinese-academic-human-voice.md",
+        "references/thesis-figure-planning.md",
+        "templates/thesis_figure_plan.md",
         "scripts/thesis_docx_smoke_check.py",
+        "scripts/thesis_requirement_gate.py",
         "scripts/chinese_academic_voice_check.py",
+        "scripts/thesis_document_pipeline.py",
+        "templates/thesis_document_package.json",
+        "templates/source_registry.md",
+        "templates/claim_evidence_map.md",
+        "templates/research_status_plan.md",
+        "templates/terminology_registry.md",
+        "templates/document_pipeline_report.md",
+        "references/document-level-thesis-pipeline.md",
+        "references/citation-and-evidence-management.md",
+        "references/research-status-and-source-isolation.md",
+        "references/terminology-and-abbreviation-management.md",
+        "references/document-pipeline-before-after.md",
     ):
         if rel not in recommended:
             fail(f"manifest recommended_files missing {rel}")
@@ -200,6 +361,20 @@ def validate_manifest(root: Path) -> None:
         "thesis_flaw_triage",
         "chinese_academic_human_voice",
         "formulaic_prose_diagnostics",
+        "quantitative_requirement_contract",
+        "automatic_literature_gap_search",
+        "thesis_facing_source_isolation",
+        "figure_planning_and_generation",
+        "reproducible_data_figures",
+        "document_level_thesis_pipeline",
+        "stable_citation_keys",
+        "first_appearance_citation_compilation",
+        "reference_deduplication",
+        "claim_evidence_mapping",
+        "author_work_research_status_isolation",
+        "research_status_structure_planning",
+        "terminology_abbreviation_registry",
+        "partitioned_abbreviation_definition",
     ):
         if capabilities.get(capability) is not True:
             fail(f"manifest capability {capability} must be true")
@@ -211,7 +386,7 @@ def validate_eval_ids(root: Path) -> None:
     ids = [item.get("id") for item in evals]
     if len(ids) != len(set(ids)):
         fail("evals/evals.json contains duplicate ids")
-    for required in (29, 30, 31, 32, 36, 37, 38, 39):
+    for required in (29, 30, 31, 32, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49):
         if required not in ids:
             fail(f"evals/evals.json missing eval id {required}")
 
@@ -221,6 +396,18 @@ def validate_eval_ids(root: Path) -> None:
         if len(expectations) < 4:
             fail(f"eval id {eval_id} needs at least four human-voice expectations")
 
+    for eval_id in (40, 41, 42):
+        item = next(item for item in evals if item.get("id") == eval_id)
+        expectations = item.get("expectations", [])
+        if len(expectations) < 5:
+            fail(f"eval id {eval_id} needs at least five requirement/figure expectations")
+
+    for eval_id in (43, 44, 45, 46, 47, 48, 49):
+        item = next(item for item in evals if item.get("id") == eval_id)
+        expectations = item.get("expectations", [])
+        if len(expectations) < 7:
+            fail(f"eval id {eval_id} needs at least seven document-pipeline expectations")
+
 
 def validate_surface_terms(root: Path) -> None:
     for rel, terms in SURFACE_CHECKS.items():
@@ -228,6 +415,12 @@ def validate_surface_terms(root: Path) -> None:
         for term in terms:
             if term not in text:
                 fail(f"{rel} missing expected term: {term}")
+
+    for rel, terms in DOCUMENT_PIPELINE_SURFACE_CHECKS.items():
+        text = read_text(root, rel)
+        for term in terms:
+            if term not in text:
+                fail(f"{rel} missing document-pipeline term: {term}")
 
 
 def validate_contribution_spine_surface(root: Path) -> None:
@@ -316,6 +509,65 @@ def validate_human_voice_script(root: Path) -> None:
         fail(f"chinese academic voice checker self-test failed: {detail}")
 
 
+def validate_requirement_gate_script(root: Path) -> None:
+    script = root / "scripts/thesis_requirement_gate.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--self-test"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip()
+        fail(f"thesis requirement gate self-test failed: {detail}")
+
+
+def validate_document_pipeline_script(root: Path) -> None:
+    script = root / "scripts/thesis_document_pipeline.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--self-test"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip()
+        fail(f"thesis document pipeline self-test failed: {detail}")
+
+    representative = root / "examples/document-pipeline/representative_input.json"
+    result = subprocess.run(
+        [sys.executable, str(script), str(representative), "--json", "--strict"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip()
+        fail(f"representative document pipeline fixture failed: {detail}")
+    try:
+        report = json.loads(result.stdout)
+    except json.JSONDecodeError as exc:
+        fail(f"representative document pipeline report is invalid JSON: {exc}")
+    if report.get("status") != "pass" or report.get("hard_errors"):
+        fail("representative document pipeline fixture did not clear hard gates")
+
+
+def validate_regression_suite(root: Path) -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip()
+        fail(f"document pipeline regression suite failed: {detail}")
+
+
 def main() -> None:
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd()
     for rel in REQUIRED_FILES:
@@ -328,6 +580,9 @@ def main() -> None:
     validate_surface_terms(root)
     validate_contribution_spine_surface(root)
     validate_human_voice_script(root)
+    validate_requirement_gate_script(root)
+    validate_document_pipeline_script(root)
+    validate_regression_suite(root)
     print("Skill is valid!")
 
 

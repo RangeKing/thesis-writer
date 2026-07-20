@@ -1,11 +1,19 @@
 ### 文献卡片 X
 - 标题：
+- 稳定引用键：
+- DOI / 数据库键 / 稳定链接：
 - 作者：
 - 年份：
 - 来源：
 - 研究对象：
 - 研究方法：
 - 核心贡献：
+- source_class：external_academic / author_paper / author_prior_work / unknown
+- 作者身份匹配：no / name / ORCID / title / coauthor / explicit / unresolved
 - 与论文主题关联：
+- 具体支持的 claim_id 与论断：
+- 证据关系：direct / indirect / review / background / contrary
+- 支撑定位：页码 / 图表 / 章节 / 摘要 / 全文
 - 建议引用位置：
+- 可否进入国内外研究现状：only if external_academic
 - 是否需进一步核验：

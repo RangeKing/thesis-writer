@@ -1,6 +1,6 @@
 ---
 name: thesis-writer
-description: "Use when Chinese degree-thesis work needs stage diagnosis, continuation, evidence-bound drafting, formulaic/AI-toned prose repair, author-voice recovery, citation or review-comment revision, parameter/evidence provenance checks, readiness scorecards, final Word/PDF/layout and figure/table/formula/appendix consistency, or defense prep. Triggers on 中文请求 such as \"论文像AI写的\", \"评估论文状态\", \"送审前检查\", \"正文引文整改\", \"回复盲审意见\", \"准备答辩PPT\"; exclude journal submission and ordinary office writing."
+description: "Use when Chinese degree-thesis work needs diagnosis/continuation, document-level citation/evidence/source/terminology control, research-status or chapter drafting, author-work isolation, literature search, abbreviation repair, AI-toned prose revision, review/citation fixes, readiness audits, final Word/PDF consistency, or defense prep. Triggers on 中文请求 such as \"国内外研究现状\", \"作者小论文不能混入综述\", \"参考文献重排\", \"缩写首次定义\", \"论文像AI写的\", \"完成本章\", or \"送审前检查\"; exclude journal submission and ordinary office writing."
 ---
 
 # Thesis Writer
@@ -24,6 +24,17 @@ Chinese thesis work is first-class. Chinese natural-language requests should tri
 - Treat numerical provenance as part of evidence. Do not self-estimate coefficients, weights, thresholds, formula constants, sample-size assumptions, regression/model settings, scoring rubrics, questionnaire scales, scenario bounds, or sensitivity ranges for thesis-facing claims; tie them to user-provided data, a cited source, school/template rules, a transparent derivation, or label them as placeholders that cannot support final conclusions.
 - Run a short preflight before substantial work: identify thesis stage, artifact type, main bottleneck, evidence basis, route, deliverable, and context risk.
 - Preserve source-to-deliverable traceability. For broad, continuation, feedback-driven, final-manuscript, or defense-package work, track which user requirements, supervisor/blind-review comments, school-template rules, thesis claims, figures, tables, formulas, appendices, citations, and defense constraints must survive into the delivered artifact.
+- Keep two provenance surfaces. Internal evidence registers may record local filenames, acquisition routes, material-bundle labels, or shorthand such as “supporting paper 1”; thesis-facing prose, captions, revision notes, and defense text may use only academically meaningful provenance such as author-year/numbered citations, dataset or experiment identifiers, “本文计算”, or “本文绘制”. Never narrate how the agent received the material inside the thesis.
+- For multi-section drafting, full-document revision, research-status writing, citation repair, or abbreviation work, use the document-level pipeline in `references/document-level-thesis-pipeline.md`. Chapter outputs are provisional until final order, source classes, citation keys, claim evidence, and term definitions have been reconciled globally.
+- Classify every input as external literature, author paper/prior work, internal unpublished material, current thesis draft, school rule, data/code record, or unknown. Domestic/foreign research status may use only external academic literature; even a formally published author paper remains author work. Unknown provenance requires author confirmation.
+- Draft with stable citation keys such as `{{cite:key}}`, never final numeric labels. After the final merge, run `scripts/thesis_document_pipeline.py` to deduplicate by DOI/title-author-year, assign sequential numbers by final first appearance, reuse numbers across chapters, sort/compress citation groups, and rebuild the bibliography. Preserve author-year style when configured or detected.
+- Build `templates/claim_evidence_map.md` before prose that makes literature-dependent claims. Record the exact claim, evidence relation, support note, and placement; do not write a full paragraph first and attach a topic-related citation bundle afterward.
+- Plan research-status paragraphs by real review function and keep `existing / gap / entry` synthesis in the final one or two paragraphs. Ordinary paragraphs compare literature and do not repeatedly end by linking every study to the thesis.
+- Use one document-level terminology registry. Recompute the true first occurrence after merge, define non-exempt abbreviations by partition, remove repeated definitions, and block unresolved abbreviation/translation conflicts instead of letting chapters decide independently.
+- Freeze a requirement contract before chapter drafting or expansion: exact scope, baseline artifact, length metric, minimum total/additional length, minimum total/additional verified references, figure commitments, formatting rules, and completion wording. Measure the same scope with the same metric after writing. A page count, fluent prose, or continuous bibliography cannot substitute for an unmet quantitative target.
+- When verified literature coverage or a user/template reference count is below the frozen target, route automatically through literature search and metadata/claim verification, then integrate the new sources and remeasure. Do not stop at a search strategy or ask the user to find sources when safe scholarly search is available; do not fabricate entries when it is not.
+- Plan figures before substantial chapter drafting using `templates/thesis_figure_plan.md` and `references/thesis-figure-planning.md`. Choose the route from the evidentiary job: reproducible Python/domain plots for data and results, editable vector/diagram tools for exact schematics, an available image-generation plugin for literature-grounded conceptual illustrations, and supplied/licensed originals for observations. Generated concepts must never masquerade as data, microscopy, geography, or an exact apparatus.
+- Treat committed figures as deliverables: generate or source them, insert them after their first interpretive mention, add thesis-facing captions/provenance, and inspect the final Word/PDF render. A zero-figure chapter may pass only when the figure plan gives a discipline- and section-specific `not_applicable` rationale or the user explicitly opted out.
 - Investigate root cause before fixing symptoms. When feedback, format checks, citation mismatch, weak discussion, figure/table inconsistency, or defense risk exposes a problem, identify whether the source issue is evidence, claim strength, method/data explanation, citation coverage, figure/table/appendix accounting, structure, or prose before drafting fixes.
 - Lead thesis-facing work with the strongest defensible thesis contribution, not with the weakest missing-material list. For abstracts, chapter openings, results/discussion, innovation points, revision plans, readiness scorecards, and defense materials, first identify the thesis-level research question, core thesis product, method/data basis, key result or argument, degree-level contribution, and the boundary that keeps the contribution honest.
 - Treat format checks, citation repair, missingness, uncertainty, appendix cleanup, and school-template work as a support architecture around the thesis contribution, not as a substitute for the contribution itself. If the thesis is explicitly a methods, data-quality, or evidence-threshold thesis, make that the contribution rather than downgrading the whole project to a checklist.
@@ -93,15 +104,17 @@ Run the work in this order unless the user clearly overrides it:
 
 1. `doctor` preflight: classify the thesis stage, task type, evidence quality, route collision, and context risk.
 2. `wake` if durable state exists: recover the latest trustworthy frontier before creating new content.
-3. Run thesis-readiness audits and final-artifact smoke checks when the task is near submission, blind-review, final-manuscript, package-oriented, or defense-facing.
-4. Classify gates when they matter: `root_cause` for tracing the underlying issue before fixes, `quality` for route-specific checks, `coverage` for source-to-output traceability, `safety` for blockers such as unsupported claims or internal residue, and `transition` for explicit next-step handoffs.
-5. `packetize` when the request is broad, long-horizon, or mixes several deliverables.
-6. `execute`: hand the task to the narrowest role or a small ordered sequence of roles.
-7. `verify`: confirm the output stayed evidence-bound, solved the real bottleneck, covered required source items, passed any needed fresh review, and did not skip hard constraints.
-8. `distill`: for substantial work, capture reusable lessons in a thesis memory note.
-9. `checkpoint`: preserve compact state when future continuation is likely.
-10. `merge` only when several independent hands produced structured artifacts.
-11. Closeout: end with `当前状态总结` and `下一步行动计划` unless the user explicitly asks for a fragment-only response.
+3. Freeze the chapter requirement contract and figure plan; for cross-section work also create the source, claim-evidence, citation-key, research-status, and terminology registries before substantial drafting.
+4. Run thesis-readiness audits and final-artifact smoke checks when the task is near submission, blind-review, final-manuscript, package-oriented, or defense-facing.
+5. Classify gates when they matter: `root_cause` for tracing the underlying issue before fixes, `quality` for route-specific checks, `coverage` for source-to-output traceability, `safety` for blockers such as unsupported claims or internal residue, and `transition` for explicit next-step handoffs.
+6. `packetize` when the request is broad, long-horizon, or mixes several deliverables.
+7. `execute`: hand the task to the narrowest role or a small ordered sequence of roles.
+8. `merge`: combine sections in their final order, remove duplicated content, and recheck research-status/author-work/current-work boundaries.
+9. Compile citations and terminology globally; rerun after every insertion, deletion, move, or source/term change.
+10. `verify`: remeasure requirements, close figures, audit claim evidence, author-work isolation, citation integrity, abbreviation definitions, research-status structure, and human-voice warnings.
+11. `distill`: for substantial work, capture reusable lessons in a thesis memory note.
+12. `checkpoint`: preserve compact state when future continuation is likely.
+13. Closeout: end with `当前状态总结` and `下一步行动计划` unless the user explicitly asks for a fragment-only response.
 
 The internal `doctor` pass should quickly classify:
 
@@ -110,11 +123,13 @@ The internal `doctor` pass should quickly classify:
 - main bottleneck
 - evidence quality
 - numerical provenance state
+- quantitative requirement contract: scope, baseline, metric, length/reference targets, and current deltas
+- figure-plan state: visual candidates, committed count, generation routes, insertion anchors, and blockers
 - best route
 - requested output contract
 - mode: `normal` or `campaign`
 - gates required: `root_cause`, `quality`, `coverage`, `safety`, `transition`, or `none`
-- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `citation_chaos`, `format_uncertain`, `feedback_fragmented`, `feedback_overcompliance`, `parameter_guessing`, `parameter_provenance_gap`, `readiness_score_gap`, `score_inflation`, `human_voice_drift`, `appendix_drift`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `docx_formula_object_gap`, `figure_render_drift`, `final_export_drift`, `defense_crunch`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
+- failure risks such as `context_overload`, `budget_pressure`, `route_collision`, `evidence_gap`, `symptom_fix`, `source_coverage_gap`, `document_pipeline_gap`, `citation_chaos`, `citation_key_drift`, `claim_evidence_gap`, `author_work_leak`, `research_status_structure_drift`, `term_registry_gap`, `abbreviation_definition_drift`, `requirement_gate_gap`, `chapter_length_gap`, `literature_count_gap`, `source_label_leak`, `figure_plan_gap`, `figure_generation_gap`, `format_uncertain`, `feedback_fragmented`, `feedback_overcompliance`, `parameter_guessing`, `parameter_provenance_gap`, `readiness_score_gap`, `score_inflation`, `human_voice_drift`, `appendix_drift`, `internal_trace_leak`, `heading_style_drift`, `equation_format_drift`, `docx_formula_object_gap`, `figure_render_drift`, `final_export_drift`, `defense_crunch`, `campaign_drift`, `checkpoint_stale`, or `merge_conflict`
 
 Use `templates/thesis_task_packet.md` when the work needs a compact control object.
 
@@ -214,6 +229,18 @@ When the task becomes tangled, recover with the smallest reliable move:
 - `symptom_fix`: stop drafting and trace whether the visible problem comes from missing evidence, overclaiming, weak method/data explanation, citation gap, figure/table/appendix drift, structure mismatch, or prose.
 - `source_coverage_gap`: map required comments, claims, school-template rules, figures, tables, formulas, appendices, citations, and defense constraints to output sections before rewriting; do not finalize until each is covered, deferred with reason, or marked impossible under current evidence.
 - `citation_chaos`: normalize the reference list and in-text numbering with `templates/citation_rectification_report.md` before deeper rewriting.
+- `document_pipeline_gap`: read `references/document-level-thesis-pipeline.md`, classify materials, and create `templates/thesis_document_package.json`; do not continue cross-section generation from disconnected chapter state.
+- `citation_key_drift`: replace fixed draft numbers with stable citation keys, deduplicate records, merge final content, then compile and audit the final first-appearance order.
+- `claim_evidence_gap`: create `templates/claim_evidence_map.md`; split compound claims, record each source's exact support role, and move citations next to the supported sentence.
+- `author_work_leak`: use `templates/source_registry.md` and `references/research-status-and-source-isolation.md`; remove author/current-work material from research status, transfer it to an allowed section, and revalidate the external-evidence basis for every remaining gap.
+- `research_status_structure_drift`: create `templates/research_status_plan.md`, give ordinary paragraphs real review functions, and reserve `existing / gap / entry` for the final one or two synthesis paragraphs.
+- `term_registry_gap` / `abbreviation_definition_drift`: create `templates/terminology_registry.md`, set partition rules, merge final content, then recompute first definitions and conflicts globally.
+- `requirement_gate_gap`: freeze the requested scope, baseline, counting metric, length/reference/figure targets, and exact pass conditions; run `scripts/thesis_requirement_gate.py` before and after the repair.
+- `chapter_length_gap`: measure the requested chapter or section, add substantive argument/evidence rather than padding, and keep the completion claim blocked until the same frozen metric passes with a safety margin.
+- `literature_count_gap`: route to `/scout` for active scholarly search, verify bibliographic metadata and claim-level access, integrate the sources through `/draft` and `/cite`, then recount distinct references and in-text use.
+- `source_label_leak`: keep acquisition provenance in the internal evidence register; replace “supporting paper”, “three supplied papers”, “material bundle”, local filenames, and similar labels with thesis-facing citations or formal dataset/experiment provenance before delivery.
+- `figure_plan_gap`: read `references/thesis-figure-planning.md`, create `templates/thesis_figure_plan.md`, justify the count and insertion anchors, then route each row by evidence type.
+- `figure_generation_gap`: generate data/result figures reproducibly, exact schematics editably, and conceptual illustrations through an available image-generation tool; insert, caption, cross-reference, and render-check each committed item before calling the chapter complete.
 - `parameter_provenance_gap`: identify every unsourced value, scale, coefficient, weight, threshold, model setting, formula constant, sample-size assumption, or sensitivity range; either attach a source/derivation, soften the claim, or mark it as author input needed before final-copy drafting.
 - `readiness_score_gap`: generate or refresh `templates/thesis_readiness_scorecard.md`, apply caps for missing artifacts or unsupported claims, state the band meaning and blockers to the next band, and convert the top score-limiting dimensions into the next narrow thesis repair loop.
 - `score_inflation`: recompute conservatively when a score was raised mainly because prose became smoother, files are present, or a prior checkpoint claimed readiness; keep the lower score until a specific blocker is fixed and re-verified.
@@ -245,6 +272,8 @@ Before finalizing, check these invariants:
 - the chosen route matches the real bottleneck
 - the output fixes the underlying cause, not only the visible symptom, when the task involves feedback, failed checks, or mismatched evidence
 - required source items from the task packet are covered, deferred with reason, or marked impossible under current evidence
+- the frozen quantitative requirement contract reports the baseline, target, current value, delta, metric, and pass/block status for the exact requested scope
+- a length or reference shortfall triggered substantive expansion and verified scholarly search when available; no completion claim relies on page count, bibliography continuity, or an unfrozen counting method
 - all strong claims are tied to user-provided evidence or clearly labeled heuristics
 - numerical parameters and assumptions used in thesis-facing claims are sourced, derived, or explicitly marked as placeholders
 - thesis-facing outputs identify the strongest defensible thesis contribution before deep polish, score uplift, innovation-point packaging, or defense framing
@@ -252,13 +281,18 @@ Before finalizing, check these invariants:
 - draft/edit outputs preserve proposition-level epistemic status and attribution; smoother prose never turns an unresolved check, limited case claim, or association into a confirmed, significant, causal, key, or universal result
 - format, citation, missingness, uncertainty, appendix, and export checks are treated as credibility support around the thesis contribution, not as a replacement for the central argument
 - limitations have been triaged before global downgrading, and empirical/simulation/survey/case/historical claims separate observation, model or simulation output, questionnaire evidence, literature synthesis, extrapolation, unsupported regions, and temporal alignment
-- thesis-facing outputs contain no internal workspace paths, local filenames, commands, script/tool names, draft-management residue, or unverified process claims
+- thesis-facing outputs contain no internal workspace paths, local filenames, commands, script/tool names, draft-management residue, acquisition narration, “supporting paper/material bundle” labels, or unverified process claims
+- substantial chapter work has a figure inventory; every committed figure is generated or sourced, inserted, mentioned, captioned, provenance-clean, and render-checked, or is deferred/not-applicable with a defensible reason that constrains the completion claim
 - final-manuscript, blind-review, submission, and defense outputs pass the relevant readiness checks for citations, headings, equations, figures/tables/captions, appendices, school-template priority, and claim support
 - readiness scores state the calibrated band meaning, active caps, blockers to the next band, and concrete repairs needed to climb; high scores require final artifacts and cannot be inherited from an older checkpoint or different target state
 - final Word/PDF packages are checked as delivered artifacts when available, including equation objects, rendered figures/tables, captions, appendices, references, and internal-trace cleanup
 - the deliverable is concrete and immediately usable
 - incomplete inputs are reflected as assumptions, not hidden inside confident prose
 - citation and formatting claims respect the priority order: user template first, then GB/T 7713.1-2006, then GB/T 7714-2015, then common thesis practice
+- final numeric citations are derived from stable keys after the final merge, follow final first appearance, reuse one number per deduplicated work, and match the bibliography; author-year documents remain author-year
+- claim-evidence records state what each source supports and place evidence near the corresponding sentence; low-complexity definitions with dense citations and ambiguous paragraph-end bundles are reviewed with reasons
+- research status uses only external academic literature, contains no author paper/prior-work/internal/current-thesis content, and ends with explicit evidence-backed `existing / gap / entry` synthesis rather than paragraph-by-paragraph thesis links
+- non-exempt abbreviations are registered and defined at the true first occurrence in each configured partition; repeated definitions and allowed variants are normalized, while semantic conflicts remain blocked for author confirmation
 - drafting or formatting outputs include a `ctex` snippet only when explicitly requested or required by a LaTeX-template transfer; clean-copy and fragment-only outputs contain thesis prose only
 - the output ends with `当前状态总结` and `下一步行动计划` unless the user explicitly asked for a fragment-only output
 - reusable lessons are distilled into durable artifacts instead of being left as raw transcript residue
@@ -268,11 +302,18 @@ Before finalizing, check these invariants:
 - Use `system/coordinator.md`, `system/routing.md`, and `system/guardrails.md` for control rules and hard constraints.
 - Use `templates/thesis_status_report.md` for diagnosis-first tasks.
 - Use `templates/evidence_register.md` when material is long or evidence boundaries matter.
+- Use `templates/thesis_document_package.json` plus `references/document-level-thesis-pipeline.md` for cross-section generation, full-document assembly, citation renumbering, source isolation, and abbreviation management.
+- Use `templates/source_registry.md` and `references/research-status-and-source-isolation.md` before domestic/foreign research-status generation or when author papers and thesis materials coexist.
+- Use `templates/claim_evidence_map.md` and `references/citation-and-evidence-management.md` before literature-dependent prose and citation-density repair.
+- Use `templates/research_status_plan.md` for paragraph functions and final `existing / gap / entry` synthesis.
+- Use `templates/terminology_registry.md` and `references/terminology-and-abbreviation-management.md` for terminology and abbreviation rules.
+- Use `references/document-pipeline-before-after.md` and `examples/document-pipeline/` for the synthetic, reproducible before/after regression and its audit output; never treat its fixture references as real scholarship.
 - Use `templates/literature_card.md` for literature-work packets.
 - Use `templates/citation_rectification_report.md` for citation repair and 正文引文整改.
 - Use `templates/review_reply.md` and `templates/revision_rationale.md` for feedback-driven revision.
 - Use `templates/unified_output_protocol.md` and `templates/rationale_levels.md` to tune explanation depth.
 - Use `templates/thesis_task_packet.md` for broad, mixed, or handed-off work.
+- Use `templates/thesis_figure_plan.md` before substantial chapter drafting, expansion, or final-document assembly.
 - Use `templates/thesis_contribution_spine.md` when the user asks for abstract/conclusion/innovation-point/defense framing, results-discussion strengthening, readiness scorecards, or revision strategy and the central contribution could be buried under limitations, formatting, citation, or missing-material concerns.
 - Use `templates/thesis_readiness_scorecard.md` when the user asks for score, gap, submission/defense readiness, or target-requirement progress.
 - Use `templates/thesis_checkpoint.md` when the thesis task is likely to continue in later turns.
@@ -281,6 +322,9 @@ Before finalizing, check these invariants:
 - Use `references/thesis-readiness-audits.md` for 送审前、盲审前、最终稿、排版包、附录、图表公式一致性、引用充分性、内部痕迹清理或答辩风险检查.
 - Use `references/thesis-readiness-scorecard.md` for capped heuristic scoring that stays separate from completion percentages and school decisions.
 - Use `references/chinese-academic-human-voice.md` for Chinese drafting/editing that needs formulaic-prose diagnosis, author-voice recovery, section-specific rhetorical moves, or AI-tone reduction without detector evasion.
+- Use `references/thesis-figure-planning.md` to decide figure count, insertion positions, generation routes, provenance wording, and visual QA.
+- Use `scripts/thesis_requirement_gate.py` to freeze and verify chapter length, reference-count, figure-count, citation-use, and internal-trace requirements for `.txt`, `.md`, or `.docx` artifacts. Body-length metrics exclude a detected bibliography; setting a reference-count target automatically requires bidirectional in-text/bibliography citation matching.
+- Use `scripts/thesis_document_pipeline.py` to compile structured thesis packages, deduplicate references, globally assign citations, isolate author work, audit claim evidence and research-status structure, and normalize abbreviation definitions.
 - Use `scripts/chinese_academic_voice_check.py` only as an internal heuristic review aid for `.txt`, `.md`, or `.docx`; its findings require human judgment and must never be reported as AI authorship probabilities.
 - Use `scripts/thesis_docx_smoke_check.py` only as an internal smoke check when a `.docx` final稿 or送审包 exists; summarize findings as thesis-facing risks without exposing tool mechanics unless the user asks.
 - Use `references/output_examples.md` when you need house-style examples without bloating the main skill body.
