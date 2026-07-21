@@ -255,6 +255,59 @@ class ThesisDocumentPipelineTests(unittest.TestCase):
         _, report = PIPELINE.compile_package(package)
         self.assertIn("NONEXTERNAL_EVIDENCE_IN_RESEARCH_STATUS", self.codes(report))
 
+    def test_process_feedback_in_manuscript_is_a_hard_surface_error(self) -> None:
+        package = self.fixture()
+        section = next(item for item in package["sections"] if item.get("kind") == "current_work")
+        section["paragraphs"].append(
+            {
+                "id": "surface-leak",
+                "text": (
+                    "大纲要求登记颗粒表面能，但核心论文没有报告接触角测量。"
+                    "本章不补录名义表面能。"
+                ),
+                "source_ids": [],
+                "claim_ids": [],
+            }
+        )
+        _, report = PIPELINE.compile_package(package)
+        self.assertIn("THESIS_SURFACE_LEAK", self.codes(report))
+        self.assertEqual(report["output_surface"]["status"], "blocked")
+        self.assertEqual(report["output_surface"]["severity"], "T0")
+
+    def test_scientific_limitation_remains_allowed_on_manuscript_surface(self) -> None:
+        package = self.fixture()
+        section = next(item for item in package["sections"] if item.get("kind") == "current_work")
+        section["paragraphs"].append(
+            {
+                "id": "scientific-boundary",
+                "text": (
+                    "本研究未对界面参数进行独立测量，因此现有结果不能识别"
+                    "单一表面能参数的独立贡献。"
+                ),
+                "source_ids": [],
+                "claim_ids": [],
+            }
+        )
+        _, report = PIPELINE.compile_package(package)
+        self.assertNotIn("THESIS_SURFACE_LEAK", self.codes(report))
+        self.assertEqual(report["output_surface"]["status"], "pass")
+
+    def test_nonmanuscript_paragraph_cannot_remain_in_document_package(self) -> None:
+        package = self.fixture()
+        section = next(item for item in package["sections"] if item.get("kind") == "current_work")
+        section["paragraphs"].append(
+            {
+                "id": "feedback-in-package",
+                "delivery_surface": "user_feedback",
+                "text": "请作者补充界面参数测量。",
+                "source_ids": [],
+                "claim_ids": [],
+            }
+        )
+        _, report = PIPELINE.compile_package(package)
+        self.assertIn("NONMANUSCRIPT_SURFACE_IN_DOCUMENT_PACKAGE", self.codes(report))
+        self.assertEqual(report["output_surface"]["status"], "blocked")
+
     def test_repeated_term_definitions_are_collapsed_to_true_first_use(self) -> None:
         package = self.fixture()
         research = self.research_section(package)

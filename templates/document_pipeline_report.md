@@ -4,6 +4,7 @@
 
 - 引用制式及依据：
 - 编译状态：pass / blocked / provisional
+- 输出面状态：pass / blocked
 - 硬错误数量：
 - 软警告数量：
 - 自动修复数量：
@@ -31,6 +32,8 @@
 
 ## 分项结果
 
+- manuscript / user_feedback / internal_register 分离：
+- T0 过程反馈扫描与命中 rule codes：
 - 正文—文后参考文献一致性：
 - 论断—证据映射：
 - 作者成果隔离：
@@ -48,4 +51,3 @@
 - 学校缩写位置规则不明确：
 - 基础概念引用必要性：
 - 来源类别不明确：
-

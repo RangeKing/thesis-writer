@@ -15,7 +15,8 @@
 8. 先冻结章节篇幅、文献与图件验收口径，再写作、检索和生成
 9. 把内部材料获取记录与论文面向的学术来源表述彻底分开
 10. 跨章节任务先建立文档级来源、引用键、论断—证据和术语注册表，再生成局部正文
-11. 收尾时给出可继续执行的下一步
+11. 把论文正文、用户反馈和内部登记分成三个输出面，证据缺口与编辑决策不得搭便车进入正文
+12. 收尾时给出可继续执行的下一步
 
 ## 二、预检流程
 
@@ -77,6 +78,10 @@
   - internal_only：本地文件名、材料包标签、获取渠道和“支撑论文 1”等只在内部账本
   - thesis_facing_ready：正文/题注只使用正式引文、数据集/实验/仿真标识、“本文计算/绘制”等学术来源
   - source_label_leak：正文仍暴露“支撑论文/三篇论文/所给材料/用户提供材料/当前材料包”等获取叙事
+- 输出面状态：
+  - separated：`manuscript / user_feedback / internal_register` 已分流，正文只含论文读者需要的内容
+  - provisional：存在缺口处置或作者确认项，但尚未完成逐句去向检查
+  - output_surface_leak：大纲/任务要求、来源缺项、编辑去留理由或作者动作进入正文
 - 文档级管线状态：
   - material_classes：external_academic / author_paper / author_prior_work / internal_unpublished / current_thesis_draft / school_rule / data_code_record / unknown
   - citation_style：numeric / author_year / mixed / unresolved
@@ -137,6 +142,7 @@
   - `chapter_length_gap`
   - `literature_count_gap`
   - `source_label_leak`
+  - `output_surface_leak`
   - `figure_plan_gap`
   - `figure_generation_gap`
   - `format_uncertain`
@@ -251,6 +257,8 @@
 22. 研究现状是否只使用外部学术文献，普通段是否没有逐段联系本文，最后一至两段是否区分 existing / gap / entry。
 23. 作者小论文、前期成果、内部结果和当前论文新增工作是否在允许章节中，删除后研究空白是否仍有外部证据。
 24. 非豁免英文缩写是否按配置在中文摘要、英文摘要、正文和附录的真实首次出现处定义，是否存在冲突或重复定义。
+25. 是否建立输出面登记，并把“缺什么、为什么没写、作者后续怎么办”放在正文之外；必要科学限制是否以独立、自洽的论文命题重新判断，而非由过程反馈直接润色而来。
+26. 最终 `.md/.txt/.docx` 是否通过 `scripts/thesis_requirement_gate.py` 的输出面扫描；反馈文字是否被排除在论文篇幅与完成度统计之外。
 
 ## 七、Gate 纪律
 
@@ -260,6 +268,7 @@
 - `quality`：角色内检查通过，例如引文整改、数值 / 参数来源、表达压缩、作者声音与论证具体性、排版顺序、答辩逻辑、结果解释。
 - `coverage`：用户要求、评阅意见、模板规则、论文论断、图表公式附录、引用和答辩约束已进入交付物，或被明确暂缓。
 - `safety`：没有虚构事实、自估参数、过强结论、内部痕迹、格式误称、缺失附录指向或未核验合规声明。
+- `surface`：`manuscript / user_feedback / internal_register` 已分离，实际论文交付物没有过程反馈；命中为 T0，直接阻塞。
 - `transition`：任务未闭合时，下一步、需补材料和下轮起点明确。
 
 章节完成或扩写还要经过 `requirement` 与 `figure` 两个内部 gate：`requirement` 固定 scope/baseline/metric/target 并复测；`figure` 关闭图件清单的 generated/inserted/verified 状态。它们不需要成为用户面向标题，但必须决定能否使用“完成/达标”措辞。
@@ -312,6 +321,7 @@
 6. Requirement review：用冻结口径复测篇幅、参考文献和图件要求；报告 baseline、target、actual、delta 与未过项，可运行 `scripts/thesis_requirement_gate.py` 做机械核验。
 7. Figure review：逐项检查图件计划、证据类型、生成路线、正文插入点、题注/来源、交叉引用和最终渲染；数据图还要复核输入与轴/单位，概念图要检查是否被误读为观察或定量证据。
 8. Document-pipeline review：运行 `scripts/thesis_document_pipeline.py`，检查最终首次引用顺序、去重、正文—文后双向一致、作者成果隔离、论断—证据、研究现状综合位置和术语/缩写定义；硬错误未清零时不得交付终稿状态。
+9. Output-surface review：用 `templates/thesis_output_surface_register.md` 复核去向，并扫描最终 Markdown/Word；若发现大纲要求、来源未报告、为何不补录或作者补测/检索请求，回修最早源稿并重建全部派生物。
 
 ## 十一、固定收尾
 
@@ -332,4 +342,5 @@
 - 不得把多个高风险子任务混成一段看似完整的答案。
 - 不得暴露技能、命令、路径、脚本、日志、沙箱等内部执行痕迹。
 - 不得在没有新鲜核验时宣称“已完成”“已全面修改”“格式完全合规”“答辩风险已消除”。
+- 不得把本应在对话反馈中的缺数说明、编辑决策和作者动作写入正文；其真实性不能降低输出面泄漏的 T0 等级。
 - 不得以规避 AI 检测器为目标故意加入错误、口语、随机改写或术语漂移；检测器结果不能替代内容真实性和作者确认。

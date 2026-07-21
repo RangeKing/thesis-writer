@@ -28,6 +28,7 @@ REQUIRED_FILES = [
     "references/research-status-and-source-isolation.md",
     "references/terminology-and-abbreviation-management.md",
     "references/document-pipeline-before-after.md",
+    "references/thesis-output-surface-separation.md",
     "templates/thesis_task_packet.md",
     "templates/thesis_contribution_spine.md",
     "templates/thesis_readiness_scorecard.md",
@@ -38,11 +39,14 @@ REQUIRED_FILES = [
     "templates/research_status_plan.md",
     "templates/terminology_registry.md",
     "templates/document_pipeline_report.md",
+    "templates/thesis_output_surface_register.md",
     "scripts/thesis_docx_smoke_check.py",
     "scripts/chinese_academic_voice_check.py",
     "scripts/thesis_requirement_gate.py",
+    "scripts/thesis_surface_gate.py",
     "scripts/thesis_document_pipeline.py",
     "tests/test_thesis_document_pipeline.py",
+    "tests/test_thesis_surface_gate.py",
     "examples/document-pipeline/representative_input.json",
     "examples/document-pipeline/before.md",
     "examples/document-pipeline/after.md",
@@ -130,6 +134,12 @@ DOCUMENT_PIPELINE_SURFACE_CHECKS = {
         "en_abstract",
         "body",
     ],
+    "references/thesis-output-surface-separation.md": [
+        "manuscript",
+        "user_feedback",
+        "internal_register",
+        "THESIS_SURFACE_LEAK",
+    ],
 }
 
 SURFACE_CHECKS = {
@@ -148,6 +158,7 @@ SURFACE_CHECKS = {
         "two provenance surfaces",
         "thesis_figure_plan.md",
         "thesis_requirement_gate.py",
+        "thesis_surface_gate.py",
     ],
     "system/coordinator.md": [
         "数值 / 参数来源状态",
@@ -160,6 +171,7 @@ SURFACE_CHECKS = {
         "定量验收合同",
         "source_label_leak",
         "figure_generation_gap",
+        "output_surface_leak",
     ],
     "system/routing.md": [
         "readiness scorecard",
@@ -171,6 +183,7 @@ SURFACE_CHECKS = {
         "requirement_gate_gap",
         "literature_count_gap",
         "thesis-figure-planning.md",
+        "thesis-output-surface-separation.md",
     ],
     "system/guardrails.md": [
         "公式参数",
@@ -183,6 +196,7 @@ SURFACE_CHECKS = {
         "支撑论文",
         "主动检索",
         "图件",
+        "T0",
     ],
     "roles/layout.md": [
         "scripts/thesis_docx_smoke_check.py",
@@ -244,6 +258,13 @@ SURFACE_CHECKS = {
         "Quantitative Requirement Contract",
         "Thesis-facing Provenance",
         "Figure Plan",
+        "Output Surface Separation",
+    ],
+    "templates/thesis_output_surface_register.md": [
+        "manuscript",
+        "user_feedback",
+        "internal_register",
+        "process-language scan",
     ],
     "roles/edit.md": [
         "恢复具体论证、作者判断和学科语体",
@@ -269,6 +290,12 @@ SURFACE_CHECKS = {
         "Python or the domain analysis stack",
         "image-generation plugin/tool",
         "Completion Gate",
+    ],
+    "references/thesis-output-surface-separation.md": [
+        "三个输出面",
+        "缺口处置记录",
+        "科学解释边界",
+        "T0",
     ],
 }
 
@@ -345,6 +372,9 @@ def validate_manifest(root: Path) -> None:
         "references/research-status-and-source-isolation.md",
         "references/terminology-and-abbreviation-management.md",
         "references/document-pipeline-before-after.md",
+        "references/thesis-output-surface-separation.md",
+        "templates/thesis_output_surface_register.md",
+        "scripts/thesis_surface_gate.py",
     ):
         if rel not in recommended:
             fail(f"manifest recommended_files missing {rel}")
@@ -364,6 +394,8 @@ def validate_manifest(root: Path) -> None:
         "quantitative_requirement_contract",
         "automatic_literature_gap_search",
         "thesis_facing_source_isolation",
+        "thesis_output_surface_separation",
+        "thesis_surface_gate",
         "figure_planning_and_generation",
         "reproducible_data_figures",
         "document_level_thesis_pipeline",
@@ -386,7 +418,7 @@ def validate_eval_ids(root: Path) -> None:
     ids = [item.get("id") for item in evals]
     if len(ids) != len(set(ids)):
         fail("evals/evals.json contains duplicate ids")
-    for required in (29, 30, 31, 32, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49):
+    for required in (29, 30, 31, 32, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52):
         if required not in ids:
             fail(f"evals/evals.json missing eval id {required}")
 
@@ -407,6 +439,12 @@ def validate_eval_ids(root: Path) -> None:
         expectations = item.get("expectations", [])
         if len(expectations) < 7:
             fail(f"eval id {eval_id} needs at least seven document-pipeline expectations")
+
+    for eval_id in (50, 51, 52):
+        item = next(item for item in evals if item.get("id") == eval_id)
+        expectations = item.get("expectations", [])
+        if len(expectations) < 7:
+            fail(f"eval id {eval_id} needs at least seven output-surface expectations")
 
 
 def validate_surface_terms(root: Path) -> None:
@@ -523,6 +561,20 @@ def validate_requirement_gate_script(root: Path) -> None:
         fail(f"thesis requirement gate self-test failed: {detail}")
 
 
+def validate_surface_gate_script(root: Path) -> None:
+    script = root / "scripts/thesis_surface_gate.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--self-test"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip()
+        fail(f"thesis surface gate self-test failed: {detail}")
+
+
 def validate_document_pipeline_script(root: Path) -> None:
     script = root / "scripts/thesis_document_pipeline.py"
     result = subprocess.run(
@@ -580,6 +632,7 @@ def main() -> None:
     validate_surface_terms(root)
     validate_contribution_spine_surface(root)
     validate_human_voice_script(root)
+    validate_surface_gate_script(root)
     validate_requirement_gate_script(root)
     validate_document_pipeline_script(root)
     validate_regression_suite(root)

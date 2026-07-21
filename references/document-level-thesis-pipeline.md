@@ -11,6 +11,7 @@
 5. 术语与缩写共享一份全文注册表；章节不得各自判断“首次出现”。
 6. 引用编号、缩写定义和参考文献表都是派生结果。任何删节、插入、移动、合并之后都重新编译，不手工局部修号。
 7. 可机械确定的问题由硬 gate 处理；需要学术判断的问题给出带原因的软警告。
+8. 文档包只接收 `manuscript` 内容。大纲/任务要求、材料缺项、编辑去留理由和作者动作先进入 output-surface register，不得与正文一起编译。
 
 ## 必备控制对象
 
@@ -21,6 +22,7 @@
 - `claims`：可验证论断、论断类型、证据角色、具体支撑内容和定位信息。
 - `terms`：中文规范名、英文全称、缩写、别名、大小写/连字符形式和豁免状态。
 - `sections/paragraphs`：章节类型、段落功能、来源 ID、论断 ID 和只含稳定引用键的草稿文本；图题、表题、公式说明、图例和脚注用 `surface_kind` 标明特殊术语位置。
+- `output_surface_register`：在文档包之外登记 `manuscript / user_feedback / internal_register` 去向；只把确认后的 manuscript 项写入 `sections/paragraphs`。
 
 使用 `templates/thesis_document_package.json` 建立机器可读文档包；使用 `templates/source_registry.md`、`templates/claim_evidence_map.md`、`templates/research_status_plan.md` 和 `templates/terminology_registry.md` 做人工审阅表面。
 
@@ -55,6 +57,7 @@
 - 为每段登记真实论证功能，而不是预设相同句数和开头/结尾。
 - 研究现状普通段负责分类、比较、演进、共识、分歧、局限或未解问题。
 - 研究现状最后一至两段才集中完成 `existing / gap / entry`。
+- 对缺失输入、未采用参数和作者确认项先做输出面路由；它们不自动生成正文“局限段”。
 
 ### 4. 证据与术语注册
 
@@ -71,6 +74,7 @@
 - 每个证据放在其支撑的句子附近。
 - 英文缩写使用注册表中的规范形式；首次定义由全文编译器处理。
 - 段落结构服从论证功能，不在每段末尾自动总结或联系本文。
+- 正文只从 output-surface register 的 `manuscript` 项生成；反馈与内部登记不得进入章节文件或字数统计。
 
 ### 6. 全文合并
 
@@ -106,6 +110,7 @@
 - 基础定义或普通事实的异常密集引用触发软警告。
 - 只有主题相近、没有具体支撑关系的文献不能计为证据。
 - 作者成果、内部结果和当前论文结论不得被包装成领域已有认识。
+- 运行输出面审计：命中大纲/任务叙述、内部来源缺项、编辑去留理由或作者动作时生成 `THESIS_SURFACE_LEAK` 硬错误。
 
 ### 11. 最终输出
 
@@ -118,6 +123,7 @@
 - 研究现状结构检查结果；
 - 文风软警告及原因；
 - 需要作者确认的边界问题。
+- 与正文分开的用户反馈；正文文件中不得夹带该反馈。
 
 ## 编译与复检
 
@@ -130,6 +136,8 @@ python3 scripts/thesis_document_pipeline.py thesis-package.json \
 
 `status=pass` 只说明已编码的机械 gate 通过，不替代学校模板核验、全文阅读、文献原文核验或作者确认。Word/PDF 终稿仍需执行对应的排版和渲染检查。
 
+对最终 `.md/.txt/.docx` 还应运行 `scripts/thesis_requirement_gate.py`。输出面命中是 T0：修复最早源段，重建合并稿和 Word/PDF，再复跑全部门禁。
+
 ## 变更触发器
 
 发生以下任何变化后，回到第 6 阶段并重跑 7–10：
@@ -141,3 +149,4 @@ python3 scripts/thesis_document_pipeline.py thesis-package.json \
 - 调整摘要、正文或附录的定义分区；
 - 更换学校模板或引用制式；
 - 修改术语译法、缩写或豁免表。
+- 从用户反馈中发现内容误入正文，或输出面扫描出现新命中。

@@ -13,3 +13,4 @@ Use the root `SKILL.md` as the canonical thesis workflow. This adapter only reco
 - Keep the coordinator in charge when the request mixes diagnosis, drafting, citation, and formatting.
 - Prefer restoring from `templates/thesis_checkpoint.md` or `templates/thesis_memory.md` instead of replaying the whole chat.
 - If a task is too broad, packetize it first with `templates/thesis_task_packet.md`.
+- Route missing-evidence explanations and author actions to feedback/internal registers, not to the thesis manuscript.

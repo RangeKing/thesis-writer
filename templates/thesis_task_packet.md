@@ -13,6 +13,7 @@
 - requirement_contract：not_required / frozen / provisional / blocked / passed
 - figure_plan：not_required / planned / provisional / blocked / verified
 - document_pipeline：not_required / registries_missing / draft_keys_ready / merged / compiled / blocked / passed
+- output_surface：not_required / provisional / separated / blocked
 
 ## 论文上下文
 
@@ -70,6 +71,17 @@
 - formal citation / dataset / experiment / simulation mapping：
 - source-label leak scan：not_checked / clear / blocked
 
+## Output Surface Separation
+
+- register：`templates/thesis_output_surface_register.md`
+- manuscript items：
+- user-feedback items：
+- internal-register items：
+- missing evidence / rejected values / author actions routed outside manuscript：
+- scientific limitations independently justified for manuscript：
+- thesis-surface scan：not_run / clear / blocked
+- derived Markdown/Word/PDF rebuilt after fixes：not_required / pending / complete
+
 ## Document-level registries
 
 - citation style and evidence：numeric / author_year / mixed / unresolved
@@ -124,6 +136,7 @@
 - 数值 / 参数来源边界：
 - 篇幅 / 文献 / 图件统计口径：
 - 内部来源标签与 thesis-facing 来源映射：
+- output-surface boundary：正文 / 用户反馈 / 内部登记
 - 本轮暂不处理事项：
 - 若模板与通用规范冲突，以何者为准：
 - author_input_needed：
@@ -132,6 +145,7 @@
 ## 输出要求
 
 - 目标输出格式：
+- manuscript artifact 与 feedback artifact 是否分开：
 - 是否需要修改点与理由：
 - 是否需要 `ctex` 片段：
 - 收尾必须包含：

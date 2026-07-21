@@ -2,6 +2,9 @@
   "default_role": "coordinator",
   "document_pipeline": {
     "draft_citation_marker": "{{cite:stable-key}}",
+    "output_surfaces": ["manuscript", "user_feedback", "internal_register"],
+    "manuscript_package_surface": "manuscript",
+    "surface_gate_script": "scripts/thesis_surface_gate.py",
     "citation_styles": ["numeric", "author_year"],
     "source_classes": ["external_academic", "author_paper", "author_prior_work", "internal_unpublished", "current_thesis_draft", "school_rule", "data_code_record", "unknown"],
     "research_status_allowed_source_classes": ["external_academic"],
@@ -83,6 +86,7 @@
     "章节完成/扩写任务必须冻结 scope、baseline、统计 metric、篇幅/文献/图件 targets，并按同一口径复测；未过硬指标不得声称完成",
     "文献数量或覆盖不足且可安全检索时必须主动搜索、核验、整合并复测，不得只给关键词或让用户自行查找",
     "论文正文、题注、修改说明和答辩稿不得出现支撑论文、三篇论文、所给材料、用户提供材料、当前材料包或本地获取叙事",
+    "大纲/任务要求、来源缺项、为何不补录以及作者后续需测量/检索/确认的内容必须进入用户反馈或内部登记，不得进入论文正文；输出面命中按 T0 阻塞",
     "substantial chapter work 必须建立图件计划；数据图走可复现代码，精确示意图走可编辑路线，生成式概念图必须标为示意且不得冒充观察或定量证据",
     "承诺图件未生成或取得、插入、题注、交叉引用并通过最终 Word/PDF 渲染检查时，不得声称配图或章节已完成",
     "分章、分节或局部改写只使用稳定引用键，顺序编码制最终编号必须在全文合并后按首次出现顺序统一生成",

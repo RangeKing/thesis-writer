@@ -13,3 +13,4 @@ OpenClaw should treat `SKILL.md` as the single source of truth and keep orchestr
 - 中文自然语言入口应与 slash route 等价，不要求用户切换到英文命令。
 - 若用户只说“继续”，优先从 checkpoint、memory 或 session log 恢复。
 - 若请求很大，先压缩成任务包，再进入具体角色。
+- 缺失证据、去留理由和作者待办只进入反馈或内部登记，不得并入论文正文。

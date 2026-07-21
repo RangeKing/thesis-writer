@@ -12,6 +12,7 @@
 - 若请求涉及“完成/扩写章节”、明确字数或净增量、参考文献总数/新增数、配图数量或“达到博士论文标准”，先由协调员冻结 requirement contract 和 figure plan，再按缺口路由；不得直接跳到写作后凭页数判断完成。
 - 若篇幅或文献覆盖不足且安全的学术检索可用，自动路由 scout -> draft -> cite -> verify；不要只输出检索建议。若要求图件，按 references/thesis-figure-planning.md 将数据/结果图交给 analyze 的可复现代码路线，将精确示意图交给可编辑矢量路线，将文献支撑的概念图交给可用图片生成工具，最后交给 layout 插入和渲染检查。
 - 若材料内部称为“支撑论文”“三篇论文”“所给材料”或类似工作标签，允许内部 evidence register 保留映射，但任何 thesis-facing 输出在交付前都要经过 source-label isolation 清洗。
+- 若起草过程中发现“任务要求某字段但来源未报告”“不采用手册/数据库值”“作者需补测或核验”等信息，先读取 `references/thesis-output-surface-separation.md` 并建立输出面登记。学术正文、用户反馈和内部审计必须分流；不得把反馈当作局限段塞进论文。
 - 若请求涉及跨章合并、最终数字引文重排、引用键/去重、作者小论文与外部文献隔离、研究现状篇章重构、缩写首次定义或术语注册表，先由协调员建立 document-level package；再按主瓶颈进入 `scout`、`draft`、`cite` 或 `edit`，最终回协调员全局编译和审计。
 - 若请求涉及摘要、结论、创新点、贡献不足、讨论深度、答辩主线、送审评分或“不要写成问题清单”，先恢复 thesis contribution spine，再选择 `draft`、`analyze`、`revise`、`defense` 或 scorecard。
 - 若请求涉及“AI 味重”“像 AI 写的”“太模板化”“不自然”“恢复我的写法”或“作者声音”，已有正文时进入 `edit`；尚无正文、需要从材料起草时进入 `draft`。两条路由都应使用 `references/chinese-academic-human-voice.md`，且不得把检测器规避当作目标。
@@ -72,6 +73,7 @@
 - 从材料起草具体、非模板化的中文论文正文，并在有可靠样本时保持作者风格锚点
 - 按冻结的 scope/metric/length/reference targets 起草与扩写，保持内部来源标签和论文面向引文分离，并在正文结构稳定前完成图件计划
 - 从 claim-evidence map 起草；只写稳定引用键，使用共享术语表，不让普通研究现状段逐段联系本文
+- 从 output-surface register 只读取 `manuscript` 项组装正文；`user_feedback` 和 `internal_register` 不参与篇幅统计或 Word 构建
 
 支持前缀：
 - `/draft`
@@ -236,6 +238,8 @@
   先 `scout` 主动检索和核验，再 `draft` 整合、`cite` 双向检查；仅候选题名、未核验题录或未进入正文的条目不计入目标
 - `source_label_leak`：
   将本地文件名、获取方式、“支撑论文/三篇论文/所给材料/当前材料包”等留在内部 evidence register，正文只保留正式引文或数据/实验/仿真来源
+- `output_surface_leak`：
+  停止正文组装；把大纲/任务执行、来源缺项、编辑去留理由和作者动作移到反馈或内部登记。必要时另写自洽的科学限制；修复后重建派生稿并用 `scripts/thesis_requirement_gate.py` 扫描实物
 - `figure_plan_gap` / `figure_generation_gap`：
   先读取 `references/thesis-figure-planning.md` 并建立图件计划，再按证据类型生成；承诺图件未插入和渲染核验前不得关闭章节完成状态
 - `parameter_provenance_gap`：

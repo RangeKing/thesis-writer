@@ -19,6 +19,13 @@ from typing import Any
 from xml.etree import ElementTree
 
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from thesis_surface_gate import find_surface_traces
+
+
 WORD_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
 INTERNAL_TRACE_RE = re.compile(
@@ -118,6 +125,13 @@ def expand_citation_ids(raw: str) -> set[int]:
 
 def internal_trace_snippets(text: str, limit: int = 12) -> list[str]:
     hits: list[str] = []
+    for surface_hit in find_surface_traces(text, limit=limit):
+        snippet = f"{surface_hit['code']}: {surface_hit['snippet']}"
+        if snippet not in hits:
+            hits.append(snippet)
+        if len(hits) >= limit:
+            return hits
+
     for match in INTERNAL_TRACE_RE.finditer(text):
         snippet = re.sub(
             r"\s+", " ", text[max(0, match.start() - 28) : match.end() + 28]
@@ -334,13 +348,41 @@ def run_self_test() -> int:
             print("self-test expected internal-trace gate to block", file=sys.stderr)
             return 1
 
+        target.write_text(
+            "大纲要求登记颗粒表面能，但核心论文没有报告三类颗粒在硅油中的"
+            "表面能、Hamaker 常数或接触角测量。为避免把材料手册值当作本批"
+            "样品证据，本章不补录名义表面能。\n",
+            encoding="utf-8",
+        )
+        surface_blocked = evaluate(args)
+        if surface_blocked["status"] != "blocked" or not any(
+            "OUTLINE_REQUIREMENT_NARRATION" in hit
+            for hit in surface_blocked["stats"]["internal_trace_hits"]
+        ):
+            print("self-test expected thesis-surface process narration to block", file=sys.stderr)
+            return 1
+
+        target.write_text(
+            "本研究未对三类颗粒的界面参数进行独立测量，因此现有结果仅支持"
+            "讨论材料—液相—表面状态的复合效应，不能识别单一表面能参数的"
+            "独立贡献。\n",
+            encoding="utf-8",
+        )
+        scientific_boundary = evaluate(args)
+        if scientific_boundary["status"] != "pass":
+            print("self-test incorrectly blocked a scientific limitation", file=sys.stderr)
+            return 1
+
     print("thesis requirement gate self-test passed")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Check thesis chapter length, reference, figure, and internal-trace requirements."
+        description=(
+            "Check thesis chapter length, reference, figure, internal-trace, and "
+            "thesis-output-surface requirements."
+        )
     )
     parser.add_argument("input", nargs="?", type=Path, help="target .docx, .md, or .txt")
     parser.add_argument("--baseline", type=Path, help="baseline artifact for delta gates")

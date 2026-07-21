@@ -24,6 +24,13 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from thesis_surface_gate import find_surface_traces
+
+
 CITATION_MARKER_RE = re.compile(r"\{\{cite:([^{}]+)\}\}")
 LEGACY_NUMERIC_RE = re.compile(r"\[(?:\d+)(?:\s*[-–—,，]\s*\d+)*\]")
 AUTHOR_YEAR_RE = re.compile(
@@ -154,6 +161,47 @@ def all_paragraphs(document: dict[str, Any]) -> list[tuple[dict[str, Any], dict[
 
 def paragraph_location(section: dict[str, Any], paragraph: dict[str, Any]) -> str:
     return f"{section.get('id', '?')}/{paragraph.get('id', '?')}"
+
+
+def audit_output_surfaces(
+    package: dict[str, Any], hard_errors: list[Issue]
+) -> dict[str, Any]:
+    hits: list[dict[str, str]] = []
+    misplaced: list[dict[str, str]] = []
+    for section, paragraph in all_paragraphs(package):
+        location = paragraph_location(section, paragraph)
+        delivery_surface = str(paragraph.get("delivery_surface", "manuscript"))
+        if delivery_surface != "manuscript":
+            misplaced.append({"location": location, "delivery_surface": delivery_surface})
+            issue(
+                hard_errors,
+                "NONMANUSCRIPT_SURFACE_IN_DOCUMENT_PACKAGE",
+                f"Paragraph is labelled {delivery_surface!r} but remains in the manuscript package.",
+                location,
+                "Move user feedback/internal-register content outside the manuscript package before compilation.",
+            )
+            continue
+        for hit in find_surface_traces(str(paragraph.get("text", ""))):
+            located = {**hit, "location": location}
+            hits.append(located)
+            issue(
+                hard_errors,
+                "THESIS_SURFACE_LEAK",
+                f"Thesis-facing text contains {hit['code']}: {hit['match']}",
+                location,
+                (
+                    "Remove the process/feedback narration from the manuscript and route it to "
+                    "user feedback or the internal register. Draft a separate scientific limitation "
+                    "only if the chapter genuinely requires one."
+                ),
+            )
+    return {
+        "status": "blocked" if hits or misplaced else "pass",
+        "severity": "T0" if hits or misplaced else None,
+        "hit_count": len(hits),
+        "hits": hits,
+        "misplaced_nonmanuscript_paragraphs": misplaced,
+    }
 
 
 def detect_citation_style(
@@ -1331,6 +1379,7 @@ def compile_package(raw_package: dict[str, Any]) -> tuple[str, dict[str, Any]]:
             {"code": "DUPLICATE_REFERENCES_MERGED", "groups": duplicate_groups}
         )
 
+    output_surface_report = audit_output_surfaces(package, hard_errors)
     source_report = audit_sources_and_research_status(
         package, references, key_to_canonical, hard_errors, warnings
     )
@@ -1363,6 +1412,7 @@ def compile_package(raw_package: dict[str, Any]) -> tuple[str, dict[str, Any]]:
             "duplicate_groups": duplicate_groups,
         },
         "source_isolation": source_report,
+        "output_surface": output_surface_report,
         "claim_evidence": evidence_report,
         "terminology": term_report,
         "author_confirmation_required": [
