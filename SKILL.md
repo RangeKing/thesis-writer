@@ -1,6 +1,6 @@
 ---
 name: thesis-writer
-description: "Use when Chinese degree-thesis work needs diagnosis/continuation, document-level citation/evidence/source/terminology control, research-status or chapter drafting, author-work isolation, literature search, abbreviation repair, AI-toned prose revision, review/citation fixes, readiness audits, final Word/PDF consistency, or defense prep. Triggers on 中文请求 such as \"国内外研究现状\", \"作者小论文不能混入综述\", \"参考文献重排\", \"缩写首次定义\", \"论文像AI写的\", \"完成本章\", or \"送审前检查\"; exclude journal submission and ordinary office writing."
+description: Use when Chinese degree-thesis work needs diagnosis/continuation, document-level citation/evidence/source/terminology control, research-status or chapter drafting, author-work isolation, literature search, abbreviation repair, AI-toned prose revision, review/citation fixes, readiness audits, final Word/PDF consistency, or defense prep. Triggers on 中文请求 such as "国内外研究现状", "审稿意见回复", "论文像AI写的", "完成本章", or "送审前检查"; exclude journal submission and ordinary office writing.
 ---
 
 # Thesis Writer
@@ -211,6 +211,8 @@ For campaign work, preserve:
 - `后续可复用结论`
 - `下次继续时的起点`
 
+
+
 ## Wake and merge rules
 
 - Use `wake` when the user provides a checkpoint, memory note, session log, or a continuation request.
@@ -218,6 +220,8 @@ For campaign work, preserve:
 - Use `merge` only when several hands worked on independent slices and each hand can return a structured artifact.
 - Merge from artifacts, not from raw conversational summaries.
 - If one hand fails, preserve partial success and continue with the surviving outputs when they still help the user.
+
+
 
 ## Recovery rules
 
@@ -263,6 +267,8 @@ When the task becomes tangled, recover with the smallest reliable move:
 - `campaign_drift`: wake from the latest checkpoint, restate the current frontier, and reject residue that no longer matters.
 - `checkpoint_stale`: compare checkpoint claims against the newest supplied artifact, keep only the latest trustworthy state, and record discarded assumptions.
 
+
+
 Prefer one recovery attempt before asking the user for more material.
 
 ## Validation contract
@@ -297,6 +303,8 @@ Before finalizing, check these invariants:
 - the output ends with `当前状态总结` and `下一步行动计划` unless the user explicitly asked for a fragment-only output
 - reusable lessons are distilled into durable artifacts instead of being left as raw transcript residue
 
+
+
 ## References and templates
 
 - Use `system/coordinator.md`, `system/routing.md`, and `system/guardrails.md` for control rules and hard constraints.
@@ -329,6 +337,8 @@ Before finalizing, check these invariants:
 - Use `scripts/thesis_docx_smoke_check.py` only as an internal smoke check when a `.docx` final稿 or送审包 exists; summarize findings as thesis-facing risks without exposing tool mechanics unless the user asks.
 - Use `references/output_examples.md` when you need house-style examples without bloating the main skill body.
 - Use `subjects.json` as the entry point for subject-specific terminology and theory cues.
+
+
 
 ## Cross-platform packaging
 
