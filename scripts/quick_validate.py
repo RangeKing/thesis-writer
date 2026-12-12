@@ -12,6 +12,8 @@ from pathlib import Path
 
 REQUIRED_FILES = [
     "SKILL.md",
+    "VERSION",
+    "CHANGELOG.md",
     "manifest.json",
     "skill.config.json",
     "evals/evals.json",
@@ -459,7 +461,10 @@ def validate_eval_ids(root: Path) -> None:
     ids = [item.get("id") for item in evals]
     if len(ids) != len(set(ids)):
         fail("evals/evals.json contains duplicate ids")
-    for required in (29, 30, 31, 32, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52):
+    for required in (
+        29, 30, 31, 32, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,
+        53, 54, 55, 56, 57, 58, 59,
+    ):
         if required not in ids:
             fail(f"evals/evals.json missing eval id {required}")
 
@@ -486,6 +491,19 @@ def validate_eval_ids(root: Path) -> None:
         expectations = item.get("expectations", [])
         if len(expectations) < 7:
             fail(f"eval id {eval_id} needs at least seven output-surface expectations")
+
+    for eval_id in (53, 54, 55, 56, 57, 58, 59):
+        item = next(item for item in evals if item.get("id") == eval_id)
+        expectations = item.get("expectations", [])
+        if len(expectations) < 5:
+            fail(f"eval id {eval_id} needs at least five v1.0 expectations")
+
+
+def validate_version_sync(root: Path) -> None:
+    version = read_text(root, "VERSION").strip()
+    manifest = json.loads(read_text(root, "manifest.json"))
+    if manifest.get("version") != version:
+        fail(f"VERSION ({version}) does not match manifest.json version ({manifest.get('version')})")
 
 
 def validate_surface_terms(root: Path) -> None:
@@ -696,6 +714,7 @@ def main() -> None:
             fail(f"missing required file: {rel}")
     validate_frontmatter(root)
     validate_json(root)
+    validate_version_sync(root)
     validate_manifest(root)
     validate_eval_ids(root)
     validate_surface_terms(root)

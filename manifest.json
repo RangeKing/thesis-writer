@@ -1,8 +1,8 @@
 {
   "name": "thesis-writer",
   "display_name": "Thesis Writer",
-  "description": "面向本科、硕士、博士学位论文的托管式写作 Skill，覆盖正文/反馈/内部登记分流、文档级引用重排、论断—证据映射、作者成果隔离、术语缩写统一、终稿验收与答辩准备。",
-  "version": "0.9.1",
+  "description": "面向本科、硕士、博士学位论文全流程的写作与审校 Skill，覆盖开题报告、中期报告、正文与反馈分离、文档级引用重排、作者成果隔离、机械一致性检查、盲审回复与答辩准备。",
+  "version": "1.0.0",
   "author": "Range King",
   "locale": "zh-CN",
   "entrypoint": "SKILL.md",
@@ -13,6 +13,8 @@
     "graduation-thesis",
     "word",
     "defense",
+    "proposal",
+    "midterm-report",
     "literature-review"
   ],
   "capabilities": {
@@ -123,6 +125,10 @@
     "scripts/thesis_surface_gate.py",
     "scripts/chinese_academic_voice_check.py",
     "scripts/thesis_document_pipeline.py",
+    "docs/proposal-midterm-research.md",
+    "docs/design-evidence.md",
+    "VERSION",
+    "CHANGELOG.md",
     "agents/openai.yaml"
   ],
   "default_language": "zh-CN",

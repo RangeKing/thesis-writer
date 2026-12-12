@@ -1,4 +1,4 @@
 interface:
   display_name: "Thesis Writer"
-  short_description: "Document-level Chinese thesis evidence, citations, sources, terms, writing, and readiness"
-  default_prompt: "Use $thesis-writer to recover project state, separate manuscript/user-feedback/internal-register content, classify external/author/current-work sources, map claims to evidence, draft with stable citation keys, manage abbreviations globally, and compile/audit the final thesis order; 也可以直接用中文发起，例如重构国内外研究现状并排除作者小论文、把缺数反馈移出正文、按首次出现顺序重排参考文献、修复缩写首次定义、扩写章节或送审前检查。"
+  short_description: "Chinese degree-thesis proposals, midterm reviews, drafting, citations, audits, and defense prep"
+  default_prompt: "Use $thesis-writer for Chinese undergraduate/master's/doctoral thesis work — including opening proposals (/proposal), midterm progress reviews (/midterm), literature review with author-work isolation, document-level citation/term compilation, mechanical consistency and statistical audits, blind-review responses, and defense prep; 也可以直接用中文发起，例如撰写或体检开题报告、对照开题写中期进展报告、重构国内外研究现状、检查跨章数值与单位一致性、处理多位盲审专家意见或送审前检查。"

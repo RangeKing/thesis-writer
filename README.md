@@ -1,134 +1,110 @@
 # Thesis Writer
 
-面向本科、硕士、博士学位论文任务的托管式写作技能。
+面向本科、硕士、博士学位论文全流程的写作与审校技能，覆盖**开题报告、中期考核/检查、文献综述、章节起草、数据分析、去机械化润色、配图规划、引文与术语编译、盲审回复、送审前检查与答辩准备**。
 
-当前版本：`0.9.1`
+当前版本：`1.0.0`
 
-这套技能的重点不是“一次性生成整篇论文”，而是把中文学位论文任务稳定地组织成可继续推进的工作流：先诊断，再拆包，再路由执行，再验证收尾。
+这套技能的重点不是“一次性硬生成整篇论文”，而是按当前最紧迫的问题稳步推进：能直接做的直接交付并完成核验，关键方向未定时先问清一个核心问题再动笔，让长周期论文项目能够跨轮接续而不丢失事实与边界。
 
-## 适用范围
+## 1.0 的主要更新
 
-- 中文学位论文写作与修改
-- 中文论文去机械化表达、作者声音恢复与 AI 腔压缩（不以检测器规避为目标）
-- 论文状态诊断与推进计划
-- 文献综述、章节起草、结果分析
-- 章节篇幅/新增字数/参考文献数量的冻结口径与自动补文献闭环
-- 内部材料标签与论文正式来源表述隔离
-- 论文正文、用户反馈与内部登记三输出面分流；过程反馈误入正文按 T0 阻塞
-- 按正文论证规划图件数量和位置，并自动选择数据图、可编辑示意图、生成式概念图或来源图路线
-- 正文引文整改与参考文献规范化
-- 文档级稳定引用键、DOI/题名—作者—年份去重和最终首次出现顺序编译
-- 论断—证据映射与基础概念引用密度复核
-- 国内外研究现状的段落功能规划和作者小论文/前期成果严格隔离
-- 中文术语与英文缩写全文注册、分区首次定义和冲突检查
-- 送审/盲审/导师意见处理
-- 送审前、最终稿、附录、图表公式和引用一致性检查
-- 答辩提纲、讲稿、问答与防守点
+- **新增开题报告与中期报告模块（`/proposal`、`/midterm`）：** 基于国内主要高校规范、2025《中华人民共和国学位法》分类培养要求（学术学位与专业学位/实践成果）及理工、人文社科、医科差异设计。开题严守前瞻语气、真实研究方法、作者前期成果隔离与伦理前置核查；中期强制对照开题原定计划核查进度，分级处理题目微调与实质性换题，给出具体纠偏做法与“保主干、砍枝节”保底方案，并配零依赖检查脚本 `scripts/thesis_milestone_check.py`。
+- **明确“直接执行”与“先讨论”边界：** 新增 `references/thesis-codesign-discussion.md` 与 `templates/thesis_decisions.md`。要求清楚或用户已委托的任务直接做到位并完成核验；核心问题、主线取舍或主图一句话结论未定时，每轮只问一个最关键的问题并给出 2–3 个选项与利弊。
+- **适配 2026 前沿推理模型特性：** 新增 `system/model-adaptation.md` 与可选 `profiles/guided.md`，适配 Gemini 4 (Neon / Carbon)、Claude (Opus 5.5 / Fable 5.2) 与 GPT-6.3 Astra——推理深度由宿主原生控制，支持直接多模态检视导出的 Word/PDF/图件，并按任务只加载所需角色与参考。
+- **深化学位论文写作与防返修膨胀工艺：** 新增 `references/thesis-writing-craft.md`，区分证据完备性与正文紧凑度、按功能分配结果与附录、返修优先替换压缩而非段尾叠加、规范讨论展开顺序、中英双语情态标定及英文摘要结构改写。
+- **升级多面板配图架构与 A4 印刷实寸检查：** 升级 `references/thesis-figure-planning.md` 与 `templates/thesis_figure_plan.md`，以一句话图级论断驱动多面板互补角色，补充 A4 实寸字号底线、绘图区矩形对齐、图例防遮挡、配对差值视图与定量/显微图像完整性清单。
+- **新增逐项数值一致性审计、统计失误速查与检查脚本：** 在 `references/thesis-readiness-audits.md` 中补齐 7 类高频统计失误速查、数据/代码可用性分级与可选独立多视角预审；新增零依赖 `scripts/thesis_consistency_check.py`（支持 `.md / .txt / .tex / .docx`）检查中文/英文自指与术语混用、数值小数位漂移和等价单位混用。
+- **升级盲审与导师意见回复工艺：** 新增 `references/thesis-reviewer-response.md` 并更新 `templates/review_reply.md`，将回复动作与实际核验状态分开追踪，规范多位匿名盲审专家互盲隔离、专家漏读时的清晰度信号重构，以及修改稿与回复信的整包同步核查。
 
-默认边界：
-- 优先中文学位论文
-- 学校模板优先于通用规范
-- 写作规范默认参考 `GB/T 7713.1-2006`
-- 引用规范默认参考 `GB/T 7714-2015`
-- 顶刊投稿、投稿信、审稿回复、普通办公写作不属于本技能
+## 适用范围与默认边界
 
-## 核心架构
+- 适用：中文学位论文全流程（开题报告、中期考核/检查、文献综述与研究现状、章节起草与扩写、去机械化润色、配图规划、文档级引文编号与缩写统一、正文/反馈/内部记录三面分流、盲审与导师意见回复、送审前检查、答辩准备）。
+- 优先级：学校或学院官方模板 > `GB/T 7713.1-2006`（写作）与 `GB/T 7714-2015`（引用）> 通用学位论文实践。
+- 不适用：国际学术期刊投稿与 rebuttal（可使用 `vibe-research`）及普通日常办公写作。
 
-- `SKILL.md`
-  主技能入口。定义论文工作流框架、控制操作、路由、恢复与验证契约。
-- `system/`
-  协调器、路由规则、硬约束。负责“什么时候先诊断、什么时候先恢复、什么时候必须拆解”。
-- `roles/`
-  八个执行角色：`scout`、`analyze`、`draft`、`edit`、`layout`、`cite`、`revise`、`defense`。
-- `templates/`
-  诊断、证据压缩、引文整改、修改说明，以及新增的任务包、检查点、记忆和会话日志。
-- `references/`
-  输出示例、中文学术作者声音、送审/最终稿就绪度审查、就绪度评分卡与补充参考，不把大段示例塞回主技能。
-- `agents/openai.yaml`
-  Codex 界面元数据。
-- `platforms/`
-  Codex、Claude Code、OpenClaw 的薄适配说明。
+## 直接使用示例
 
-## 默认工作方式
+```text
+使用 thesis-writer，帮我收窄这个硕士开题题目，按工科标准搭开题报告结构并列出技术路线与备用方案。
+使用 thesis-writer，对照我附上的开题报告和当前实验进度，起草一份实事求是的中期进展报告并评估延期风险。
+使用 thesis-writer，重构国内外研究现状，严格排除我已发表的小论文，按最终首次出现顺序重排参考文献。
+使用 thesis-writer，检查这几章 Word/Markdown 的术语、小数位和单位是否一致，并排查常见统计失误。
+使用 thesis-writer，处理这三位匿名盲审专家的意见，区分回复动作与核验状态，保持互盲隔离并逐条定位修改处。
+```
 
-1. 先做短预检：阶段、瓶颈、证据、路由、交付物、上下文风险。
-2. 若是续写项目，优先从检查点或记忆恢复。
-3. 若请求过大或混杂，先压缩成任务包。
-4. 再进入最窄的角色执行。
-5. 跨章节任务建立来源、作者身份、引用键、论断—证据、研究现状段落功能和术语注册表。
-6. 分章生成只使用稳定引用键；全文顺序冻结后统一去重、编号、术语定义和审计。
-7. 输出前做真实性、输出面分离、源材料覆盖、作者成果隔离、引用/缩写硬门禁和带原因的篇章/文风软检查。
-8. 章节完成/扩写任务先冻结 scope、baseline、统计 metric、篇幅/文献/图件 targets；不足时主动检索和生成，再按同一口径复测。
-9. 图件按证据类型分流：数据/结果图走可复现代码，精确示意图走可编辑矢量，非定量概念图可走图片生成工具并明确标为示意。
-10. 对论文评分、送审差距、参数来源和答辩准备度保持启发式诊断边界，不把分数写成通过率或完成百分比。
-11. 结尾保留 `当前状态总结` 与 `下一步行动计划`。
+也支持直接使用 `/proposal`、`/midterm`、`/scout`、`/analyze`、`/draft`、`/edit`、`/layout`、`/cite`、`/revise`、`/defense` 等任务别名（由 skill 在上下文中识别，不依赖宿主注册命令）。在 Codex 中可用 `$thesis-writer` 显式调用。
+
+## 安装
+
+安装和使用本 skill **无需 Python**；仅在运行可选的本地校验与检查脚本时需要 Python 3.10+。
+
+### 方式一：通过 Claude Code / Codex / Antigravity 等 Agent 自动安装（无需 Python）
+
+直接将下面这句话发给 **Claude Code**、**Codex**、**Antigravity** 或其他具备终端能力的 Agent：
+
+```text
+帮我从 https://github.com/RangeKing/thesis-writer.git 安装 thesis-writer skill 到我的技能目录（如 ~/.agents/skills/thesis-writer、~/.claude/skills/thesis-writer 或 ~/.codex/skills/thesis-writer）；如果已安装则更新到最新版本。
+```
+
+或使用 `skills` CLI 一键安装（需 Node.js 18+，无需 Python）：
+
+```bash
+npx skills add RangeKing/thesis-writer
+```
+
+### 方式二：简洁手动安装（无需 Python）
+
+直接克隆到技能目录即可生效：
+
+```bash
+git clone https://github.com/RangeKing/thesis-writer.git ~/.agents/skills/thesis-writer
+```
+
+后续更新只需一行：
+
+```bash
+git -C ~/.agents/skills/thesis-writer pull
+```
+
+按你使用的宿主将 `~/.agents/skills/thesis-writer` 替换为对应目录即可：
+
+| 宿主 / Agent | 全局技能目录 | 项目级目录 |
+|---|---|---|
+| 跨 Agent 通用（推荐） | `~/.agents/skills/thesis-writer` | `.agents/skills/thesis-writer` |
+| Antigravity | `~/.agents/skills/thesis-writer` 或 `~/.gemini/config/skills/thesis-writer` | `.agents/skills/thesis-writer` |
+| Claude Code | `~/.claude/skills/thesis-writer` | `.claude/skills/thesis-writer` |
+| Codex | `~/.codex/skills/thesis-writer` | `.agents/skills/thesis-writer` |
 
 ## 角色索引
 
-- `/scout`
-  文献检索、研究现状、研究空白、文献卡片。
-- `/analyze`
-  实验、统计、回归、问卷、案例、仿真结果分析。
-- `/draft`
-  摘要、绪论、方法、结果讨论、结论、创新点起草。
-- `/edit`
-  学术化改写、逻辑收束、作者声音恢复、AI 腔压缩、术语统一；先修论证和具体性，不做检测器规避。
-- `/layout`
-  目录、页码、题注、图表、交叉引用、模板适配。
-- `/cite`
-  GB/T 7714-2015、正文引文整改、条目和编号一致性检查。
-- `/revise`
-  导师/评阅/盲审意见、修改说明、逐条回复。
-- `/defense`
-  答辩提纲、讲稿、问答、防守点。
+| 别名 | 角色文件 | 适用任务 |
+|---|---|---|
+| `/proposal`、`/开题` | `roles/proposal.md` | 选题收窄、开题报告起草与体检、技术路线、伦理与可行性、开题答辩 |
+| `/midterm`、`/中期` | `roles/midterm.md` | 中期报告与中期考核、开题计划对照、换题合规说明、滞后纠偏与中期答辩 |
+| `/scout`、`/文献` | `roles/scout.md` | 文献检索、文献卡片、国内外研究现状（隔离作者成果）、研究空白提炼 |
+| `/analyze`、`/分析` | `roles/analyze.md` | 实验、统计、回归、问卷、案例、仿真分析、统计失误核查与可复现数据图 |
+| `/draft`、`/写作` | `roles/draft.md` | 摘要、绪论、方法、结果与讨论、结论、创新点起草及按冻结指标扩写 |
+| `/edit`、`/润色` | `roles/edit.md` | 学术化润色、作者声音恢复、去机械化表达、中英文摘要一致性优化 |
+| `/layout`、`/排版` | `roles/layout.md` | 目录、页码、题注、图件插入与印刷实寸渲染检查、公式对象、学校模板适配 |
+| `/cite`、`/引用` | `roles/cite.md` | GB/T 7714-2015、正文引文整改、稳定引用键与全文首次出现顺序重排 |
+| `/revise`、`/盲审` | `roles/revise.md` | 导师/盲审/评阅/预答辩意见分诊、动作与核验状态分离、互盲逐条回复 |
+| `/defense`、`/答辩` | `roles/defense.md` | 毕业答辩、开题/中期答辩 PPT 结构、口播讲稿、高频提问与防守策略 |
 
-## 新增耐久工作流模板
+## 开发、校验与检查脚本（可选，需 Python 3.10+）
 
-- `templates/thesis_task_packet.md`
-  适合大任务拆包、长材料压缩、跨角色交接。
-- `templates/thesis_checkpoint.md`
-  适合跨轮继续同一论文项目。
-- `templates/thesis_memory.md`
-  适合沉淀可复用约束、已验证做法和禁区。
-- `templates/thesis_session_log.md`
-  适合长任务的追加式记录。
-- `templates/thesis_figure_plan.md`
-  冻结每章图件数量、插入锚点、证据类型、生成路线和关闭状态。
-- `templates/thesis_document_package.json`
-  文档级来源、引用键、论断—证据、段落功能与术语控制对象。
-- `templates/thesis_output_surface_register.md`
-  把论文正文、用户反馈和内部登记分流，防止缺数处置和编辑决策进入论文。
-- `templates/source_registry.md` / `claim_evidence_map.md` / `research_status_plan.md` / `terminology_registry.md`
-  供作者和模型共同复核来源隔离、证据责任、研究现状结构和缩写规则。
+```bash
+# 全量结构校验、脚本自检与单元测试
+python3 scripts/quick_validate.py .
+python3 -m unittest discover -s tests -v
 
-## 验证入口
+# 单项检查脚本（均零外部依赖）
+python3 scripts/thesis_milestone_check.py --mode proposal path/to/proposal.md
+python3 scripts/thesis_milestone_check.py --mode midterm path/to/midterm.docx
+python3 scripts/thesis_consistency_check.py path/to/chapter1.md path/to/chapter4.docx
+python3 scripts/thesis_surface_gate.py path/to/chapter.docx
+python3 scripts/thesis_requirement_gate.py --help
+python3 scripts/thesis_document_pipeline.py examples/document-pipeline/representative_input.json --json --strict
+python3 scripts/thesis_docx_smoke_check.py path/to/final.docx
+```
 
-- `trigger_eval_queries.json`
-  检查高频触发词和边界词。
-- `evals/evals.json`
-  检查默认协调员与各角色路由是否覆盖。
-- `TRIGGER_REVIEW.md`
-  查看人工触发复核结果。
-- `quality-report-thesis-writer.md`
-  查看上轮质量评估结论。
-- `scripts/thesis_requirement_gate.py`
-  复核篇幅、净增量、参考文献、图件、内部来源标签与输出面门禁；正文篇幅不计已识别的参考文献表，文献数量目标自动启用正文—文末双向对应检查。
-- `scripts/thesis_surface_gate.py`
-  对最终 Markdown、文本或 Word 做高置信过程反馈扫描；命中即阻塞交付。
-- `scripts/thesis_document_pipeline.py`
-  编译稳定引用键，按最终首次出现顺序编号，去重文献，隔离作者成果，检查论断—证据与研究现状结构，并统一缩写首次定义。
-- `tests/test_thesis_document_pipeline.py` / `tests/test_thesis_surface_gate.py`
-  运行数字引用重排、去重、作者—年份保留、论断—证据、作者材料隔离、输出面分离、合法学术局限防误杀、研究现状结构、分区缩写和文风检查回归。
-- `examples/document-pipeline/`
-  合成代表性输入、缺陷样本、实际编译成稿和 JSON 审计；所有题录仅用于测试。
-- `scripts/quick_validate.py`
-  汇总元数据、控制表面、自检、代表性样例和回归套件校验。
-- `improvement-plan-thesis-writer.md`
-  查看上一轮改进建议与已关闭项。
-
-## 维护原则
-
-- 主 `SKILL.md` 保持入口化，不回退成说明书。
-- 详细模板与示例放到 `templates/` 和 `references/`。
-- 平台差异放在 `platforms/`，不分叉主逻辑。
-- 若新增角色或控制操作，优先同步 `manifest.json`、`skill.config.json` 和对应模板。
+更多参考：开题与中期模块调研说明见 [docs/proposal-midterm-research.md](docs/proposal-midterm-research.md)，整体设计依据见 [docs/design-evidence.md](docs/design-evidence.md)，版本变更见 [CHANGELOG.md](CHANGELOG.md)。
