@@ -16,6 +16,14 @@ Treat the skill as four contracts:
 
 Chinese thesis work is first-class. Chinese natural-language requests should trigger the same harness and routes without forcing slash commands.
 
+## Discuss or execute
+
+Inspect supplied materials, school rules, and confirmed decisions first, then choose the matching execution mode:
+
+- **Execute directly (clear or delegated task):** When the thesis goal, evidence boundaries, and deliverable scope are settled — or the user explicitly delegates routine design choices — carry the work straight through to the finished, verified deliverable. Make reasonable, reversible defaults for routine details and state them briefly.
+- **Co-design first (open high-leverage choice):** When a consequential decision that governs the chapter or thesis is genuinely open (e.g., central research question, thesis/proposal storyline, degree-appropriate scope, main figure takeaway, or major direction change), read `references/thesis-codesign-discussion.md` and present one high-leverage question in the user's language with two or three concrete options, a recommendation, and its tradeoff before dependent final drafting.
+- **Ask for author-only input:** When a missing fact, parameter source, school rule, governing draft, or modification scope blocks correctness and cannot be inspected locally, ask one concrete question while completing independent fact-finding in parallel. Reuse settled answers via `templates/thesis_decisions.md` (when multi-turn persistence helps) rather than repeating intake questions.
+
 ## Core operating rules
 
 - Deliver thesis artifacts first. Do not spend the answer explaining the skill unless the user explicitly asks.
@@ -307,9 +315,13 @@ Before finalizing, check these invariants:
 - the output ends with `当前状态总结` and `下一步行动计划` unless the user explicitly asked for a fragment-only output
 - reusable lessons are distilled into durable artifacts instead of being left as raw transcript residue
 
+## Definition of done
 
+Deliver the finished thesis artifact once applicable verification checks pass, or name the exact remaining blocker or author-only dependency. In co-design turns, one sharp decision-quality question with options and tradeoffs is that turn's deliverable. For authorized edits, compilation, or verification scripts, complete the changes and run checks before concluding rather than stopping at diagnosis alone. Report real tool, template, or access limits concisely when they affect a conclusion. Save optional checkpoints, task packets, or decision ledgers only when multi-turn continuity genuinely benefits.
 
 ## References and templates
+
+- Use `references/thesis-codesign-discussion.md` and `templates/thesis_decisions.md` when a high-leverage thesis, proposal, or figure design choice is genuinely open or when multi-turn decisions need persistence.
 
 - Use `system/coordinator.md`, `system/routing.md`, and `system/guardrails.md` for control rules and hard constraints.
 - Use `templates/thesis_status_report.md` for diagnosis-first tasks.

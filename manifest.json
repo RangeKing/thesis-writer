@@ -17,6 +17,7 @@
   ],
   "capabilities": {
     "coordinator": true,
+    "codesign_discussion_gate": true,
     "routing": true,
     "evidence_register": true,
     "task_decomposition": true,
@@ -74,6 +75,7 @@
     "templates/document_pipeline_report.md",
     "templates/citation_rectification_report.md",
     "templates/thesis_task_packet.md",
+    "templates/thesis_decisions.md",
     "templates/thesis_output_surface_register.md",
     "templates/thesis_figure_plan.md",
     "templates/thesis_contribution_spine.md",
@@ -85,6 +87,7 @@
     "templates/unified_output_protocol.md",
     "templates/rationale_levels.md",
     "references/output_examples.md",
+    "references/thesis-codesign-discussion.md",
     "references/thesis-output-surface-separation.md",
     "references/chinese-academic-human-voice.md",
     "references/document-level-thesis-pipeline.md",

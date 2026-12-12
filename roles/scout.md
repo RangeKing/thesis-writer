@@ -140,3 +140,5 @@
 6. 若用户不是只要片段，结尾显式写出：
    - 当前状态总结
    - 下一步行动计划
+
+**完成标准（Definition of Done）：** 已交付按主题/方法/分歧组织的文献卡片或综述骨架，明确报告核验深度与 `frozen target / verified / integrated-and-cited / remaining gap`，外部文献与作者成果隔离清晰。
