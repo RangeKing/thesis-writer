@@ -38,6 +38,7 @@
     "thesis_output_surface_separation": true,
     "thesis_surface_gate": true,
     "figure_planning_and_generation": true,
+    "multi_panel_figure_qa": true,
     "reproducible_data_figures": true,
     "document_level_thesis_pipeline": true,
     "stable_citation_keys": true,
