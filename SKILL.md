@@ -336,7 +336,7 @@ Deliver the finished thesis artifact once applicable verification checks pass, o
 - Use `references/document-pipeline-before-after.md` and `examples/document-pipeline/` for the synthetic, reproducible before/after regression and its audit output; never treat its fixture references as real scholarship.
 - Use `templates/literature_card.md` for literature-work packets.
 - Use `templates/citation_rectification_report.md` for citation repair and 正文引文整改.
-- Use `templates/review_reply.md` and `templates/revision_rationale.md` for feedback-driven revision.
+- Use `templates/review_reply.md` and `templates/revision_rationale.md` for feedback-driven revision, paired with `references/thesis-reviewer-response.md` for action-vs-verification status separation, mutual-blindness hygiene, clarity-signal reframing, and whole-package synchronization.
 - Use `templates/unified_output_protocol.md` and `templates/rationale_levels.md` to tune explanation depth.
 - Use `templates/thesis_task_packet.md` for broad, mixed, or handed-off work.
 - Use `templates/thesis_figure_plan.md` before substantial chapter drafting, expansion, or final-document assembly.
