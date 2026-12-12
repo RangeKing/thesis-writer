@@ -370,6 +370,7 @@ Deliver the finished thesis artifact once applicable verification checks pass, o
 - Use `scripts/chinese_academic_voice_check.py` only as an internal heuristic review aid for `.txt`, `.md`, or `.docx`; its findings require human judgment and must never be reported as AI authorship probabilities.
 - Use `scripts/thesis_docx_smoke_check.py` only as an internal smoke check when a `.docx` final稿 or送审包 exists; summarize findings as thesis-facing risks without exposing tool mechanics unless the user asks.
 - Use `scripts/thesis_consistency_check.py` for zero-dependency mechanical consistency sweeps across `.md`, `.txt`, `.tex`, and `.docx` files (Chinese/English self-reference and custom term groups, numeric precision drift, and equivalent-unit drift).
+- Use `scripts/thesis_milestone_check.py` (`--mode proposal` / `--mode midterm`) for zero-dependency structural, prospective-modality, ethics-reminder, hollow-remedy, unfiled-topic-change, and surface checks on `.md`, `.txt`, or `.docx` proposal and midterm drafts.
 - Use `references/output_examples.md` when you need house-style examples without bloating the main skill body.
 - Use `subjects.json` as the entry point for subject-specific terminology and theory cues.
 

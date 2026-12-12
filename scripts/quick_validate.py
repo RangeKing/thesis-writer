@@ -22,11 +22,19 @@ REQUIRED_FILES = [
     "references/thesis-readiness-audits.md",
     "references/thesis-readiness-scorecard.md",
     "references/thesis-reviewer-response.md",
+    "references/thesis-proposal-guide.md",
+    "references/thesis-midterm-guide.md",
     "references/thesis-codesign-discussion.md",
     "references/thesis-writing-craft.md",
     "system/model-adaptation.md",
     "profiles/guided.md",
     "templates/thesis_decisions.md",
+    "templates/thesis_proposal_brief.md",
+    "templates/thesis_midterm_report.md",
+    "roles/proposal.md",
+    "roles/midterm.md",
+    "docs/proposal-midterm-research.md",
+    "docs/design-evidence.md",
     "references/chinese-academic-human-voice.md",
     "references/thesis-figure-planning.md",
     "references/document-level-thesis-pipeline.md",
@@ -48,6 +56,7 @@ REQUIRED_FILES = [
     "templates/thesis_output_surface_register.md",
     "scripts/thesis_docx_smoke_check.py",
     "scripts/thesis_consistency_check.py",
+    "scripts/thesis_milestone_check.py",
     "scripts/chinese_academic_voice_check.py",
     "scripts/thesis_requirement_gate.py",
     "scripts/thesis_surface_gate.py",
@@ -55,6 +64,7 @@ REQUIRED_FILES = [
     "tests/test_thesis_document_pipeline.py",
     "tests/test_thesis_surface_gate.py",
     "tests/test_thesis_consistency_check.py",
+    "tests/test_thesis_milestone_check.py",
     "examples/document-pipeline/representative_input.json",
     "examples/document-pipeline/before.md",
     "examples/document-pipeline/after.md",
@@ -363,16 +373,23 @@ def validate_manifest(root: Path) -> None:
         "templates/thesis_readiness_scorecard.md",
         "references/thesis-readiness-scorecard.md",
         "references/thesis-reviewer-response.md",
+        "references/thesis-proposal-guide.md",
+        "references/thesis-midterm-guide.md",
         "references/thesis-codesign-discussion.md",
         "references/thesis-writing-craft.md",
         "system/model-adaptation.md",
         "profiles/guided.md",
         "templates/thesis_decisions.md",
+        "templates/thesis_proposal_brief.md",
+        "templates/thesis_midterm_report.md",
+        "roles/proposal.md",
+        "roles/midterm.md",
         "references/chinese-academic-human-voice.md",
         "references/thesis-figure-planning.md",
         "templates/thesis_figure_plan.md",
         "scripts/thesis_docx_smoke_check.py",
         "scripts/thesis_consistency_check.py",
+        "scripts/thesis_milestone_check.py",
         "scripts/thesis_requirement_gate.py",
         "scripts/chinese_academic_voice_check.py",
         "scripts/thesis_document_pipeline.py",
@@ -404,6 +421,8 @@ def validate_manifest(root: Path) -> None:
         "forensic_consistency_audit",
         "statistical_failure_mode_audit",
         "reviewer_action_status_separation",
+        "proposal_report_workflow",
+        "midterm_report_workflow",
         "parameter_provenance",
         "strict_readiness_calibration",
         "final_artifact_smoke_check",
@@ -597,6 +616,20 @@ def validate_consistency_check_script(root: Path) -> None:
         fail(f"thesis consistency checker self-test failed: {detail}")
 
 
+def validate_milestone_check_script(root: Path) -> None:
+    script = root / "scripts/thesis_milestone_check.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--self-test"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip()
+        fail(f"thesis milestone checker self-test failed: {detail}")
+
+
 def validate_surface_gate_script(root: Path) -> None:
     script = root / "scripts/thesis_surface_gate.py"
     result = subprocess.run(
@@ -669,6 +702,7 @@ def main() -> None:
     validate_contribution_spine_surface(root)
     validate_human_voice_script(root)
     validate_consistency_check_script(root)
+    validate_milestone_check_script(root)
     validate_surface_gate_script(root)
     validate_requirement_gate_script(root)
     validate_document_pipeline_script(root)

@@ -118,6 +118,7 @@
     "references/thesis-midterm-guide.md",
     "scripts/thesis_docx_smoke_check.py",
     "scripts/thesis_consistency_check.py",
+    "scripts/thesis_milestone_check.py",
     "scripts/thesis_requirement_gate.py",
     "scripts/thesis_surface_gate.py",
     "scripts/chinese_academic_voice_check.py",
