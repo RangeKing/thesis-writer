@@ -14,6 +14,7 @@
 - figure_plan：not_required / planned / provisional / blocked / verified
 - document_pipeline：not_required / registries_missing / draft_keys_ready / merged / compiled / blocked / passed
 - output_surface：not_required / provisional / separated / blocked
+- milestone_stage：not_applicable / proposal / midterm / final_thesis
 
 ## 论文上下文
 

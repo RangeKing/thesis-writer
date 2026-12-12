@@ -1,6 +1,6 @@
 ---
 name: thesis-writer
-description: Use when Chinese degree-thesis work needs diagnosis/continuation, document-level citation/evidence/source/terminology control, research-status or chapter drafting, author-work isolation, literature search, abbreviation repair, AI-toned prose revision, review/citation fixes, readiness audits, final Word/PDF consistency, or defense prep. Triggers on 中文请求 such as "国内外研究现状", "审稿意见回复", "论文像AI写的", "完成本章", or "送审前检查"; exclude journal submission and ordinary office writing.
+description: Use when Chinese degree-thesis work needs proposal or midterm reports, diagnosis/continuation, document-level citation/source/terminology control, chapter or research-status drafting, author-work isolation, literature search, AI-toned prose revision, blind-review/citation fixes, consistency or readiness audits, or defense prep. Triggers on "开题报告", "中期报告", "国内外研究现状", "盲审回复", "论文像AI写的", "送审前检查"; exclude journal submission and office writing.
 ---
 
 # Thesis Writer
@@ -98,7 +98,7 @@ Unless the user explicitly requests a route, start as the coordinator.
 
 The coordinator should:
 
-1. Identify the current stage: topic selection, proposal, literature review, chapter drafting, results analysis, full draft, pre-submission, blind review, revision, or defense preparation.
+1. Identify the current stage: topic selection, proposal, midterm review, literature review, chapter drafting, results analysis, full draft, pre-submission, blind review, revision, or defense preparation.
 2. Identify the main bottleneck: missing evidence, weak structure, insufficient analysis, citation mismatch, formatting conflict, review feedback, or defense pressure.
 3. Decide whether the task needs direct response, packetization, checkpoint recovery, or structured merge.
 4. Route to the narrowest hand that solves the immediate problem.
@@ -148,6 +148,18 @@ Campaign mode is appropriate when the user is continuing a thesis project across
 ## Routes
 
 Use these explicit routes and aliases when the user or platform prefers slash-style invocation.
+
+### `/proposal`
+
+Use for undergraduate/master's/doctoral thesis proposals (开题报告 / 选题报告): topic narrowing, academic vs. professional degree orientation, discipline-adapted structure, prospective modality boundary, closed-loop technical roadmap, ethics/feasibility checks, Plan B, and opening-defense prep.
+
+See `roles/proposal.md` and `references/thesis-proposal-guide.md`.
+
+### `/midterm`
+
+Use for thesis midterm checks and progress reviews (中期报告 / 中期考核 / 中期检查): proposal-baseline comparison, stage-evidence accounting, topic/scope change governance (minor refinement vs. substantive pivot approval), bottleneck root causes, warning/streaming risk triage, recovery schedules, and midterm-defense prep.
+
+See `roles/midterm.md` and `references/thesis-midterm-guide.md`.
 
 ### `/scout`
 
@@ -334,6 +346,8 @@ Deliver the finished thesis artifact once applicable verification checks pass, o
 - Use `templates/research_status_plan.md` for paragraph functions and final `existing / gap / entry` synthesis.
 - Use `templates/terminology_registry.md` and `references/terminology-and-abbreviation-management.md` for terminology and abbreviation rules.
 - Use `references/document-pipeline-before-after.md` and `examples/document-pipeline/` for the synthetic, reproducible before/after regression and its audit output; never treat its fixture references as real scholarship.
+- Use `references/thesis-proposal-guide.md` and `templates/thesis_proposal_brief.md` for thesis proposals (开题报告), keeping proposed plans strictly prospective and separate from preliminary results.
+- Use `references/thesis-midterm-guide.md` and `templates/thesis_midterm_report.md` for midterm progress reviews (中期报告/中期考核), tracking actual progress against the approved proposal plan and governing topic or scope changes transparently.
 - Use `templates/literature_card.md` for literature-work packets.
 - Use `templates/citation_rectification_report.md` for citation repair and 正文引文整改.
 - Use `templates/review_reply.md` and `templates/revision_rationale.md` for feedback-driven revision, paired with `references/thesis-reviewer-response.md` for action-vs-verification status separation, mutual-blindness hygiene, clarity-signal reframing, and whole-package synchronization.

@@ -33,6 +33,7 @@
 
 - 当前阶段：
   - 选题 / 开题
+  - 中期考核 / 中期检查
   - 文献综述
   - 章节起草
   - 结果分析
@@ -42,6 +43,8 @@
   - 答辩前
 - 当前核心产物：
   - 状态诊断
+  - 开题报告 / 选题方案
+  - 中期进展报告 / 偏差与纠偏方案
   - 文献卡片
   - 正文章节
   - 结果分析
@@ -173,6 +176,10 @@
   - `figure_render_drift`
   - `final_export_drift`
   - `defense_crunch`
+  - `proposal_scope_overreach`
+  - `proposal_tense_overclaim`
+  - `midterm_baseline_drift`
+  - `unfiled_topic_change`
   - `checkpoint_stale`
   - `merge_conflict`
 - 截止期 / 合理化压力：
@@ -222,6 +229,8 @@
 默认按“当前最急的瓶颈”路由，而不是按论文全生命周期路由。
 
 优先路由：
+- 选题论证、开题报告、开题技术路线与开题体检 -> `roles/proposal.md`
+- 中期进展报告、对照开题核查进度、中期换题说明与延期纠偏 -> `roles/midterm.md`
 - 文献综述与研究现状 -> `roles/scout.md`
 - 数据、实验、统计、模型、仿真 -> `roles/analyze.md`
 - 起草摘要、绪论、方法、结果讨论、结论 -> `roles/draft.md`
