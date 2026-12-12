@@ -324,6 +324,7 @@ Deliver the finished thesis artifact once applicable verification checks pass, o
 - Use `references/thesis-codesign-discussion.md` and `templates/thesis_decisions.md` when a high-leverage thesis, proposal, or figure design choice is genuinely open or when multi-turn decisions need persistence.
 
 - Use `system/coordinator.md`, `system/routing.md`, and `system/guardrails.md` for control rules and hard constraints.
+- Use `system/model-adaptation.md` for frontier model portability (Gemini 4, Claude 5, GPT-6.3 Astra) and host capability degradation; load `profiles/guided.md` only when structured `guided` self-check execution is explicitly requested.
 - Use `templates/thesis_status_report.md` for diagnosis-first tasks.
 - Use `templates/evidence_register.md` when material is long or evidence boundaries matter.
 - Use `templates/thesis_output_surface_register.md` plus `references/thesis-output-surface-separation.md` whenever a run both drafts thesis prose and discovers missing evidence, rejected values, author-confirmation items, or other process feedback.

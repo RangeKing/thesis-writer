@@ -28,4 +28,5 @@ Codex uses the root `SKILL.md` as the canonical thesis workflow and `agents/open
 - Keep internal source labels out of thesis-facing prose and route figures by evidence type rather than using one tool for every visual.
 - Keep manuscript, user feedback, and internal-register content separate; missing-input and editorial-decision notes never enter thesis files or length counts.
 - For cross-section work, create the document package and shared source/claim/citation/term registries. Draft with stable citation keys, then compile references and abbreviation definitions only after the final merge.
+- Frontier reasoning settings (e.g., GPT-6.3 Astra extended reasoning, Gemini 4 `thinking_level`, Claude 5 `effort`) are governed natively by the host; see `system/model-adaptation.md` and the optional `profiles/guided.md` overlay when structured self-checking is requested.
 - Keep Codex-specific notes out of the root skill body unless they change the thesis reasoning workflow.

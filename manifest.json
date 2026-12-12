@@ -18,6 +18,7 @@
   "capabilities": {
     "coordinator": true,
     "codesign_discussion_gate": true,
+    "model_portability_adaptation": true,
     "routing": true,
     "evidence_register": true,
     "task_decomposition": true,
@@ -57,6 +58,8 @@
     "system/coordinator.md",
     "system/routing.md",
     "system/guardrails.md",
+    "system/model-adaptation.md",
+    "profiles/guided.md",
     "roles/scout.md",
     "roles/analyze.md",
     "roles/draft.md",
