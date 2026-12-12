@@ -348,6 +348,7 @@ Deliver the finished thesis artifact once applicable verification checks pass, o
 - Use `references/thesis-readiness-audits.md` for 送审前、盲审前、最终稿、排版包、附录、图表公式一致性、引用充分性、内部痕迹清理或答辩风险检查.
 - Use `references/thesis-readiness-scorecard.md` for capped heuristic scoring that stays separate from completion percentages and school decisions.
 - Use `references/chinese-academic-human-voice.md` for Chinese drafting/editing that needs formulaic-prose diagnosis, author-voice recovery, section-specific rhetorical moves, or AI-tone reduction without detector evasion.
+- Use `references/thesis-writing-craft.md` for thesis main-text discipline, anti-revision-accretion, Discussion reverse-funnel structure, bilingual modality calibration, and Chinese-to-English abstract craft.
 - Use `references/thesis-figure-planning.md` to decide figure count, insertion positions, generation routes, provenance wording, and visual QA.
 - Use `scripts/thesis_requirement_gate.py` to freeze and verify chapter length, reference-count, figure-count, citation-use, and internal-trace requirements for `.txt`, `.md`, or `.docx` artifacts. Body-length metrics exclude a detected bibliography; setting a reference-count target automatically requires bidirectional in-text/bibliography citation matching.
 - Use `scripts/thesis_surface_gate.py` for a focused T0 scan of final `.txt`, `.md`, or `.docx` artifacts; a hit blocks manuscript delivery until the source paragraph and all derived artifacts are rebuilt.
