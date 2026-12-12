@@ -136,7 +136,7 @@ python3 scripts/thesis_document_pipeline.py thesis-package.json \
 
 `status=pass` 只说明已编码的机械 gate 通过，不替代学校模板核验、全文阅读、文献原文核验或作者确认。Word/PDF 终稿仍需执行对应的排版和渲染检查。
 
-对最终 `.md/.txt/.docx` 还应运行 `scripts/thesis_requirement_gate.py`。输出面命中是 T0：修复最早源段，重建合并稿和 Word/PDF，再复跑全部门禁。
+对最终 `.md/.txt/.docx` 还应运行 `scripts/thesis_requirement_gate.py`。输出面命中是 T0：修复最早源段，重建合并稿和 Word/PDF，再重跑全部自动检查。
 
 ## 变更触发器
 

@@ -48,6 +48,6 @@
 2. `user_feedback` 在对话或独立 QA/作者确认表中交付；它不计入论文字数、章节完整度或参考文献覆盖。
 3. 生成合并稿后运行 `scripts/thesis_document_pipeline.py`；命中 `THESIS_SURFACE_LEAK` 时停止编译交付。
 4. 对最终 `.md`、`.txt` 或 `.docx` 运行 `scripts/thesis_requirement_gate.py`；`no_internal_trace` 未通过时不得声称章节完成。
-5. 任一正式交付物命中输出面泄漏，按 T0 处理：修复最早源稿，重新生成所有派生稿件，再复跑引用、术语、Word/PDF 与渲染门禁。不能只在最终 Word 中删一句而保留污染源。
+5. 任一正式交付物命中输出面泄漏，按 T0 处理：修复最早源稿，重新生成所有派生稿件，再重跑引用、术语、Word/PDF 与渲染检查。不能只在最终 Word 中删一句而保留污染源。
 
 机械规则只拦截高置信过程话术；它不能替代全文人工复读。未命中也不证明正文没有更隐蔽的流程说明。
