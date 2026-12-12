@@ -25,7 +25,7 @@ Codex uses the root `SKILL.md` as the canonical thesis workflow and `agents/open
 - If the material is too long or mixed, compact it into an evidence register or thesis task packet before deep execution.
 - If the user provides a checkpoint, memory note, or session log, wake from that artifact first.
 - For chapter completion or expansion, freeze scope, baseline, length/reference/figure targets, and the measurement metric before drafting; remeasure before claiming completion.
-- Keep internal source labels out of thesis-facing prose and route figures by evidence type rather than using one tool for every visual.
+- Keep internal source labels out of thesis-facing prose and choose each figure's generation route from its evidence type (never forcing one tool for every visual).
 - Keep manuscript, user feedback, and internal-register content separate; missing-input and editorial-decision notes never enter thesis files or length counts.
 - For cross-section work, create the document package and shared source/claim/citation/term registries. Draft with stable citation keys, then compile references and abbreviation definitions only after the final merge.
 - Frontier reasoning settings (e.g., GPT-6.3 Astra extended reasoning, Gemini 4 `thinking_level`, Claude 5 `effort`) are governed natively by the host; see `system/model-adaptation.md` and the optional `profiles/guided.md` overlay when structured self-checking is requested.

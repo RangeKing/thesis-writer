@@ -101,12 +101,12 @@ Apply caps after summing the dimensions. Explain every cap.
 - Missing or clearly inadequate citation coverage for core thesis claims: cap at 75.
 - Numeric citations are not compiled from final first appearance, one work has multiple numbers, different works are wrongly merged, or body/bibliography entries do not reconcile: cap at 70 until the document-level citation audit passes.
 - Author papers, author prior results, internal unpublished results, or current-thesis findings appear in domestic/foreign research status, including through light paraphrase or anonymous “已有研究” wording: cap at 60 until removed and the research gap is re-supported by external literature.
-- Research-status gaps are constructed from author/current results rather than external evidence, or provenance remains `unknown`: cap at 60 for literature positioning and submission readiness.
+- Research-status gaps are constructed from author/current results without external evidence, or provenance remains `unknown`: cap at 60 for literature positioning and submission readiness.
 - Non-exempt abbreviations remain unregistered, are used before definition, have conflicting full names/translations, or chapter-local definitions disagree after merge: cap at 75 until the document-level term audit passes.
 - Research status repeatedly closes ordinary paragraphs by linking them to the thesis and does not end with distinct existing-results, gap, and thesis-entry synthesis: cap at 75 for structure and academic writing quality.
 - An explicit user/template chapter length, added-length, verified-reference, or figure requirement is unmet or was measured with an unfrozen scope/metric: cap at 64 for that target and do not call the chapter complete.
 - A science/engineering/empirical chapter with multiple visualizable core relationships has no figure plan, no generated/inserted figures, and no defensible not-applicable rationale: cap at 75.
-- Readiness score based mainly on package presence, word count, or formatting appearance rather than thesis evidence and final artifact checks: cap at 75.
+- Readiness score based mainly on package presence, word count, or formatting appearance without thesis evidence and final artifact checks: cap at 75.
 - School-template, Word/PDF export, or final-layout blocker: cap at 80.
 - Formula-bearing Word final稿 has formula-like text but no verified equation objects and no clean `ctex` source fallback: cap at 80.
 - Internal trace leakage, local filenames, scripts, commands, or checkpoint residue in thesis-facing text: cap at 80.

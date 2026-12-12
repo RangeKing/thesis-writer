@@ -1,6 +1,6 @@
 # Thesis Figure Planning And Generation
 
-Use this reference whenever a thesis chapter is being drafted, expanded, rebuilt, or prepared for Word/PDF delivery. The purpose is to make figures part of the argument and evidence plan, rather than an afterthought added during layout.
+Use this reference whenever a thesis chapter is being drafted, expanded, rebuilt, or prepared for Word/PDF delivery. It integrates figures into the argument and evidence plan from the start, avoiding late patchwork during layout.
 
 ## 1. Start With A Figure Plan
 
@@ -34,7 +34,7 @@ If a concept figure contains labels, generate or add labels in an editable post-
 
 Start every substantive figure with **one sentence (containing a verb)** stating what the figure establishes, plus what observation could overturn it — not merely a list of datasets or metrics.
 
-Give subpanels **complementary inferential roles** rather than repeating the same conclusion across mirror metrics (e.g., `R² -> R² pairwise tests -> MAPE -> MAPE pairwise tests`). Choose the smallest set of distinct roles the chapter claim needs:
+Give subpanels **complementary inferential roles** and avoid repeating the same conclusion across mirror metrics (e.g., `R² -> R² pairwise tests -> MAPE -> MAPE pairwise tests`). Choose the smallest set of distinct roles the chapter claim needs:
 
 `装置/流程示意 (setup/schematic)` · `代表性实例 (representative instance)` · `主定量证据 (primary quantitative evidence)` · `基线/对照 (baseline/control)` · `分解分析 (decomposition)` · `分层比较 (stratification)` · `正交验证 (orthogonal validation)` · `扰动/压力测试 (perturbation/stress test)` · `边界/失效案例 (boundary/failure case)` · `机制证据 (mechanistic evidence)`
 
@@ -46,7 +46,7 @@ Four portable multi-panel archetypes:
 
 Apply two structural tests before finalizing panel layout:
 - **面板必要性检验（Panel necessity test）：** 遮住某一子图后，若整图的科学推断仍然成立，则合并、移入附录或删去；但会改变主结论的负结果或失效边界必须留在主图。
-- **跨图递进检验（Across-figure escalation）：** 连续章节图件应回答前一张图引出的更深一层问题，而不是换指标反复证明“方法表现较好”。
+- **跨图递进检验（Across-figure escalation）：** 连续章节图件应回答前一张图引出的更深一层问题，避免换指标反复证明“方法表现较好”。
 
 ## 3. Figure Brief
 
@@ -84,8 +84,8 @@ Judge every font, stroke, and gutter at **final printed A4 thesis size** (typica
 - Keep global narrative titles and long caveats in manuscript captions; retain subpanel letters `(a)/(b)`, axes, units, scale bars, decoding keys, and essential statistical annotations inside the artwork.
 
 ### 5.2 Panel Alignment, Legend Geometry, Uncertainty, And Integrity
-- **Plot-area alignment:** align shared rows and columns by **final plot-area rectangles** and keep repeated gutters uniform (unequal tick-label widths must not shift inner axes boxes). Anchor outside bold panel labels `(a)`, `(b)` with fixed physical point offsets rather than axes fractions.
-- **Legend and annotation separation:** for dense curves or uncertainty bands, prefer direct series labels or a reserved external legend row/column; derive annotation coordinates from `max(center + spread) + margin` rather than hardcoded constants, and avoid opaque boxes cutting through curves or error bars.
+- **Plot-area alignment:** align shared rows and columns by **final plot-area rectangles** and keep repeated gutters uniform (unequal tick-label widths must not shift inner axes boxes). Anchor outside bold panel labels `(a)`, `(b)` with fixed physical point offsets (avoid axes fractions that drift across panel heights).
+- **Legend and annotation separation:** for dense curves or uncertainty bands, prefer direct series labels or a reserved external legend row/column; derive annotation coordinates from `max(center + spread) + margin` (avoid hardcoded constants) and keep opaque boxes off curves or error bars.
 - **Uncertainty and paired views:** use consistent spread/uncertainty definitions across comparable aggregate panels and document any deliberate exception; when matched/repeated units have large between-unit variance masking the within-unit effect, pair marginal summaries with a **paired-difference view**.
 - **Maps and color semantics:** preserve geographic projection and aspect ratio on maps, align marginal histograms with the map they summarize, match sequential/diverging palettes to variable semantics, keep comparable panels on shared scales when science requires it, and check grayscale legibility and color-vision safety.
 - **Quantitative and image-integrity minimums:**
