@@ -41,12 +41,14 @@ REQUIRED_FILES = [
     "templates/document_pipeline_report.md",
     "templates/thesis_output_surface_register.md",
     "scripts/thesis_docx_smoke_check.py",
+    "scripts/thesis_consistency_check.py",
     "scripts/chinese_academic_voice_check.py",
     "scripts/thesis_requirement_gate.py",
     "scripts/thesis_surface_gate.py",
     "scripts/thesis_document_pipeline.py",
     "tests/test_thesis_document_pipeline.py",
     "tests/test_thesis_surface_gate.py",
+    "tests/test_thesis_consistency_check.py",
     "examples/document-pipeline/representative_input.json",
     "examples/document-pipeline/before.md",
     "examples/document-pipeline/after.md",
@@ -358,6 +360,7 @@ def validate_manifest(root: Path) -> None:
         "references/thesis-figure-planning.md",
         "templates/thesis_figure_plan.md",
         "scripts/thesis_docx_smoke_check.py",
+        "scripts/thesis_consistency_check.py",
         "scripts/thesis_requirement_gate.py",
         "scripts/chinese_academic_voice_check.py",
         "scripts/thesis_document_pipeline.py",
@@ -382,6 +385,8 @@ def validate_manifest(root: Path) -> None:
     capabilities = manifest.get("capabilities", {})
     for capability in (
         "readiness_scorecard",
+        "forensic_consistency_audit",
+        "statistical_failure_mode_audit",
         "parameter_provenance",
         "strict_readiness_calibration",
         "final_artifact_smoke_check",
@@ -561,6 +566,20 @@ def validate_requirement_gate_script(root: Path) -> None:
         fail(f"thesis requirement gate self-test failed: {detail}")
 
 
+def validate_consistency_check_script(root: Path) -> None:
+    script = root / "scripts/thesis_consistency_check.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--self-test"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip()
+        fail(f"thesis consistency checker self-test failed: {detail}")
+
+
 def validate_surface_gate_script(root: Path) -> None:
     script = root / "scripts/thesis_surface_gate.py"
     result = subprocess.run(
@@ -632,6 +651,7 @@ def main() -> None:
     validate_surface_terms(root)
     validate_contribution_spine_surface(root)
     validate_human_voice_script(root)
+    validate_consistency_check_script(root)
     validate_surface_gate_script(root)
     validate_requirement_gate_script(root)
     validate_document_pipeline_script(root)
